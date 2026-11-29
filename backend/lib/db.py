@@ -32,9 +32,15 @@ async def verify_connection() -> None:
 async def ensure_initial_owner() -> None:
     email = os.getenv("SUPABASE_OWNER_EMAIL", "").strip().lower()
     password = os.getenv("SUPABASE_OWNER_PASSWORD", "")
-    if not email or not password:
+    missing = []
+    if not email:
+        missing.append("SUPABASE_OWNER_EMAIL")
+    if not password:
+        missing.append("SUPABASE_OWNER_PASSWORD")
+    if missing:
         logger.warning(
-            "Initial owner was not provisioned: set SUPABASE_OWNER_EMAIL and SUPABASE_OWNER_PASSWORD."
+            "Initial owner was not provisioned; missing environment variables: %s",
+            ", ".join(missing),
         )
         return
 

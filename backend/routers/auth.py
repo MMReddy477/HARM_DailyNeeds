@@ -1,7 +1,9 @@
 """Supabase Auth email/password login and owner-only authorization."""
 
+import logging
 import os
 
+import httpx
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 
@@ -16,6 +18,7 @@ from lib.supabase_client import (
 from models.ops import LoginRequest, OwnerInfo
 
 router = APIRouter(tags=["auth"])
+logger = logging.getLogger(__name__)
 
 ACCESS_COOKIE = "harm_session"
 REFRESH_COOKIE = "harm_refresh"
@@ -60,6 +63,9 @@ def _clear_auth_cookies(response: Response) -> None:
 def _owner_info(user: dict) -> OwnerInfo:
     role = (user.get("app_metadata") or {}).get("role", "")
     if role != "owner":
+        logger.warning(
+            "Supabase Auth user was denied owner access because app_metadata.role is not owner."
+        )
         raise HTTPException(status_code=403, detail="owner access required")
     return OwnerInfo(email=user.get("email", ""), role=role)
 
@@ -101,11 +107,27 @@ async def login(input: LoginRequest, response: Response):
         session = await auth_password_login(input.email, input.password)
     except SupabaseError as exc:
         if exc.status_code in {400, 401, 422}:
+            logger.info(
+                "Supabase Auth rejected an admin sign-in (HTTP %s).",
+                exc.status_code,
+            )
             raise HTTPException(status_code=401, detail="Invalid email or password") from exc
+        logger.error(
+            "Supabase Auth returned HTTP %s during admin sign-in.",
+            exc.status_code,
+        )
         raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
+    except (RuntimeError, httpx.HTTPError) as exc:
+        logger.exception(
+            "Admin sign-in could not reach or configure Supabase Auth: %s", exc
+        )
+        raise HTTPException(
+            status_code=503, detail="Admin sign-in service unavailable"
+        ) from exc
     user = session.get("user") or {}
     owner = _owner_info(user)
     _set_auth_cookies(response, session)
+    logger.info("Supabase Auth owner sign-in succeeded.")
     return owner
 
 

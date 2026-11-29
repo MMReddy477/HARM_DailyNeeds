@@ -26,7 +26,7 @@ APP_TZ=Asia/Kolkata
 CRON_SECRET=<random cron secret>
 ```
 
-Do not expose `SUPABASE_SERVICE_ROLE_KEY` or owner credentials via `VITE_*` variables. The frontend and API share an origin and use the relative `/api` URL; no API origin variable is needed. The two `VITE_SUPABASE_*` entries in `.env.example` are safe publishable client credentials, but current authentication is handled by the API using HttpOnly cookies.
+Do not expose `SUPABASE_SERVICE_ROLE_KEY` or owner credentials via `VITE_*` variables. The frontend and API share an origin and use the relative `/api` URL; no API origin variable is needed. The frontend does not currently read `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY`; authentication is handled by the API using HttpOnly cookies, so those two example entries are optional and need not be added to Vercel.
 
 ## Supabase setup
 

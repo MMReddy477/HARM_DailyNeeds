@@ -23,7 +23,15 @@ export default function AdminLogin() {
       navigate("/admin", { replace: true });
     },
     onError: (err) => {
-      setError(err instanceof ApiError && err.status === 401 ? "Invalid email or password" : "Login failed. Please try again.");
+      if (err instanceof ApiError && err.status === 401) {
+        setError("Invalid email or password");
+      } else if (err instanceof ApiError && err.status === 403) {
+        setError("This account does not have owner access.");
+      } else if (err instanceof ApiError && err.status >= 500) {
+        setError("Admin sign-in is unavailable. Check the Vercel Function Logs.");
+      } else {
+        setError("Login failed. Please try again.");
+      }
     },
   });
 

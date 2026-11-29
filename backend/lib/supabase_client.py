@@ -13,14 +13,24 @@ class SupabaseError(RuntimeError):
 
 
 def _configuration() -> tuple[str, str, str]:
-    url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
-    anon_key = os.getenv("SUPABASE_ANON_KEY", "").strip()
-    service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-    if not url or not anon_key or not service_key:
+    config = {
+        "SUPABASE_URL": os.getenv("SUPABASE_URL", "").strip().rstrip("/"),
+        "SUPABASE_ANON_KEY": os.getenv("SUPABASE_ANON_KEY", "").strip(),
+        "SUPABASE_SERVICE_ROLE_KEY": os.getenv(
+            "SUPABASE_SERVICE_ROLE_KEY", ""
+        ).strip(),
+    }
+    missing = [name for name, value in config.items() if not value]
+    if missing:
         raise RuntimeError(
-            "Set SUPABASE_URL, SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY."
+            "Missing required Supabase environment variables: "
+            + ", ".join(missing)
         )
-    return url, anon_key, service_key
+    return (
+        config["SUPABASE_URL"],
+        config["SUPABASE_ANON_KEY"],
+        config["SUPABASE_SERVICE_ROLE_KEY"],
+    )
 
 
 async def supabase_request(
