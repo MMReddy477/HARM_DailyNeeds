@@ -12,13 +12,13 @@
   },
   "rewrites": [
     {
-      "src": "/api/(.*)",
+      "source": "/api/(.*)",
       "destination": {
         "service": "backend"
       }
     },
     {
-      "src": "/(.*)",
+      "source": "/(.*)",
       "destination": {
         "service": "frontend"
       }
