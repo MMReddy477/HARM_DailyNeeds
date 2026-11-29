@@ -3,13 +3,15 @@
 ## Project layout
 
 - **Frontend:** React 19 + TypeScript + Vite in `frontend/`.
-- **API:** FastAPI exposed by the Vercel Python function in `api/index.py`.
+- **API:** FastAPI service rooted at `backend/`.
 - **Database, Auth, and Storage:** Supabase Postgres, Supabase Auth, and a private Storage bucket.
-- **Vercel Root Directory:** `.` (repository root).
+- **Vercel Project Root Directory:** `.` (repository root); the API and frontend are grouped as Vercel Services.
 
 ## Vercel project settings
 
-Use the **Other** framework preset, repository root as the Root Directory, and the checked-in `vercel.json`. The configuration builds `api/index.py` using `@vercel/python` and the Vite frontend using `@vercel/static-build`.
+Import the repository as **one Vercel project** from the repository root. In the import screen, choose the **Services** grouping option rather than importing `backend` or `frontend` as separate projects. Do not select the old root **Container** app. The checked-in `vercel.json` defines two services: the FastAPI backend and the Vite frontend. Both share one deployment and domain; `/api/*` goes to FastAPI and all other paths go to the frontend.
+
+The backend service uses `backend/requirements.txt` and `server:app`. The frontend service uses the npm workspace in `frontend/`. The project-level environment variables below are available to the backend service.
 
 Add these server environment variables in Vercel:
 
@@ -47,5 +49,5 @@ npm ci
 npm run typecheck
 npm run build
 py -m pip install -r backend\requirements.txt
-py -m compileall -q backend api
+py -m compileall -q backend
 ```

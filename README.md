@@ -1,6 +1,6 @@
 # H.A.R.M DAILY NEEDS
 
-Public storefront and owner dashboard for the H.A.R.M DAILY NEEDS retail store. The app combines a React 19 + Vite frontend, a FastAPI API deployed as a Vercel Python function, and Supabase for Postgres, Auth, and private file storage.
+Public storefront and owner dashboard for the H.A.R.M DAILY NEEDS retail store. The app combines a React 19 + Vite frontend, a FastAPI backend, and Supabase for Postgres, Auth, and private file storage. Vercel Services deploy the frontend and backend together as one project.
 
 ## Features
 
@@ -57,9 +57,9 @@ Open [http://localhost:3000](http://localhost:3000). Vite development mode runs 
 
 ## Deploy to Vercel
 
-Import the repository as a Vercel project with the repository root as the project root. Add the environment variables from `.env.example` in Project Settings → Environment Variables, excluding `VITE_SUPABASE_*` unless frontend code directly uses Supabase. `SUPABASE_SERVICE_ROLE_KEY` and owner credentials must be server-only.
+Import the repository from its root as one Vercel project. In the import screen, select the **Services** grouping option instead of importing the backend and frontend as separate projects. The checked-in `vercel.json` groups the FastAPI backend and Vite frontend into the same deployment and routes `/api/*` to FastAPI. Do not import the old root Container app.
 
-`vercel.json` builds the `/api` FastAPI function and Vite static output, routes `/api/*` to FastAPI, and configures the daily Vercel Cron jobs. Set `CRON_SECRET` in Vercel so cron requests are authenticated.
+Add the environment variables from `.env.example` in Project Settings → Environment Variables, excluding `VITE_SUPABASE_*` unless frontend code directly uses Supabase. `SUPABASE_SERVICE_ROLE_KEY` and owner credentials must be server-only. `vercel.json` also configures the daily Vercel Cron jobs. Set `CRON_SECRET` in Vercel so cron requests are authenticated.
 
 The service-role backend accesses the private `harm_documents` table. Direct client access to the document store is blocked by RLS. Owner privileges are assigned through Supabase Auth `app_metadata.role`; the owner user is provisioned from the server-only bootstrap credentials on startup.
 
@@ -68,5 +68,5 @@ The service-role backend accesses the private `harm_documents` table. Direct cli
 ```powershell
 npm run typecheck
 npm run build
-py -m compileall -q backend api
+py -m compileall -q backend
 ```

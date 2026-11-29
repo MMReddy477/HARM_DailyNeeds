@@ -1,25 +1,27 @@
 {
-  "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python"
+  "services": {
+    "backend": {
+      "root": "backend/",
+      "framework": "fastapi",
+      "entrypoint": "server:app"
     },
-    {
-      "src": "frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
+    "frontend": {
+      "root": "frontend/",
+      "framework": "vite"
     }
-  ],
-  "routes": [
+  },
+  "rewrites": [
     {
       "src": "/api/(.*)",
-      "dest": "api/index.py"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
       "src": "/(.*)",
-      "dest": "/frontend/$1"
+      "destination": {
+        "service": "frontend"
+      }
     }
   ],
   "crons": [
