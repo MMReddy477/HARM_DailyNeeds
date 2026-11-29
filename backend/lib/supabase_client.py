@@ -13,8 +13,12 @@ class SupabaseError(RuntimeError):
 
 
 def _configuration() -> tuple[str, str, str]:
+    supabase_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    if supabase_url.lower().endswith("/rest/v1"):
+        supabase_url = supabase_url[: -len("/rest/v1")]
+
     config = {
-        "SUPABASE_URL": os.getenv("SUPABASE_URL", "").strip().rstrip("/"),
+        "SUPABASE_URL": supabase_url,
         "SUPABASE_ANON_KEY": os.getenv("SUPABASE_ANON_KEY", "").strip(),
         "SUPABASE_SERVICE_ROLE_KEY": os.getenv(
             "SUPABASE_SERVICE_ROLE_KEY", ""

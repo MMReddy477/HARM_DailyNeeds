@@ -16,7 +16,7 @@ The backend service uses `backend/requirements.txt` and `server:app`. The fronte
 Add these server environment variables in Vercel:
 
 ```text
-SUPABASE_URL=<Supabase project URL>
+SUPABASE_URL=https://<project-ref>.supabase.co
 SUPABASE_ANON_KEY=<Supabase publishable/anon key>
 SUPABASE_SERVICE_ROLE_KEY=<Supabase service-role/secret key>
 SUPABASE_OWNER_EMAIL=<owner email>
@@ -25,6 +25,8 @@ SUPABASE_STORAGE_BUCKET=harm-daily-needs
 APP_TZ=Asia/Kolkata
 CRON_SECRET=<random cron secret>
 ```
+
+Use the project URL only; do not append `/rest/v1`.
 
 Do not expose `SUPABASE_SERVICE_ROLE_KEY` or owner credentials via `VITE_*` variables. The frontend and API share an origin and use the relative `/api` URL; no API origin variable is needed. The frontend does not currently read `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY`; authentication is handled by the API using HttpOnly cookies, so those two example entries are optional and need not be added to Vercel.
 
