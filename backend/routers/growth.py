@@ -217,7 +217,7 @@ async def build_stock_email() -> StockEmailResult:
 @router.post("/cron/morning-stock", status_code=202)
 async def cron_morning_stock(request: Request, background: BackgroundTasks, authorization: str | None = Header(default=None), x_webhook_id: str | None = Header(default=None)):
     # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
-    secret = os.environ.get("WEBHOOK_CRON_SECRET", "")
+    secret = os.environ.get("CRON_SECRET") or os.environ.get("WEBHOOK_CRON_SECRET", "")
     token = authorization[7:] if authorization and authorization.startswith("Bearer ") else ""
     if not secret or not token or not hmac.compare_digest(token, secret):
         raise HTTPException(status_code=401, detail="unauthorized")

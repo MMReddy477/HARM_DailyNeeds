@@ -1,6 +1,7 @@
 """Owner auth: httpOnly-cookie sessions. Owner login button is the only public entry."""
 import re
 import secrets
+import os
 from datetime import timedelta
 
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
@@ -59,7 +60,8 @@ async def login(input: LoginRequest, response: Response):
         key=COOKIE_NAME,
         value=token,
         httponly=True,
-        samesite="lax",
+        secure=os.environ.get("APP_ENV", "").lower() == "production" or os.environ.get("VERCEL") == "1",
+        samesite="none" if os.environ.get("VERCEL") == "1" else "lax",
         max_age=SESSION_DAYS * 86400,
         path="/",
     )
@@ -70,7 +72,12 @@ async def login(input: LoginRequest, response: Response):
 async def logout(response: Response, harm_session: str | None = Cookie(default=None)):
     if harm_session:
         await db.sessions.delete_one({"token": harm_session})
-    response.delete_cookie(COOKIE_NAME, path="/")
+    response.delete_cookie(
+        COOKIE_NAME,
+        path="/",
+        secure=os.environ.get("APP_ENV", "").lower() == "production" or os.environ.get("VERCEL") == "1",
+        samesite="none" if os.environ.get("VERCEL") == "1" else "lax",
+    )
 
 
 @router.get("/auth/me", response_model=OwnerInfo)

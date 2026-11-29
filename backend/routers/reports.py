@@ -93,7 +93,7 @@ async def build_and_send(date: str | None = None, run_id: str | None = None) -> 
 @router.post("/cron/closing-report", status_code=202)
 async def cron_closing_report(request: Request, background: BackgroundTasks, authorization: str | None = Header(default=None), x_webhook_id: str | None = Header(default=None)):
     # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
-    secret = os.environ.get("WEBHOOK_CRON_SECRET", "")
+    secret = os.environ.get("CRON_SECRET") or os.environ.get("WEBHOOK_CRON_SECRET", "")
     token = authorization[7:] if authorization and authorization.startswith("Bearer ") else ""
     if not secret or not token or not hmac.compare_digest(token, secret):
         raise HTTPException(status_code=401, detail="unauthorized")

@@ -1,6 +1,6 @@
 # H.A.R.M DAILY NEEDS
 
-Public storefront and owner dashboard for the H.A.R.M DAILY NEEDS retail store. The app combines a React, TypeScript, and Vite frontend with a FastAPI backend and MongoDB.
+Public storefront and owner dashboard for the H.A.R.M DAILY NEEDS retail store. The app combines a React, TypeScript, and Vite frontend with a FastAPI backend and MongoDB. It is configured for separate frontend and backend projects on Vercel.
 
 ## Features
 
@@ -23,7 +23,7 @@ Create `backend/.env` from the example and set a unique owner username and passw
 Copy-Item backend\env.example backend\.env
 ```
 
-Set `MONGO_URL`, `DB_NAME=harm_daily_needs`, `HARM_ADMIN_USERNAME`, and `HARM_ADMIN_PASSWORD` in `backend/.env`. To use the same MongoDB data locally and on Render, set the same MongoDB cluster URI in both environments. Keep this file local; it is ignored by Git.
+Set `MONGO_URL`, `DB_NAME=harm_daily_needs`, `HARM_ADMIN_USERNAME`, and `HARM_ADMIN_PASSWORD` in `backend/.env`. To use the same MongoDB data locally and on Vercel, set the same MongoDB cluster URI in both environments. For Supabase, add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`, and `SUPABASE_DATABASE_URL`. Keep environment files local; they are ignored by Git.
 
 Install backend dependencies and seed the catalog and owner account:
 
