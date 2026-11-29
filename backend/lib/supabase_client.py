@@ -2,6 +2,7 @@
 
 import os
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 
@@ -13,9 +14,17 @@ class SupabaseError(RuntimeError):
 
 
 def _configuration() -> tuple[str, str, str]:
-    supabase_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
-    if supabase_url.lower().endswith("/rest/v1"):
-        supabase_url = supabase_url[: -len("/rest/v1")]
+    configured_url = os.getenv("SUPABASE_URL", "").strip()
+    supabase_url = ""
+    if configured_url:
+        parsed_url = urlsplit(configured_url)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+            raise RuntimeError(
+                "SUPABASE_URL must be a valid Supabase project base URL."
+            )
+        supabase_url = urlunsplit(
+            (parsed_url.scheme, parsed_url.netloc, "", "", "")
+        )
 
     config = {
         "SUPABASE_URL": supabase_url,

@@ -75,7 +75,8 @@ async def _admin_info(user: dict) -> OwnerInfo:
         ) from exc
     if role != "super_admin":
         logger.warning(
-            "Supabase Auth user was denied admin access because public.users.role is not super_admin."
+            "Admin sign-in denied: public.users has no matching user or role is not super_admin (role=%r).",
+            role,
         )
         raise HTTPException(status_code=403, detail="super_admin access required")
     return OwnerInfo(email=email, role=role)
@@ -119,13 +120,15 @@ async def login(input: LoginRequest, response: Response):
     except SupabaseError as exc:
         if exc.status_code in {400, 401, 422}:
             logger.info(
-                "Supabase Auth rejected an admin sign-in (HTTP %s).",
+                "Supabase Auth rejected an admin sign-in (HTTP %s): %s",
                 exc.status_code,
+                exc,
             )
             raise HTTPException(status_code=401, detail="Invalid email or password") from exc
         logger.error(
-            "Supabase Auth returned HTTP %s during admin sign-in.",
+            "Supabase Auth returned HTTP %s during admin sign-in: %s",
             exc.status_code,
+            exc,
         )
         raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
     except (RuntimeError, httpx.HTTPError) as exc:
@@ -138,7 +141,7 @@ async def login(input: LoginRequest, response: Response):
     user = session.get("user") or {}
     owner = await _admin_info(user)
     _set_auth_cookies(response, session)
-    logger.info("Supabase Auth owner sign-in succeeded.")
+    logger.info("Supabase Auth super_admin sign-in succeeded.")
     return owner
 
 
