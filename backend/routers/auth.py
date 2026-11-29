@@ -14,6 +14,7 @@ from lib.supabase_client import (
     auth_password_login,
     auth_refresh,
     auth_update_password,
+    get_public_user_role,
 )
 from models.ops import LoginRequest, OwnerInfo
 
@@ -60,14 +61,24 @@ def _clear_auth_cookies(response: Response) -> None:
         )
 
 
-def _owner_info(user: dict) -> OwnerInfo:
-    role = (user.get("app_metadata") or {}).get("role", "")
-    if role != "owner":
+async def _admin_info(user: dict) -> OwnerInfo:
+    email = str(user.get("email") or "").strip().lower()
+    if not email:
+        logger.warning("Supabase Auth user was denied admin access because email is missing.")
+        raise HTTPException(status_code=403, detail="super_admin access required")
+    try:
+        role = await get_public_user_role(email)
+    except (SupabaseError, RuntimeError, httpx.HTTPError) as exc:
+        logger.exception("Could not verify the admin role in public.users.")
+        raise HTTPException(
+            status_code=503, detail="Admin role lookup unavailable"
+        ) from exc
+    if role != "super_admin":
         logger.warning(
-            "Supabase Auth user was denied owner access because app_metadata.role is not owner."
+            "Supabase Auth user was denied admin access because public.users.role is not super_admin."
         )
-        raise HTTPException(status_code=403, detail="owner access required")
-    return OwnerInfo(email=user.get("email", ""), role=role)
+        raise HTTPException(status_code=403, detail="super_admin access required")
+    return OwnerInfo(email=email, role=role)
 
 
 async def require_owner(
@@ -81,8 +92,8 @@ async def require_owner(
     if harm_session:
         try:
             user = await auth_get_user(harm_session)
-            _owner_info(user)
-            return {"id": user["id"], "email": user["email"], "role": "owner"}
+            owner = await _admin_info(user)
+            return {"id": user["id"], "email": owner.email, "role": owner.role}
         except SupabaseError as exc:
             if exc.status_code not in {401, 403}:
                 raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
@@ -92,13 +103,13 @@ async def require_owner(
     try:
         session = await auth_refresh(harm_refresh)
         user = session.get("user") or await auth_get_user(session["access_token"])
-        _owner_info(user)
+        owner = await _admin_info(user)
     except SupabaseError as exc:
         if exc.status_code in {400, 401, 403, 422}:
             raise HTTPException(status_code=401, detail="session expired") from exc
         raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
     _set_auth_cookies(response, session)
-    return {"id": user["id"], "email": user["email"], "role": "owner"}
+    return {"id": user["id"], "email": owner.email, "role": owner.role}
 
 
 @router.post("/auth/login", response_model=OwnerInfo)
@@ -125,7 +136,7 @@ async def login(input: LoginRequest, response: Response):
             status_code=503, detail="Admin sign-in service unavailable"
         ) from exc
     user = session.get("user") or {}
-    owner = _owner_info(user)
+    owner = await _admin_info(user)
     _set_auth_cookies(response, session)
     logger.info("Supabase Auth owner sign-in succeeded.")
     return owner

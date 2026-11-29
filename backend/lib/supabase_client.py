@@ -106,6 +106,23 @@ async def auth_get_user(access_token: str) -> dict[str, Any]:
     )
 
 
+async def get_public_user_role(email: str) -> str | None:
+    rows = await supabase_request(
+        "GET",
+        "/rest/v1/users",
+        service_role=True,
+        params={
+            "select": "role",
+            "email": f"eq.{email.strip().lower()}",
+            "limit": "1",
+        },
+    )
+    if not isinstance(rows, list) or not rows:
+        return None
+    role = rows[0].get("role")
+    return role if isinstance(role, str) else None
+
+
 async def auth_logout(access_token: str) -> None:
     await supabase_request(
         "POST", "/auth/v1/logout", access_token=access_token

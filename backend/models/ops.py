@@ -18,7 +18,7 @@ class LoginRequest(BaseModel):
 
 class OwnerInfo(BaseModel):
     email: EmailStr
-    role: str = "owner"
+    role: str = "super_admin"
 
 
 class Transaction(BaseModel):

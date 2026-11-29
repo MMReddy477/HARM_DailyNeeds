@@ -9,8 +9,10 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _aware(dt: datetime | None) -> datetime | None:
-    # Normalize timestamps from the JSONB store so JavaScript Date parsing is consistent.
+def _aware(dt: datetime | str | None) -> datetime | None:
+    # Supabase JSONB records return datetime values as ISO strings.
+    if isinstance(dt, str):
+        dt = datetime.fromisoformat(dt.replace("Z", "+00:00"))
     if dt is not None and dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
     return dt

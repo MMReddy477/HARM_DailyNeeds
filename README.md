@@ -61,7 +61,7 @@ Import the repository from its root as one Vercel project. In the import screen,
 
 Add the environment variables from `.env.example` in Project Settings → Environment Variables, excluding `VITE_SUPABASE_*` unless frontend code directly uses Supabase. `SUPABASE_SERVICE_ROLE_KEY` and owner credentials must be server-only. `vercel.json` also configures the daily Vercel Cron jobs. Set `CRON_SECRET` in Vercel so cron requests are authenticated.
 
-The service-role backend accesses the private `harm_documents` table. Direct client access to the document store is blocked by RLS. Owner privileges are assigned through Supabase Auth `app_metadata.role`; the owner user is provisioned from the server-only bootstrap credentials on startup.
+The service-role backend accesses the private `harm_documents` table. Direct client access to the document store is blocked by RLS. Admin sign-in validates passwords with Supabase Auth (`auth.users`) and requires a matching `public.users` row with `role = 'super_admin'`. The configured owner bootstrap credentials create the Auth account; ensure its email and role are also present in `public.users`.
 
 ## Validation
 

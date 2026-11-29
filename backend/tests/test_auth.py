@@ -3,23 +3,71 @@ import logging
 import pytest
 from fastapi import HTTPException, Response
 
+from lib import supabase_client
 from models.ops import LoginRequest
 from routers import auth as auth_module
-from routers.auth import _owner_info
 
 
-def test_owner_access_uses_supabase_app_metadata_role():
-    owner = _owner_info(
-        {"email": "owner@example.com", "app_metadata": {"role": "owner"}}
+@pytest.mark.asyncio
+async def test_public_user_role_lookup_uses_normalized_email(monkeypatch):
+    request_args = {}
+
+    async def fake_request(method, path, **kwargs):
+        request_args.update(method=method, path=path, **kwargs)
+        return [{"role": "super_admin"}]
+
+    monkeypatch.setattr(supabase_client, "supabase_request", fake_request)
+
+    role = await supabase_client.get_public_user_role(" MMREDDY477@GMAIL.COM ")
+
+    assert role == "super_admin"
+    assert request_args["method"] == "GET"
+    assert request_args["path"] == "/rest/v1/users"
+    assert request_args["service_role"] is True
+    assert request_args["params"]["email"] == "eq.mmreddy477@gmail.com"
+
+
+@pytest.mark.asyncio
+async def test_admin_access_uses_public_users_role_not_auth_metadata(monkeypatch):
+    async def get_role(email):
+        assert email == "owner@example.com"
+        return "super_admin"
+
+    monkeypatch.setattr(auth_module, "get_public_user_role", get_role)
+    owner = await auth_module._admin_info(
+        {"email": "OWNER@example.com", "app_metadata": {"role": "customer"}}
     )
 
     assert owner.email == "owner@example.com"
-    assert owner.role == "owner"
+    assert owner.role == "super_admin"
 
+
+@pytest.mark.asyncio
+async def test_admin_access_denies_non_super_admin_role(monkeypatch):
+    async def get_role(email):
+        return "owner"
+
+    monkeypatch.setattr(auth_module, "get_public_user_role", get_role)
     with pytest.raises(HTTPException) as exc_info:
-        _owner_info({"email": "user@example.com", "app_metadata": {}})
+        await auth_module._admin_info({"email": "user@example.com"})
 
     assert exc_info.value.status_code == 403
+    assert exc_info.value.detail == "super_admin access required"
+
+
+@pytest.mark.asyncio
+async def test_login_returns_401_when_supabase_auth_rejects_credentials(monkeypatch):
+    async def reject_login(email, password):
+        raise auth_module.SupabaseError(401, "Invalid login credentials")
+
+    monkeypatch.setattr(auth_module, "auth_password_login", reject_login)
+    login_input = LoginRequest(email="owner@example.com", password="bad-password")
+
+    with pytest.raises(HTTPException) as exc_info:
+        await auth_module.login(login_input, Response())
+
+    assert exc_info.value.status_code == 401
+    assert exc_info.value.detail == "Invalid email or password"
 
 
 @pytest.mark.asyncio

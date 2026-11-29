@@ -26,7 +26,7 @@ export default function AdminLogin() {
       if (err instanceof ApiError && err.status === 401) {
         setError("Invalid email or password");
       } else if (err instanceof ApiError && err.status === 403) {
-        setError("This account does not have owner access.");
+        setError("This account does not have super admin access.");
       } else if (err instanceof ApiError && err.status >= 500) {
         setError("Admin sign-in is unavailable. Check the Vercel Function Logs.");
       } else {
