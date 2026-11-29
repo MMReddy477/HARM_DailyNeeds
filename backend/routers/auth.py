@@ -68,10 +68,21 @@ async def _admin_info(user: dict) -> OwnerInfo:
         raise HTTPException(status_code=403, detail="super_admin access required")
     try:
         role = await get_public_user_role(email)
-    except (SupabaseError, RuntimeError, httpx.HTTPError) as exc:
-        logger.exception("Could not verify the admin role in public.users.")
+    except SupabaseError as exc:
+        logger.exception(
+            "public.users role lookup failed with Supabase HTTP %s: %s",
+            exc.status_code,
+            exc,
+        )
+        detail = f"public.users role lookup failed (Supabase HTTP {exc.status_code}): {exc}"
         raise HTTPException(
-            status_code=503, detail="Admin role lookup unavailable"
+            status_code=503, detail=detail[:400]
+        ) from exc
+    except (RuntimeError, httpx.HTTPError) as exc:
+        logger.exception("Could not verify the admin role in public.users: %s", exc)
+        error = str(exc).strip() or type(exc).__name__
+        raise HTTPException(
+            status_code=503, detail=f"public.users role lookup failed: {error[:300]}"
         ) from exc
     if role != "super_admin":
         logger.warning(
@@ -79,6 +90,7 @@ async def _admin_info(user: dict) -> OwnerInfo:
             role,
         )
         raise HTTPException(status_code=403, detail="super_admin access required")
+    logger.info("public.users role check passed for super_admin.")
     return OwnerInfo(email=email, role=role)
 
 
@@ -139,6 +151,7 @@ async def login(input: LoginRequest, response: Response):
             status_code=503, detail="Admin sign-in service unavailable"
         ) from exc
     user = session.get("user") or {}
+    logger.info("Supabase Auth accepted login; checking public.users role.")
     owner = await _admin_info(user)
     _set_auth_cookies(response, session)
     logger.info("Supabase Auth super_admin sign-in succeeded.")

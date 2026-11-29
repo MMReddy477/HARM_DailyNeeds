@@ -56,6 +56,31 @@ async def test_admin_access_denies_non_super_admin_role(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_admin_role_lookup_error_is_logged_and_returned(monkeypatch, caplog):
+    async def successful_auth(email, password):
+        return {
+            "user": {"email": "owner@example.com"},
+            "access_token": "test-access-token",
+            "refresh_token": "test-refresh-token",
+        }
+
+    async def fail_role_lookup(email):
+        raise auth_module.SupabaseError(403, "permission denied for table users")
+
+    monkeypatch.setattr(auth_module, "auth_password_login", successful_auth)
+    monkeypatch.setattr(auth_module, "get_public_user_role", fail_role_lookup)
+    login_input = LoginRequest(email="owner@example.com", password="valid-password")
+
+    with caplog.at_level(logging.ERROR, logger="routers.auth"):
+        with pytest.raises(HTTPException) as exc_info:
+            await auth_module.login(login_input, Response())
+
+    assert exc_info.value.status_code == 503
+    assert "permission denied for table users" in exc_info.value.detail
+    assert "permission denied for table users" in caplog.text
+
+
+@pytest.mark.asyncio
 async def test_login_returns_401_when_supabase_auth_rejects_credentials(monkeypatch):
     async def reject_login(email, password):
         raise auth_module.SupabaseError(401, "Invalid login credentials")

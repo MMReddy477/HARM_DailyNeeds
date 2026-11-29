@@ -23,12 +23,33 @@ export default function AdminLogin() {
       navigate("/admin", { replace: true });
     },
     onError: (err) => {
+      const apiDetail =
+        err instanceof ApiError &&
+        typeof err.body === "object" &&
+        err.body !== null &&
+        "detail" in err.body &&
+        typeof err.body.detail === "string"
+          ? err.body.detail
+          : undefined;
+
+      if (err instanceof ApiError) {
+        console.error("Admin login API request failed.", {
+          status: err.status,
+          detail: apiDetail ?? err.body,
+        });
+      } else {
+        console.error("Admin login request failed.", err);
+      }
+
       if (err instanceof ApiError && err.status === 401) {
         setError("Invalid email or password");
       } else if (err instanceof ApiError && err.status === 403) {
         setError("This account does not have super admin access.");
       } else if (err instanceof ApiError && err.status >= 500) {
-        setError("Admin sign-in is unavailable. Check the Vercel Function Logs.");
+        setError(
+          apiDetail ??
+            `Server returned HTTP ${err.status} without diagnostic details. Check the Vercel Function Logs.`,
+        );
       } else {
         setError("Login failed. Please try again.");
       }

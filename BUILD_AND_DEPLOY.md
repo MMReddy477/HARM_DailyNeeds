@@ -32,7 +32,7 @@ Do not expose `SUPABASE_SERVICE_ROLE_KEY` or owner credentials via `VITE_*` vari
 
 ## Supabase setup
 
-Apply `supabase/migrations/001_initial_schema.sql` in the Supabase SQL Editor before the first deployment. It creates the service-only JSONB document table, profile/role table and trigger, RLS policy, indexes, and private file bucket.
+Apply `supabase/migrations/001_initial_schema.sql` and `supabase/migrations/002_users_admin_role_access.sql` in order in the Supabase SQL Editor before deployment. The second migration grants only the backend `service_role` permission to read `public.users` for the super-admin role check; keep `SUPABASE_SERVICE_ROLE_KEY` server-only.
 
 The backend creates the configured owner in Supabase Auth on first startup and seeds missing catalog items. Existing production records are not transferred automatically; import any required records before switching traffic.
 
