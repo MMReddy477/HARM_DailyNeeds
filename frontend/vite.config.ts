@@ -1,5 +1,5 @@
 import path from "node:path";
-import { defineConfig, type UserConfig } from "vite";
+import { defineConfig, loadEnv, type UserConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { visualEdits } from "@emergentbase/visual-edits/vite";
@@ -34,7 +34,8 @@ if (!hotReloadDisabled) {
 }
 
 // https://vite.dev/config/
-export default defineConfig(async () => {
+export default defineConfig(async ({ mode }) => {
+  const env = loadEnv(mode, path.resolve(__dirname, ".."), "");
   const emergentOverlay = await loadEmergentOverlay();
   return {
     plugins: [
@@ -103,7 +104,7 @@ export default defineConfig(async () => {
       // absolute backend URL. Target is the FastAPI dev server (supervisor: backend).
       proxy: {
         "/api": {
-          target: "http://localhost:8001",
+          target: env.API_PROXY_TARGET || "http://localhost:8001",
           changeOrigin: true,
         },
       },

@@ -11,19 +11,19 @@ import { beginSession } from "@/lib/session";
 import type { OwnerInfo } from "@/lib/types";
 
 export default function AdminLogin() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const login = useMutation({
-    mutationFn: () => apiPost<OwnerInfo>("/auth/login", { username, password }),
+    mutationFn: () => apiPost<OwnerInfo>("/auth/login", { email, password }),
     onSuccess: () => {
       beginSession();
       navigate("/admin", { replace: true });
     },
     onError: (err) => {
-      setError(err instanceof ApiError && err.status === 401 ? "Invalid username or password" : "Login failed. Please try again.");
+      setError(err instanceof ApiError && err.status === 401 ? "Invalid email or password" : "Login failed. Please try again.");
     },
   });
 
@@ -71,13 +71,14 @@ export default function AdminLogin() {
 
           <div className="mt-6 space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="admin-username">Username</Label>
+              <Label htmlFor="admin-email">Email</Label>
               <Input
-                id="admin-username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                autoComplete="username"
-                data-testid="admin-login-username-input"
+                id="admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                data-testid="admin-login-email-input"
               />
             </div>
             <div className="space-y-1.5">
@@ -96,7 +97,7 @@ export default function AdminLogin() {
                 {error}
               </p>
             ) : null}
-            <Button type="submit" className="w-full" disabled={!username || !password || login.isPending} data-testid="admin-login-submit-button">
+            <Button type="submit" className="w-full" disabled={!email || !password || login.isPending} data-testid="admin-login-submit-button">
               {login.isPending ? "Signing in…" : "Sign In"}
             </Button>
           </div>

@@ -6,7 +6,7 @@ Branding is FIXED: name "H.A.R.M DAILY NEEDS", tagline "Trusted by Families, Stu
 royal purple (#581C87 / #3B0764) + gold theme. Phone/WhatsApp: +91 8374778183.
 
 ## Stack
-FastAPI + Mongo (motor) backend under /api; Vite + React 19 + TS + Tailwind v4 + shadcn frontend.
+FastAPI backend under /api; Vite + React 19 + TS + Tailwind v4 + shadcn frontend; Supabase Postgres JSONB document store and Supabase Auth.
 
 ## Routes (frontend)
 - `/` Home: hero, brand strip, 9 service cards, Best Sellers + New Arrivals rails, Print & Xerox rate cards +
@@ -17,21 +17,21 @@ FastAPI + Mongo (motor) backend under /api; Vite + React 19 + TS + Tailwind v4 +
 - `/print-xerox`, `/location`, `/reviews`
 - `/admin/login` (owner only, linked by lock icon in nav + "Owner Login" in footer), `/admin` dashboard.
 
-## Data model (Mongo collections)
+## Data model (Supabase JSONB collections)
 - products: id, name, category (Stationery | Note Books | Office Supplies | Daily Needs | Gift Shop), subcategory,
   brand, price, unit, image, description, stock, is_best_seller, is_new, available, created_at, updated_at
 - reviews: id, name, rating 1-5, comment, created_at
 - transactions: id, type (sale | xerox-bw | xerox-color | print | scan | lamination | binding | photo-print |
   money-transfer), amount, quantity, description, product_id, product_name, category, recorded_date (IST), created_at.
   type=sale with product_id decrements product stock (400 if insufficient).
-- users (owner), sessions (httpOnly cookie `harm_session`, 7 days), ai_chats (assistant history)
+- Supabase Auth users (owner role in app metadata), `harm_documents` JSONB records, AI chat history
 
 ## API
 Public: GET /api/products (category, subcategory, brand, q, flag=best|new), GET /api/products/{id},
 GET/POST /api/reviews, POST /api/ai/ask (SSE stream: data:{delta} ... data:{done,reply}).
 Owner (cookie): POST/PATCH/DELETE /api/products, DELETE /api/reviews/{id}, POST/GET /api/revenue,
 GET /api/revenue/summary (analytics), GET /api/export/excel, GET /api/export/pdf, POST /api/ai/describe,
-POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me.
+POST /api/auth/login (email/password), POST /api/auth/logout, GET /api/auth/me.
 
 ## AI (Emergent LLM key, OpenAI gpt-5.4)
 - Storefront "Ask H.A.R.M" assistant — grounded on store facts + live product list, streamed.

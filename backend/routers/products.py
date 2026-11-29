@@ -3,7 +3,6 @@ import re
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
-from pymongo import ReturnDocument
 
 from lib.db import db
 from models.catalog import (
@@ -82,7 +81,7 @@ async def update_product(id: str, input: ProductUpdate, owner: dict = Depends(re
                 {"product_id": id, "name": before["name"], "old": before["price"], "new": changes["price"], "created_at": utcnow()}
             )
     doc = await db.products.find_one_and_update(
-        {"id": id}, {"$set": changes}, return_document=ReturnDocument.AFTER
+        {"id": id}, {"$set": changes}, return_document=True
     )
     if not doc:
         raise HTTPException(status_code=404, detail="product not found")

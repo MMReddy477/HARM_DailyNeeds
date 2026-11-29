@@ -2,77 +2,50 @@
 
 ## Project layout
 
-- **Project type:** Full-stack React + Vite frontend with a FastAPI backend and MongoDB.
-- **Root npm manifest:** `package.json` (npm workspace for `frontend/`).
-- **Root npm lockfile:** `package-lock.json`.
+- **Frontend:** React 19 + TypeScript + Vite in `frontend/`.
+- **API:** FastAPI exposed by the Vercel Python function in `api/index.py`.
+- **Database, Auth, and Storage:** Supabase Postgres, Supabase Auth, and a private Storage bucket.
 - **Vercel Root Directory:** `.` (repository root).
 
-## Local validation
+## Vercel project settings
 
-Use Node.js `>=22.12.0 <25` and Python 3.13:
+Use the **Other** framework preset, repository root as the Root Directory, and the checked-in `vercel.json`. The configuration builds `api/index.py` using `@vercel/python` and the Vite frontend using `@vercel/static-build`.
+
+Add these server environment variables in Vercel:
+
+```text
+SUPABASE_URL=<Supabase project URL>
+SUPABASE_ANON_KEY=<Supabase publishable/anon key>
+SUPABASE_SERVICE_ROLE_KEY=<Supabase service-role/secret key>
+SUPABASE_OWNER_EMAIL=<owner email>
+SUPABASE_OWNER_PASSWORD=<strong owner password>
+SUPABASE_STORAGE_BUCKET=harm-daily-needs
+APP_TZ=Asia/Kolkata
+CRON_SECRET=<random cron secret>
+```
+
+Do not expose `SUPABASE_SERVICE_ROLE_KEY` or owner credentials via `VITE_*` variables. The frontend and API share an origin and use the relative `/api` URL; no API origin variable is needed. The two `VITE_SUPABASE_*` entries in `.env.example` are safe publishable client credentials, but current authentication is handled by the API using HttpOnly cookies.
+
+## Supabase setup
+
+Apply `supabase/migrations/001_initial_schema.sql` in the Supabase SQL Editor before the first deployment. It creates the service-only JSONB document table, profile/role table and trigger, RLS policy, indexes, and private file bucket.
+
+The backend creates the configured owner in Supabase Auth on first startup and seeds missing catalog items. Existing production records are not transferred automatically; import any required records before switching traffic.
+
+Vercel Cron uses UTC schedules:
+
+- Morning stock report: `30 1 * * *` (07:00 Asia/Kolkata)
+- Milk list: `30 15 * * *` (21:00 Asia/Kolkata)
+- Closing report: `30 17 * * *` (23:00 Asia/Kolkata)
+
+Vercel sends the configured `CRON_SECRET` as a bearer token. Keep the Supabase Storage bucket private; uploads and downloads pass through the authenticated backend.
+
+## Local checks
 
 ```powershell
 npm ci
+npm run typecheck
 npm run build
-python -m pip install -r backend/requirements.txt
-python -m py_compile backend/serve_local.py
+py -m pip install -r backend\requirements.txt
+py -m compileall -q backend api
 ```
-
-The Vite build output is `frontend/dist`. Start the combined FastAPI server with:
-
-```powershell
-npm start
-```
-
-It serves both the frontend and `/api` on the port provided by the environment (3000 locally).
-
-## Vercel multi-project configuration
-
-Vercel does not support the suggested `services` object or a container framework value in `vercel.json`. This repository is configured as two Vercel projects:
-
-### Backend project
-
-- **Root Directory:** `backend`
-- **Framework preset:** Other
-- **Builds:** `backend/vercel.json` packages `api/index.py` with `@vercel/python`
-- Provide these environment variables:
-
-```text
-MONGO_URL=<your MongoDB Atlas connection URI>
-DB_NAME=harm_daily_needs
-HARM_ADMIN_USERNAME=<owner username>
-HARM_ADMIN_PASSWORD=<strong owner password>
-APP_TZ=Asia/Kolkata
-CORS_ORIGINS=https://<frontend-project>.vercel.app
-CRON_SECRET=<random cron secret>
-SUPABASE_URL=<optional Supabase project URL>
-SUPABASE_SERVICE_ROLE_KEY=<optional server-only Storage key>
-SUPABASE_STORAGE_BUCKET=harm-daily-needs
-SUPABASE_DATABASE_URL=<optional pooled PostgreSQL URL>
-DATABASE_BACKEND=mongo
-```
-
-### Frontend project
-
-- **Root Directory:** `frontend`
-- **Framework preset:** Vite
-- Set `VITE_API_BASE_URL=https://<backend-project>.vercel.app`
-
-The frontend and backend normally use different origins. Configure CORS on the backend and keep the frontend project HTTPS. The backend sets its session cookie with `Secure; SameSite=None` on Vercel.
-
-Vercel Cron invokes `/api/cron/morning-stock`, `/api/cron/milk-list`, and `/api/cron/closing-report` from the backend project.
-
-## Supabase preparation
-
-The repository includes a generic JSONB staging migration at [supabase/migrations/001_mongo_compat_schema.sql](../supabase/migrations/001_mongo_compat_schema.sql). Apply it from the Supabase SQL Editor, then set `MONGO_URL` and `SUPABASE_DATABASE_URL` and run:
-
-```powershell
-Set-Location backend
-py migrate_to_supabase.py
-```
-
-When Supabase credentials are provided, uploaded product and print files use Supabase Storage automatically. `SUPABASE_DATABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` must remain server-only environment variables. Never add either value to a `VITE_*` variable or commit it to the repository.
-
-## Deployment diagnostics
-
-The missing-root-`package.json` error is addressed by the root workspace manifest and lockfile. If a deploy reports that file missing again, verify the backend and frontend Root Directories are `backend` and `frontend`, respectively.

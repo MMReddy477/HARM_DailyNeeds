@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, EmailStr, Field
 
 from models.catalog import Product, _aware
 
@@ -12,12 +12,12 @@ def utcnow() -> datetime:
 
 
 class LoginRequest(BaseModel):
-    username: str
+    email: EmailStr
     password: str
 
 
 class OwnerInfo(BaseModel):
-    username: str
+    email: EmailStr
     role: str = "owner"
 
 

@@ -6,14 +6,13 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from lib.db import client, db, ensure_indexes
-from lib.security import hash_password
+from lib.db import db, ensure_indexes, ensure_initial_owner
 
 IST = ZoneInfo("Asia/Kolkata")
 IMG = "https://static.prod-images.emergentagent.com/jobs/a22da722-1531-450f-80dd-4e90a44395d3/images/{h}.jpeg"
 
-OWNER_USERNAME = os.environ.get("HARM_ADMIN_USERNAME", "").strip().upper()
-OWNER_PASSWORD = os.environ.get("HARM_ADMIN_PASSWORD", "")
+OWNER_EMAIL = os.environ.get("SUPABASE_OWNER_EMAIL", "").strip().lower()
+OWNER_PASSWORD = os.environ.get("SUPABASE_OWNER_PASSWORD", "")
 
 # (slug, name, category, subcategory, brand, price, unit, image-hash, description, stock, best, new)
 PRODUCTS: list[tuple] = [
@@ -147,9 +146,14 @@ async def seed_products() -> int:
     """Insert missing catalog products without changing existing inventory or prices."""
     await db.products.create_index("id", unique=True, name="id")
     now = utcnow()
+    existing_products = {
+        product["id"]: product
+        for product in await db.products.find({}, {"_id": 0}).to_list(2000)
+    }
     inserted = 0
+    new_products = []
     for i, (slug, name, category, sub, brand, price, unit, img, desc, stock, best, new) in enumerate(PRODUCTS):
-        existing = await db.products.find_one({"id": slug_id(slug)})
+        existing = existing_products.get(slug_id(slug))
         if existing:
             # never clobber owner edits (stock, price, photos) on re-seed — only backfill new fields
             backfill = {k: v for k, v in {"cost_price": round(price * 0.72, 2), "reorder_level": 5, "expiry_date": ""}.items() if k not in existing}
@@ -179,59 +183,80 @@ async def seed_products() -> int:
             "created_at": now - timedelta(hours=i * 7),
             "updated_at": now - timedelta(hours=i * 7),
         }
-        await db.products.insert_one(doc)
+        new_products.append(doc)
         inserted += 1
+    if new_products:
+        await db.products.insert_many(new_products, upsert=True)
     return inserted
 
 
 async def seed() -> None:
-    if not OWNER_USERNAME or not OWNER_PASSWORD:
-        raise RuntimeError("Set HARM_ADMIN_USERNAME and HARM_ADMIN_PASSWORD before seeding.")
-
-    # Owner account (upsert by username)
-    await db.users.update_one(
-        {"username": OWNER_USERNAME},
-        {
-            "$set": {"password_hash": hash_password(OWNER_PASSWORD), "role": "owner"},
-            "$setOnInsert": {"id": str(uuid.uuid4())},
-        },
-        upsert=True,
-    )
+    if not OWNER_EMAIL or not OWNER_PASSWORD:
+        raise RuntimeError("Set SUPABASE_OWNER_EMAIL and SUPABASE_OWNER_PASSWORD before seeding.")
+    await ensure_initial_owner()
 
     # Products (replace by deterministic id)
     await seed_products()
 
     if await db.kits.count_documents({}) == 0:
-        for sort, kname, crange, kdesc, items in KITS:
-            await db.kits.insert_one({"id": str(uuid.uuid4()), "name": kname, "class_range": crange, "description": kdesc,
-                                      "items": [{"product_id": slug_id(s), "qty": q} for s, q in items], "sort": sort})
+        await db.kits.insert_many(
+            [
+                {
+                    "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"harm-kit-{kname}")),
+                    "name": kname,
+                    "class_range": crange,
+                    "description": kdesc,
+                    "items": [{"product_id": slug_id(s), "qty": q} for s, q in items],
+                    "sort": sort,
+                }
+                for sort, kname, crange, kdesc, items in KITS
+            ],
+            upsert=True,
+        )
     await db.settings.update_one({"id": "store"}, {"$setOnInsert": {"id": "store"}}, upsert=True)
     # backfill cost on seeded sales so profit reports are meaningful
+    products = {
+        product["id"]: product
+        for product in await db.products.find({}, {"_id": 0}).to_list(2000)
+    }
     async for t in db.transactions.find({"type": "sale", "cost": {"$exists": False}}):
-        p = await db.products.find_one({"id": t.get("product_id")})
+        p = products.get(t.get("product_id"))
         cost = float(p.get("cost_price", 0)) * t.get("quantity", 1) if p else 0
         await db.transactions.update_one({"_id": t["_id"]}, {"$set": {"cost": cost}})
 
     # Reviews (only once — never overwrite customer submissions)
     if await db.reviews.count_documents({}) == 0:
-        for r in REVIEWS:
-            await db.reviews.insert_one(
+        await db.reviews.insert_many(
+            [
                 {
-                    "id": str(uuid.uuid4()),
+                    "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"harm-review-{r['name']}")),
                     "name": r["name"],
                     "rating": r["rating"],
                     "comment": r["comment"],
                     "created_at": utcnow() - timedelta(days=r["days_ago"]),
                 }
-            )
+                for r in REVIEWS
+            ],
+            upsert=True,
+        )
 
     # Revenue history (only once)
     if await db.transactions.count_documents({}) == 0:
+        products_by_slug = {
+            slug_id(slug): products.get(slug_id(slug))
+            for slug, *_ in PRODUCTS
+        }
+        transactions = []
         for offset, type_, desc, qty, amount, slug in REVENUE:
-            product = await db.products.find_one({"id": slug_id(slug)}) if slug else None
-            await db.transactions.insert_one(
+            product = products_by_slug.get(slug_id(slug)) if slug else None
+            transactions.append(
                 {
-                    "id": str(uuid.uuid4()),
+                    "id": str(
+                        uuid.uuid5(
+                            uuid.NAMESPACE_URL,
+                            f"harm-revenue-{offset}-{type_}-{desc}",
+                        )
+                    ),
                     "type": type_,
                     "amount": amount,
                     "quantity": qty,
@@ -245,6 +270,7 @@ async def seed() -> None:
                     "created_at": utcnow() - timedelta(days=offset, hours=2),
                 }
             )
+        await db.transactions.insert_many(transactions, upsert=True)
 
     await ensure_indexes()
     print(
@@ -255,4 +281,3 @@ async def seed() -> None:
 
 if __name__ == "__main__":
     asyncio.run(seed())
-    client.close()

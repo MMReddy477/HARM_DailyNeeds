@@ -8,7 +8,7 @@ spends turns.
 
 ## 1. Environment state at start
 
-Every service (frontend, backend, mongodb) is ALREADY RUNNING under supervisor
+The frontend and backend are ALREADY RUNNING under supervisor
 and the preview URL is healthy when your session begins — the "preview must start
 before the first ask_human" precondition is ALREADY MET, and nothing you run can
 make it more true. Do not run `supervisorctl status`, curl a health endpoint, or
@@ -44,12 +44,11 @@ filename and `quality` is JPEG-only; `page.goto` needs an absolute
 - **Frontend charts**: `recharts` (with `react-is` pinned to the React 19 line). `<Tooltip formatter={(value: number,
   name: string) => …}>` and `labelFormatter={(label: string) => …}` type-check as on recharts 2: the template's
   `recharts` alias (`src/lib/recharts.tsx`) restores Tooltip's generic typing; the raw package is `recharts-upstream`.
-- **Backend** (`backend/requirements.txt`): `fastapi`, `uvicorn`, `motor`,
-  `pymongo`, `pydantic` v2, `python-dotenv`, `httpx`, `requests`, `pandas`,
+- **Backend** (`backend/requirements.txt`): `fastapi`, `uvicorn`, `pydantic` v2,
+  `python-dotenv`, `httpx`, `requests`, `pandas`,
   `numpy`, `openpyxl`, `emergentintegrations`, `boto3`, `typer`, `pytest` +
-  `pytest-asyncio`/`xdist`; auth and uploads are covered too — `pyjwt`,
-  `python-jose`, `passlib`, `cryptography`, `email-validator`,
-  `python-multipart`.
+  `pytest-asyncio`/`xdist`; Supabase Auth and Storage use the shared async
+  `httpx` client, and uploads also require `python-multipart`.
 - **Absent**, install before use: `leaflet`/`@types/leaflet`, any
   other icon pack, any font package outside the §2 manifest.
 
@@ -60,12 +59,12 @@ This list is why you never need to read `package.json` or list `node_modules`.
 | Path | Purpose |
 |---|---|
 | `backend/server.py` | FastAPI bootstrap: `app = FastAPI()`, `api_router = APIRouter(prefix="/api")`, routes registered on the **router**, `app.include_router(api_router)` last. `status` is the pattern to copy |
-| `backend/lib/db.py` | ships the motor client + `db` handle and self-loads `.env`; import it from `server.py` *and* every router — defining `db` in `server.py` and importing it back is a circular import. Also holds `INDEXES` (one entry per collection) which `ensure_indexes()` applies at startup |
+| `backend/lib/db.py` | exports the Supabase-backed `db` document adapter and Auth bootstrap; import it from `server.py` and each router |
 | `backend/models/*.py` | Pydantic v2 request/response models once `server.py` gets crowded — package exists with `__init__.py`, just add modules |
 | `backend/routers/*.py` | one `APIRouter` per resource, mounted from `server.py` — package exists with `__init__.py`, just add modules |
 | `backend/seed.py` | **create this** for seed data; run `cd /app/backend && python seed.py`. Idempotent, not imported by `server.py`, and gets env + client via `from lib.db import db, ensure_indexes`; if it drops collections, `await ensure_indexes()` afterwards (drop discards indexes) |
 | `backend/lib/dates.py` | `today_iso(tz=None)` — server-side "today"; pod clock is UTC |
-| `backend/.env` | `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS`; loaded by `python-dotenv`, read via `os.environ` |
+| `backend/.env` | Supabase URL, anon key, service-role key, and owner bootstrap credentials; loaded by `python-dotenv` |
 | `frontend/src/main.tsx` | mounts `StrictMode` + `QueryClientProvider` + `BrowserRouter` around `<App />`. One Router and one `QueryClientProvider` per app: don't mount either again anywhere (a second Router breaks routing; `<Routes>` in `App.tsx` just works) |
 | `frontend/src/App.tsx` | the `<Routes>` table — one `<Route>` per page, added in the same edit that creates the page. A page with no `<Route>` is unreachable, and any URL without a matching `<Route>` renders a **blank page** — `<Routes>` matches nothing and mounts nothing |
 | `frontend/src/pages/*.tsx` | one screen per file, default-exported, imported into `App.tsx` as `@/pages/<Name>`; `Home.tsx` ships as the worked example |
@@ -117,17 +116,14 @@ with `expireAfterSeconds`. Changing the keys or options of an existing index is
 rejected at startup (logged, old index kept): drop it first,
 `await db.things.drop_index("id")` from `seed.py`, then restart.
 
-Ids are string `uuid4`, never Mongo `ObjectId` (not JSON-serializable, leaks into
-response bodies). Mongo is async motor: `await db.things.insert_one(...)`,
+Ids are strings and JSONB values must be JSON serializable. The Supabase document
+adapter is asynchronous: `await db.things.insert_one(...)`,
 `await db.things.find().to_list(1000)`. FastAPI rejects a bad body with `422` and
 a `{"detail": [...]}` payload before your handler runs — `ApiError.body` carries it.
 
-**Datetimes are the same class of trap as `ObjectId`, and more expensive.** BSON
-stores UTC but motor hands back **naive** `datetime` objects. Subtracting or
-comparing one against an aware `datetime.now(timezone.utc)` raises `TypeError`
-and surfaces as a 500 (the classic "stop the timer" bug). Normalise on read —
-`dt.replace(tzinfo=timezone.utc)` — and store aware UTC on write, so Pydantic
-serialises with the offset and JavaScript `new Date(...)` parses it correctly.
+**Datetimes need explicit serialization.** The Supabase JSONB adapter stores
+datetime and date values as ISO-8601 strings; keep comparisons timezone-aware
+and serialize consistently so JavaScript `new Date(...)` parses them correctly.
 
 ### The app is also served with no backend — never gate a page on a fetch
 
@@ -184,7 +180,7 @@ stale content as live after the backend goes away.
 | frontend `erasableSyntaxOnly` | no `enum`, no constructor parameter properties (declare fields, assign in the body) |
 | frontend `strict: true` | never loosen it to clear an error; fix the type |
 | backend route on `app` instead of `api_router` | lands outside `/api`, so the Vite proxy never reaches it — always the router |
-| backend is fully async | `async def` handlers, `await` every motor call; a sync handler blocks the loop |
+| backend is fully async | `async def` handlers, `await` every Supabase data call; a sync handler blocks the loop |
 | lint is oxlint | `react/rules-of-hooks` = error; `react/only-export-components` = warn → hoist inline components out of render |
 | logout without `endSession()` | previous account's react-query cache renders for the next login — route every sign-out through `lib/session` |
 

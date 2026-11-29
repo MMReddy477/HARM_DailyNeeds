@@ -10,7 +10,7 @@ def utcnow() -> datetime:
 
 
 def _aware(dt: datetime | None) -> datetime | None:
-    # motor hands naive UTC datetimes back from BSON — normalise so JS Date() parses them.
+    # Normalize timestamps from the JSONB store so JavaScript Date parsing is consistent.
     if dt is not None and dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
     return dt

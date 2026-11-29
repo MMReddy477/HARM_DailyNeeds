@@ -1,20 +1,25 @@
-"""Owner auth: httpOnly-cookie sessions. Owner login button is the only public entry."""
-import re
-import secrets
+"""Supabase Auth email/password login and owner-only authorization."""
+
 import os
-from datetime import timedelta
 
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 
-from lib.db import db
-from lib.security import hash_password, verify_password
-from models.ops import LoginRequest, OwnerInfo, utcnow
+from lib.supabase_client import (
+    SupabaseError,
+    auth_get_user,
+    auth_logout,
+    auth_password_login,
+    auth_refresh,
+    auth_update_password,
+)
+from models.ops import LoginRequest, OwnerInfo
 
 router = APIRouter(tags=["auth"])
 
-COOKIE_NAME = "harm_session"
-SESSION_DAYS = 7
+ACCESS_COOKIE = "harm_session"
+REFRESH_COOKIE = "harm_refresh"
+REFRESH_DAYS = 30
 
 
 class PasswordChange(BaseModel):
@@ -22,84 +27,126 @@ class PasswordChange(BaseModel):
     new_password: str = Field(min_length=12, max_length=128)
 
 
-async def require_owner(harm_session: str | None = Cookie(default=None)) -> dict:
-    """FastAPI dependency guarding every admin route. Raises 401 without a live session."""
-    if not harm_session:
-        raise HTTPException(status_code=401, detail="login required")
-    session = await db.sessions.find_one({"token": harm_session})
-    if not session:
-        raise HTTPException(status_code=401, detail="invalid session")
-    expires = session.get("expires_at")
-    # motor returns naive UTC datetimes — normalise before comparing with aware now().
-    if expires is not None and expires.tzinfo is None:
-        from datetime import timezone
+def _set_auth_cookies(response: Response, session: dict) -> None:
+    secure = os.environ.get("VERCEL") == "1" or os.environ.get("APP_ENV") == "production"
+    response.set_cookie(
+        ACCESS_COOKIE,
+        session["access_token"],
+        httponly=True,
+        secure=secure,
+        samesite="lax",
+        max_age=max(60, int(session.get("expires_in", 3600))),
+        path="/",
+    )
+    response.set_cookie(
+        REFRESH_COOKIE,
+        session["refresh_token"],
+        httponly=True,
+        secure=secure,
+        samesite="lax",
+        max_age=REFRESH_DAYS * 86400,
+        path="/",
+    )
 
-        expires = expires.replace(tzinfo=timezone.utc)
-    if expires is None or expires < utcnow():
+
+def _clear_auth_cookies(response: Response) -> None:
+    secure = os.environ.get("VERCEL") == "1" or os.environ.get("APP_ENV") == "production"
+    for name in (ACCESS_COOKIE, REFRESH_COOKIE):
+        response.delete_cookie(
+            name, path="/", secure=secure, httponly=True, samesite="lax"
+        )
+
+
+def _owner_info(user: dict) -> OwnerInfo:
+    role = (user.get("app_metadata") or {}).get("role", "")
+    if role != "owner":
+        raise HTTPException(status_code=403, detail="owner access required")
+    return OwnerInfo(email=user.get("email", ""), role=role)
+
+
+async def require_owner(
+    response: Response,
+    harm_session: str | None = Cookie(default=None),
+    harm_refresh: str | None = Cookie(default=None),
+) -> dict:
+    if not harm_session and not harm_refresh:
+        raise HTTPException(status_code=401, detail="login required")
+
+    if harm_session:
+        try:
+            user = await auth_get_user(harm_session)
+            _owner_info(user)
+            return {"id": user["id"], "email": user["email"], "role": "owner"}
+        except SupabaseError as exc:
+            if exc.status_code not in {401, 403}:
+                raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
+
+    if not harm_refresh:
         raise HTTPException(status_code=401, detail="session expired")
-    return {"username": session.get("username", ""), "role": "owner"}
+    try:
+        session = await auth_refresh(harm_refresh)
+        user = session.get("user") or await auth_get_user(session["access_token"])
+        _owner_info(user)
+    except SupabaseError as exc:
+        if exc.status_code in {400, 401, 403, 422}:
+            raise HTTPException(status_code=401, detail="session expired") from exc
+        raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
+    _set_auth_cookies(response, session)
+    return {"id": user["id"], "email": user["email"], "role": "owner"}
 
 
 @router.post("/auth/login", response_model=OwnerInfo)
 async def login(input: LoginRequest, response: Response):
-    username = input.username.strip()
-    user = await db.users.find_one(
-        {"username": {"$regex": f"^{re.escape(username)}$", "$options": "i"}}
-    )
-    if not user or not verify_password(input.password, user.get("password_hash", "")):
-        raise HTTPException(status_code=401, detail="Invalid username or password")
-    token = secrets.token_urlsafe(32)
-    await db.sessions.insert_one(
-        {
-            "token": token,
-            "username": user["username"],
-            "expires_at": utcnow() + timedelta(days=SESSION_DAYS),
-        }
-    )
-    response.set_cookie(
-        key=COOKIE_NAME,
-        value=token,
-        httponly=True,
-        secure=os.environ.get("APP_ENV", "").lower() == "production" or os.environ.get("VERCEL") == "1",
-        samesite="none" if os.environ.get("VERCEL") == "1" else "lax",
-        max_age=SESSION_DAYS * 86400,
-        path="/",
-    )
-    return OwnerInfo(username=user["username"], role=user.get("role", "owner"))
+    try:
+        session = await auth_password_login(input.email, input.password)
+    except SupabaseError as exc:
+        if exc.status_code in {400, 401, 422}:
+            raise HTTPException(status_code=401, detail="Invalid email or password") from exc
+        raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
+    user = session.get("user") or {}
+    owner = _owner_info(user)
+    _set_auth_cookies(response, session)
+    return owner
 
 
 @router.post("/auth/logout", status_code=204)
-async def logout(response: Response, harm_session: str | None = Cookie(default=None)):
-    if harm_session:
-        await db.sessions.delete_one({"token": harm_session})
-    response.delete_cookie(
-        COOKIE_NAME,
-        path="/",
-        secure=os.environ.get("APP_ENV", "").lower() == "production" or os.environ.get("VERCEL") == "1",
-        samesite="none" if os.environ.get("VERCEL") == "1" else "lax",
-    )
+async def logout(
+    response: Response,
+    harm_session: str | None = Cookie(default=None),
+    harm_refresh: str | None = Cookie(default=None),
+):
+    access_token = harm_session
+    if not access_token and harm_refresh:
+        try:
+            session = await auth_refresh(harm_refresh)
+            access_token = session.get("access_token")
+        except SupabaseError as exc:
+            if exc.status_code not in {400, 401, 403, 422}:
+                raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
+    if access_token:
+        try:
+            await auth_logout(access_token)
+        except SupabaseError as exc:
+            if exc.status_code not in {401, 403}:
+                raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
+    _clear_auth_cookies(response)
 
 
 @router.get("/auth/me", response_model=OwnerInfo)
 async def me(owner: dict = Depends(require_owner)):
-    return OwnerInfo(username=owner["username"], role=owner["role"])
+    return OwnerInfo(email=owner["email"], role=owner["role"])
 
 
 @router.post("/auth/password")
 async def change_password(
     input: PasswordChange,
     owner: dict = Depends(require_owner),
-    harm_session: str | None = Cookie(default=None),
 ) -> dict[str, str]:
-    user = await db.users.find_one({"username": owner["username"]})
-    if not user or not verify_password(input.current_password, user.get("password_hash", "")):
-        raise HTTPException(status_code=401, detail="Current password is incorrect")
-
-    await db.users.update_one(
-        {"username": owner["username"]},
-        {"$set": {"password_hash": hash_password(input.new_password)}},
-    )
-    await db.sessions.delete_many(
-        {"username": owner["username"], "token": {"$ne": harm_session}}
-    )
+    try:
+        session = await auth_password_login(owner["email"], input.current_password)
+        await auth_update_password(session["access_token"], input.new_password)
+    except SupabaseError as exc:
+        if exc.status_code in {400, 401, 422}:
+            raise HTTPException(status_code=401, detail="Current password is incorrect") from exc
+        raise HTTPException(status_code=502, detail="Supabase Auth unavailable") from exc
     return {"message": "Password updated"}

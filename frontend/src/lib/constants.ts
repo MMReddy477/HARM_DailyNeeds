@@ -54,7 +54,7 @@ export function whatsappLink(product?: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Categories (slug -> meta). Product `category` values in Mongo must match `name`.
+// Categories (slug -> meta). Product `category` values in Supabase must match `name`.
 // ---------------------------------------------------------------------------
 export interface CategoryMeta {
   slug: string;

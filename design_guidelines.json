@@ -338,7 +338,7 @@
     "Create the Print & Xerox rate calculator so students and office staff can select B&W/Color Xerox, copies, lamination, and binding to see instant estimated cost.",
     "Ensure Money Transfer is clearly labeled as an in-store counter service with receipt assistance (display/info only, no payment gateway).",
     "Include floating Quick Contact Bar (Call, WhatsApp, Directions, Write Review) optimized for mobile and desktop shoppers.",
-    "Provide interactive Customer Reviews section with average rating (4.9/5 stars) and a working review submission form that stores reviews in MongoDB.",
+    "Provide interactive Customer Reviews section with average rating (4.9/5 stars) and a working review submission form that stores reviews in Supabase.",
     "Create the Owner Admin Panel with password/PIN modal login. Ensure it includes full CRUD for products, low stock indicator, daily Xerox/Printing revenue logger, Recharts analytics, and Excel/PDF download functions (using openpyxl/jspdf/backend API).",
     "Add data-testid attributes to all buttons, navigation items, forms, tabs, inputs, and search fields for automated verification."
   ],

@@ -1,66 +1,72 @@
 # H.A.R.M DAILY NEEDS
 
-Public storefront and owner dashboard for the H.A.R.M DAILY NEEDS retail store. The app combines a React, TypeScript, and Vite frontend with a FastAPI backend and MongoDB. It is configured for separate frontend and backend projects on Vercel.
+Public storefront and owner dashboard for the H.A.R.M DAILY NEEDS retail store. The app combines a React 19 + Vite frontend, a FastAPI API deployed as a Vercel Python function, and Supabase for Postgres, Auth, and private file storage.
 
 ## Features
 
 - Public storefront with product catalog, dairy and cool drinks, school kits, store information, reviews, and print/Xerox services.
 - Owner dashboard with inventory, products, POS, reports, purchases, milk subscriptions, money transfers, and store settings.
+- Cookie-based Supabase Auth email/password login with server-side owner-role authorization.
 - Seed catalog with 55 products, including school and office supplies, dairy, flavored milk, soft drinks, juices, energy drinks, and water.
-- Cookie-based owner authentication and server-side authorization for admin APIs.
 
 ## Requirements
 
 - Python 3.13 or newer
 - Node.js 22.12 or newer
-- MongoDB connection
+- A Supabase project
 
-## Configure and seed
+## Configure Supabase
 
-Create `backend/.env` from the example and set a unique owner username and password:
+Copy the example environment file and fill in the values from Supabase Project Settings → API:
 
 ```powershell
-Copy-Item backend\env.example backend\.env
+Copy-Item .env.example .env
 ```
 
-Set `MONGO_URL`, `DB_NAME=harm_daily_needs`, `HARM_ADMIN_USERNAME`, and `HARM_ADMIN_PASSWORD` in `backend/.env`. To use the same MongoDB data locally and on Vercel, set the same MongoDB cluster URI in both environments. For Supabase, add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`, and `SUPABASE_DATABASE_URL`. Keep environment files local; they are ignored by Git.
+Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_OWNER_EMAIL`, and `SUPABASE_OWNER_PASSWORD`. Keep the service-role key server-only; never set it in a `VITE_*` variable.
 
-Install backend dependencies and seed the catalog and owner account:
+Apply [001_initial_schema.sql](./supabase/migrations/001_initial_schema.sql) in the Supabase SQL Editor. This creates the private JSONB document store, role profiles, Row Level Security policies, indexes, and private Storage bucket.
+
+Existing production records are not automatically transferred. The app starts with the seeded catalog after Supabase is configured; import any business records you need before switching production traffic.
+
+## Run locally
+
+Install backend and frontend dependencies:
 
 ```powershell
 py -m pip install -r backend\requirements.txt
+npm ci
+```
+
+Apply the Supabase migration, then create `backend/.env` from `backend/env.example` and fill in the same Supabase values. Seed initial products and the owner account:
+
+```powershell
 Set-Location backend
 py seed.py
 ```
 
-The seed command is idempotent: it creates missing catalog records and does not overwrite existing product edits. It requires the owner credentials from `backend/.env`; credentials are never stored in source code.
-
-## Run the whole site on port 3000
-
-Install frontend dependencies, build the static frontend, then run FastAPI as the single local web server:
+Build and run the combined local site:
 
 ```powershell
-Set-Location frontend
-npm install
+Set-Location ..
 npm run build
-Set-Location ..\backend
-py serve_local.py
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Public pages, the admin login, static assets, and `/api` requests share the same port.
+Open [http://localhost:3000](http://localhost:3000). Vite development mode runs with `npm run dev --workspace frontend`; it proxies `/api` to the local FastAPI server on port 8001.
 
-For frontend development with Vite hot reload, run `uvicorn server:app --host 127.0.0.1 --port 8001 --reload` from `backend` and `npm run dev` from `frontend`; Vite proxies `/api` to port 8001.
+## Deploy to Vercel
 
-## Optional AI and storage integrations
+Import the repository as a Vercel project with the repository root as the project root. Add the environment variables from `.env.example` in Project Settings → Environment Variables, excluding `VITE_SUPABASE_*` unless frontend code directly uses Supabase. `SUPABASE_SERVICE_ROLE_KEY` and owner credentials must be server-only.
 
-The storefront and admin work without the Emergent AI SDK. AI assistant and AI product-description endpoints respond with HTTP 503 until the optional `emergentintegrations` SDK and `EMERGENT_LLM_KEY` are configured. Product uploads also need the configured object-storage integration. These optional services do not block the rest of the site.
+`vercel.json` builds the `/api` FastAPI function and Vite static output, routes `/api/*` to FastAPI, and configures the daily Vercel Cron jobs. Set `CRON_SECRET` in Vercel so cron requests are authenticated.
+
+The service-role backend accesses the private `harm_documents` table. Direct client access to the document store is blocked by RLS. Owner privileges are assigned through Supabase Auth `app_metadata.role`; the owner user is provisioned from the server-only bootstrap credentials on startup.
 
 ## Validation
 
 ```powershell
-Set-Location frontend
 npm run typecheck
 npm run build
-Set-Location ..\backend
-py -m compileall -q .
+py -m compileall -q backend api
 ```

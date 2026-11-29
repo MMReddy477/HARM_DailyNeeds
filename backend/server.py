@@ -1,5 +1,4 @@
-import asyncio
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -14,9 +13,10 @@ from datetime import datetime
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+load_dotenv(ROOT_DIR.parent / '.env')
 
-# MongoDB connection
-from lib.db import client, db, ensure_indexes, ensure_initial_owner, verify_connection
+# Supabase
+from lib.db import db, ensure_indexes, ensure_initial_owner, verify_connection
 from lib.storage import init_storage
 from seed import seed_products
 
@@ -28,13 +28,9 @@ async def lifespan(app: FastAPI):
     await ensure_initial_owner()
     added_products = await seed_products()
     logger.info("Catalog ready; added %s missing products.", added_products)
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
-    asyncio.create_task(init_storage())
+    await ensure_indexes()
+    await init_storage()
     yield
-    app.state.index_task.cancel()  # stop a build still running before its client closes
-    with suppress(asyncio.CancelledError):
-        await app.state.index_task
-    client.close()
 
 
 # Create the main app without a prefix
@@ -104,7 +100,13 @@ app.include_router(api_router)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=[
+        origin.strip()
+        for origin in os.environ.get(
+            "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+        ).split(",")
+        if origin.strip()
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )

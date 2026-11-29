@@ -235,7 +235,7 @@ export interface Analytics {
 }
 
 export interface OwnerInfo {
-  username: string;
+  email: string;
   role: string;
 }
 

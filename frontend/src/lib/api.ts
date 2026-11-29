@@ -1,6 +1,5 @@
-// Vite development uses the local proxy; split Vercel deployments use VITE_API_BASE_URL.
-const configuredBase = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/$/, "");
-const BASE = `${configuredBase}/api`;
+// Vite development and the single-origin Vercel deployment both use the /api path.
+const BASE = "/api";
 
 // Fields are declared, not constructor parameter properties: tsconfig sets
 // erasableSyntaxOnly, which rejects `constructor(readonly status: number)`.

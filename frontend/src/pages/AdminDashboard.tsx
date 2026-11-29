@@ -131,7 +131,7 @@ export default function AdminDashboard() {
           <div className="ml-auto flex items-center gap-3">
             {alerts ? <button type="button" onClick={() => pick("low-stock")} className="flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-sm font-bold text-red-700" data-testid="header-alerts-button"><AlertTriangle className="size-4" /> {alerts}</button> : null}
             <button type="button" onClick={() => pick("pos")} className="hidden items-center gap-1.5 rounded-xl bg-[#6D28D9] px-4 py-2 text-sm font-bold text-white hover:bg-[#5B21B6] sm:flex" data-testid="header-new-bill-button"><ClipboardList className="size-4" /> New Bill</button>
-            <span className="hidden text-sm font-semibold text-slate-500 md:inline" data-testid="admin-username">{me.data?.username}</span>
+            <span className="hidden text-sm font-semibold text-slate-500 md:inline" data-testid="admin-email">{me.data?.email}</span>
           </div>
         </header>
         <main className="p-4 sm:p-6">{body}</main>
