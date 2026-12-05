@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Award, CalendarDays } from "lucide-react";
@@ -116,7 +117,9 @@ export function BannersSection() {
 
 export function CustomersSection() {
   const { data } = useQuery({ queryKey: ["admin-customers"], queryFn: () => apiGet<Customer[]>("/customers") });
-  const [q, setQ] = useState("");
+  const location = useLocation();
+  const [q, setQ] = useState(() => (location.state as { search?: string } | null)?.search ?? "");
+  useEffect(() => { const search = (location.state as { search?: string } | null)?.search; if (typeof search === "string") setQ(search); }, [location.state]);
   const rows = (data ?? []).filter((c) => `${c.name} ${c.phone}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="space-y-4" data-testid="admin-customers-section">

@@ -34,6 +34,9 @@ class Product(BaseModel):
     available: bool = True
     cost_price: float = 0
     reorder_level: int = 5
+    max_stock: int = Field(default=0, ge=0)
+    safety_stock: int = Field(default=0, ge=0)
+    supplier_lead_time_days: int = Field(default=7, ge=0, le=365)
     expiry_date: str = ""  # YYYY-MM-DD, dairy/perishables only
     created_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)
@@ -51,16 +54,19 @@ class ProductCreate(BaseModel):
     category: str
     subcategory: str = ""
     brand: str = ""
-    price: float
+    price: float = Field(ge=0, allow_inf_nan=False)
     unit: str = "per piece"
     image: str = ""
     description: str = ""
-    stock: int = 0
+    stock: int = Field(default=0, ge=0)
     is_best_seller: bool = False
     is_new: bool = False
     available: bool = True
-    cost_price: float = 0
-    reorder_level: int = 5
+    cost_price: float = Field(default=0, ge=0, allow_inf_nan=False)
+    reorder_level: int = Field(default=5, ge=0)
+    max_stock: int = Field(default=0, ge=0)
+    safety_stock: int = Field(default=0, ge=0)
+    supplier_lead_time_days: int = Field(default=7, ge=0, le=365)
     expiry_date: str = ""  # YYYY-MM-DD, dairy/perishables only
 
 
@@ -69,16 +75,19 @@ class ProductUpdate(BaseModel):
     category: str | None = None
     subcategory: str | None = None
     brand: str | None = None
-    price: float | None = None
+    price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     unit: str | None = None
     image: str | None = None
     description: str | None = None
-    stock: int | None = None
+    stock: int | None = Field(default=None, ge=0)
     is_best_seller: bool | None = None
     is_new: bool | None = None
     available: bool | None = None
-    cost_price: float | None = None
-    reorder_level: int | None = None
+    cost_price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    reorder_level: int | None = Field(default=None, ge=0)
+    max_stock: int | None = Field(default=None, ge=0)
+    safety_stock: int | None = Field(default=None, ge=0)
+    supplier_lead_time_days: int | None = Field(default=None, ge=0, le=365)
     expiry_date: str | None = None
 
 

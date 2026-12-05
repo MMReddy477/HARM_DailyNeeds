@@ -1,4 +1,7 @@
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
+
+const configDir = path.resolve(__dirname);
 
 // Pre-scaffolded canonical config — edit the marked lines only; do not re-create.
 // One worker, one project: 2 workers x desktop+mobile Chromium OOM-kills the 2 GiB pod.
@@ -14,18 +17,18 @@ const run = process.env.PW_PROJECTS.split(',').map(
 );
 
 export default defineConfig({
-  testDir: './e2e',
-  outputDir: './test-results',
+  testDir: path.join(configDir, 'e2e'),
+  outputDir: path.join(configDir, 'test-results'),
   timeout: 60_000,
   retries: 0,
   workers: 1,
   reporter: [
     ['list'],
-    ['json', { outputFile: './test-results/results.json' }],
+    ['json', { outputFile: path.join(configDir, 'test-results', 'results.json') }],
   ],
   use: {
     // farm-ts: localhost — Vite proxies /api to FastAPI; the external preview host is not in-pod routable.
-    baseURL: 'http://localhost:3000',
+    baseURL: process.env.PW_BASE_URL || 'http://localhost:3000',
     screenshot: 'on',
     trace: 'on-first-retry',
     headless: true,
@@ -37,6 +40,10 @@ export default defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: 'tablet',
+      use: { browserName: 'chromium', viewport: { width: 834, height: 1112 }, deviceScaleFactor: 1, hasTouch: true },
     },
     {
       name: 'mobile',

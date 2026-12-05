@@ -1,0 +1,6 @@
+Tool: built-in image_gen
+Output: frontend/public/brand/storefront-dusk.png
+Reference: the owner's supplied H.A.R.M Daily Needs Command Center dashboard image.
+
+Final prompt:
+Use case: precise-object-edit. Asset type: storefront image for the welcome banner in this exact dashboard. Input image: the supplied full dashboard is the visual reference and contains the target shop photo/illustration in the top-left of its welcome banner (approximately x254-536,y108-207). Produce ONLY that H.A.R.M Daily Needs storefront scene, expanded into a clean wide image about 3:2 landscape with no UI. Preserve the shop's identity, three-quarter view, navy blue corner signboard with exact white text 'H.A.R.M' above 'Daily Needs', glowing warm golden/amber interior and downlights, twilight blue exterior, small green trees on the left, cinematic realistic architectural illustration style. The user asks for the same shop look and same lighting. Match the reference closely: warm bright windows against a deep navy dusk background, polished dimensional building, not a flat vector shop. Frame the full sign and warm shop entrance so it remains readable when used at 250 by 110 pixels. No dashboard panels, no interface text, no cards, no charts, no people, no watermark.

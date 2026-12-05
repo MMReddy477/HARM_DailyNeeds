@@ -6,7 +6,7 @@ create table if not exists public.users (
 
 alter table public.users enable row level security;
 revoke all on table public.users from public, anon, authenticated;
-grant select on table public.users to service_role;
+grant select, insert, update on table public.users to service_role;
 
 drop policy if exists "Service role can read user roles" on public.users;
 create policy "Service role can read user roles"

@@ -3,6 +3,7 @@ import logging
 import pytest
 from fastapi import HTTPException, Response
 
+from lib import db as db_module
 from lib import supabase_client
 from models.ops import LoginRequest
 from routers import auth as auth_module
@@ -116,3 +117,51 @@ async def test_login_logs_missing_configuration_without_logging_password(
     assert exc_info.value.status_code == 503
     assert "SUPABASE_SERVICE_ROLE_KEY" in caplog.text
     assert password not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_owner_bootstrap_provisions_the_required_super_admin_role(monkeypatch):
+    monkeypatch.setenv("SUPABASE_OWNER_EMAIL", " OWNER@example.com ")
+    monkeypatch.setenv("SUPABASE_OWNER_PASSWORD", "configured-password")
+    provisioned = []
+
+    async def create_owner(email, password):
+        assert email == "owner@example.com"
+        assert password == "configured-password"
+        return {"id": "auth-user-1"}
+
+    async def save_role(user_id, email, role):
+        provisioned.append((user_id, email, role))
+
+    monkeypatch.setattr(db_module, "auth_create_owner", create_owner)
+    monkeypatch.setattr(db_module, "upsert_public_user_role", save_role)
+
+    await db_module.ensure_initial_owner()
+
+    assert provisioned == [("auth-user-1", "owner@example.com", "super_admin")]
+
+
+@pytest.mark.asyncio
+async def test_existing_owner_is_reconciled_into_public_users(monkeypatch):
+    monkeypatch.setenv("SUPABASE_OWNER_EMAIL", "owner@example.com")
+    monkeypatch.setenv("SUPABASE_OWNER_PASSWORD", "configured-password")
+    provisioned = []
+
+    async def already_exists(email, password):
+        raise supabase_client.SupabaseError(422, "User already registered")
+
+    async def login(email, password):
+        return {"user": {"id": "existing-auth-user"}}
+
+    async def save_role(user_id, email, role):
+        provisioned.append((user_id, email, role))
+
+    monkeypatch.setattr(db_module, "auth_create_owner", already_exists)
+    monkeypatch.setattr(db_module, "auth_password_login", login)
+    monkeypatch.setattr(db_module, "upsert_public_user_role", save_role)
+
+    await db_module.ensure_initial_owner()
+
+    assert provisioned == [
+        ("existing-auth-user", "owner@example.com", "super_admin")
+    ]

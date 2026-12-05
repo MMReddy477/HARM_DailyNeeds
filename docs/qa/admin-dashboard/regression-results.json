@@ -1,0 +1,2506 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\91837\\Downloads\\Website Build\\tests\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.config.ts",
+      "--timeout=20000"
+    ],
+    "configFile": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\playwright.config.ts",
+    "rootDir": "C:/Users/91837/Downloads/Website Build/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/91837/Downloads/Website Build/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "C:/Users/91837/Downloads/Website Build/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "C:/Users/91837/Downloads/Website Build/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "tablet",
+        "name": "tablet",
+        "testDir": "C:/Users/91837/Downloads/Website Build/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "C:/Users/91837/Downloads/Website Build/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "C:/Users/91837/Downloads/Website Build/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "admin-dashboard.spec.ts",
+      "file": "admin-dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "step one shows the approved four-card summary and restored shop greeting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:14.421Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-step-one-s-8a54a--and-restored-shop-greeting-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-b5a26fbaaa7c680d27c0",
+          "file": "admin-dashboard.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "daily weekly monthly tabs update all summary amounts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1148,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:17.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-daily-week-14f31--update-all-summary-amounts-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-3895e1e6090321d87a56",
+          "file": "admin-dashboard.spec.ts",
+          "line": 20,
+          "column": 5
+        },
+        {
+          "title": "category selection updates the selected period report",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:18.354Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-category-s-591f8--the-selected-period-report-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-feb0d837b5c47ddf46d1",
+          "file": "admin-dashboard.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "missing costs show unavailable profit with a review action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1175,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:19.319Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-missing-co-93429-profit-with-a-review-action-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-ee67faca1caa7a44551e",
+          "file": "admin-dashboard.spec.ts",
+          "line": 46,
+          "column": 5
+        },
+        {
+          "title": "failed data has a retry action and no fake zero values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:20.506Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-failed-dat-24e15-ion-and-no-fake-zero-values-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-eaa2e7b5a8958fb6544d",
+          "file": "admin-dashboard.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "empty records show actual zero totals and losses use a separate colour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 868,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:22.710Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-empty-reco-1e6fe-osses-use-a-separate-colour-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-e0bb7c5105bb4afcf762",
+          "file": "admin-dashboard.spec.ts",
+          "line": 69,
+          "column": 5
+        },
+        {
+          "title": "data scope lives in settings and stays labeled on the dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:23.589Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-data-scope-389dc-ys-labeled-on-the-dashboard-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-a4a11f0bf45231b8256d",
+          "file": "admin-dashboard.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "theme selection and global ledger search keep working",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1633,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:24.771Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-theme-sele-6096e--ledger-search-keep-working-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-6501f6521c7dc6da5394",
+          "file": "admin-dashboard.spec.ts",
+          "line": 92,
+          "column": 5
+        },
+        {
+          "title": "quick actions still reach the existing billing and finance pages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2670,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:26.414Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-quick-acti-ba37f-g-billing-and-finance-pages-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-c6d142c925d2a086d911",
+          "file": "admin-dashboard.spec.ts",
+          "line": 105,
+          "column": 5
+        },
+        {
+          "title": "purchase planning keeps quantity validation and unsaved drafts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:29.095Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "planner-layout",
+                      "contentType": "application/json",
+                      "body": "eyJzY3JvbGxYIjowLCJzY3JvbGxZIjowLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsV2lkdGgiOjE0NDAsInZpc3VhbCI6eyJzY2FsZSI6MSwibGVmdCI6MCwidG9wIjowLCJ3aWR0aCI6MTQ0MCwiaGVpZ2h0Ijo5MDB9LCJidXR0b24iOnsieCI6MTMzMi41LCJ5IjozNTIuODU5Mzc1LCJ3aWR0aCI6NDUuNTE1NjI1LCJoZWlnaHQiOjQ0fX0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-purchase-p-0d98a-lidation-and-unsaved-drafts-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-5fdca5963807e35556f6",
+          "file": "admin-dashboard.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "target progress follows tabs and keeps targets store-wide under category filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1869,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:30.691Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-target-pro-a26df-wide-under-category-filters-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-a36393a0907d5e9d1a50",
+          "file": "admin-dashboard.spec.ts",
+          "line": 140,
+          "column": 5
+        },
+        {
+          "title": "target overachievement preserves percent and labels surplus accurately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:32.576Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-target-ove-ba143-d-labels-surplus-accurately-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-27a9659ae702887a80ef",
+          "file": "admin-dashboard.spec.ts",
+          "line": 155,
+          "column": 5
+        },
+        {
+          "title": "command banner exposes search destinations and a working account menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1764,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:34.293Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-command-ba-76deb--and-a-working-account-menu-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-7804dbe8f17d0597a1ec",
+          "file": "admin-dashboard.spec.ts",
+          "line": 165,
+          "column": 5
+        },
+        {
+          "title": "step one shows the approved four-card summary and restored shop greeting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 934,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:48.925Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-step-one-s-8a54a--and-restored-shop-greeting-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-947b98c73d0fa5fda925",
+          "file": "admin-dashboard.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "daily weekly monthly tabs update all summary amounts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:50.088Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-daily-week-14f31--update-all-summary-amounts-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-a99be032943e598f0b6d",
+          "file": "admin-dashboard.spec.ts",
+          "line": 20,
+          "column": 5
+        },
+        {
+          "title": "category selection updates the selected period report",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:51.297Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-category-s-591f8--the-selected-period-report-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-8734baab5f85a56815d2",
+          "file": "admin-dashboard.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "missing costs show unavailable profit with a review action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1022,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:52.161Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-missing-co-93429-profit-with-a-review-action-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-d8e840ca3991241e7885",
+          "file": "admin-dashboard.spec.ts",
+          "line": 46,
+          "column": 5
+        },
+        {
+          "title": "failed data has a retry action and no fake zero values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:53.193Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-failed-dat-24e15-ion-and-no-fake-zero-values-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-64306b2e1cc6e60f2f77",
+          "file": "admin-dashboard.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "empty records show actual zero totals and losses use a separate colour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 873,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:55.483Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-empty-reco-1e6fe-osses-use-a-separate-colour-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-8d169d366580faffeaf9",
+          "file": "admin-dashboard.spec.ts",
+          "line": 69,
+          "column": 5
+        },
+        {
+          "title": "data scope lives in settings and stays labeled on the dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1166,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:56.367Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-data-scope-389dc-ys-labeled-on-the-dashboard-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-eedf2d03a70fc4a23c25",
+          "file": "admin-dashboard.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "theme selection and global ledger search keep working",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1468,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:57.545Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-theme-sele-6096e--ledger-search-keep-working-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-abcd6f6cc0394d0cd359",
+          "file": "admin-dashboard.spec.ts",
+          "line": 92,
+          "column": 5
+        },
+        {
+          "title": "quick actions still reach the existing billing and finance pages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:59.023Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-quick-acti-ba37f-g-billing-and-finance-pages-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-5522adf159af25901624",
+          "file": "admin-dashboard.spec.ts",
+          "line": 105,
+          "column": 5
+        },
+        {
+          "title": "purchase planning keeps quantity validation and unsaved drafts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1126,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:01.576Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "planner-layout",
+                      "contentType": "application/json",
+                      "body": "eyJzY3JvbGxYIjowLCJzY3JvbGxZIjowLCJ3aWR0aCI6ODM0LCJzY3JvbGxXaWR0aCI6ODM0LCJ2aXN1YWwiOnsic2NhbGUiOjEsImxlZnQiOjAsInRvcCI6MCwid2lkdGgiOjgzNCwiaGVpZ2h0IjoxMTEyfSwiYnV0dG9uIjp7IngiOjczMC41LCJ5IjozNDguODU5Mzc1LCJ3aWR0aCI6NDUuNTE1NjI1LCJoZWlnaHQiOjQ0fX0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-purchase-p-0d98a-lidation-and-unsaved-drafts-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-8adb92d6de5a82a56667",
+          "file": "admin-dashboard.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "target progress follows tabs and keeps targets store-wide under category filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 914,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:02.711Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-target-pro-a26df-wide-under-category-filters-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-7249d92726802667f4e8",
+          "file": "admin-dashboard.spec.ts",
+          "line": 140,
+          "column": 5
+        },
+        {
+          "title": "target overachievement preserves percent and labels surplus accurately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:03.636Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-target-ove-ba143-d-labels-surplus-accurately-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-cefac4f39bac23de755d",
+          "file": "admin-dashboard.spec.ts",
+          "line": 155,
+          "column": 5
+        },
+        {
+          "title": "command banner exposes search destinations and a working account menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 994,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:04.381Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-command-ba-76deb--and-a-working-account-menu-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-7d03cee7ebabb9bed08d",
+          "file": "admin-dashboard.spec.ts",
+          "line": 165,
+          "column": 5
+        },
+        {
+          "title": "step one shows the approved four-card summary and restored shop greeting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1072,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:15.305Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-step-one-s-8a54a--and-restored-shop-greeting-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-2eb9edc3bcfd02fec9d2",
+          "file": "admin-dashboard.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "daily weekly monthly tabs update all summary amounts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:16.580Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-daily-week-14f31--update-all-summary-amounts-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-f2730e426ead06d2df2c",
+          "file": "admin-dashboard.spec.ts",
+          "line": 20,
+          "column": 5
+        },
+        {
+          "title": "category selection updates the selected period report",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1027,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:18.155Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-category-s-591f8--the-selected-period-report-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-1d622f3fedc71a822ae8",
+          "file": "admin-dashboard.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "missing costs show unavailable profit with a review action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:19.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-missing-co-93429-profit-with-a-review-action-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-480454fa1f34d3efd696",
+          "file": "admin-dashboard.spec.ts",
+          "line": 46,
+          "column": 5
+        },
+        {
+          "title": "failed data has a retry action and no fake zero values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:20.361Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-failed-dat-24e15-ion-and-no-fake-zero-values-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-40608172476730bee4d3",
+          "file": "admin-dashboard.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "empty records show actual zero totals and losses use a separate colour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:22.674Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-empty-reco-1e6fe-osses-use-a-separate-colour-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-d4f7fd80c74b47d63392",
+          "file": "admin-dashboard.spec.ts",
+          "line": 69,
+          "column": 5
+        },
+        {
+          "title": "data scope lives in settings and stays labeled on the dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:23.517Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-data-scope-389dc-ys-labeled-on-the-dashboard-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-f82b77a1c15721c4a8aa",
+          "file": "admin-dashboard.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "theme selection and global ledger search keep working",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:24.757Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-theme-sele-6096e--ledger-search-keep-working-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-85c63e8e4706dd13d99c",
+          "file": "admin-dashboard.spec.ts",
+          "line": 92,
+          "column": 5
+        },
+        {
+          "title": "quick actions still reach the existing billing and finance pages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2433,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:26.115Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-quick-acti-ba37f-g-billing-and-finance-pages-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-6aa62a82404e15d8f8d3",
+          "file": "admin-dashboard.spec.ts",
+          "line": 105,
+          "column": 5
+        },
+        {
+          "title": "purchase planning keeps quantity validation and unsaved drafts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:28.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "planner-layout",
+                      "contentType": "application/json",
+                      "body": "eyJzY3JvbGxYIjowLCJzY3JvbGxZIjo3Niwid2lkdGgiOjM5MCwic2Nyb2xsV2lkdGgiOjM5MCwidmlzdWFsIjp7InNjYWxlIjoxLCJsZWZ0IjowLCJ0b3AiOjAsIndpZHRoIjozOTAsImhlaWdodCI6ODQ0fSwiYnV0dG9uIjp7IngiOjU3LjM5MDYyNSwieSI6NjM3LjM3NSwid2lkdGgiOjI3NS4yMTg3NSwiaGVpZ2h0Ijo0NH19"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-purchase-p-0d98a-lidation-and-unsaved-drafts-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-a1cea15be97969c51332",
+          "file": "admin-dashboard.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "target progress follows tabs and keeps targets store-wide under category filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1512,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:30.271Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-target-pro-a26df-wide-under-category-filters-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-9a13dd9c0e00968369e0",
+          "file": "admin-dashboard.spec.ts",
+          "line": 140,
+          "column": 5
+        },
+        {
+          "title": "target overachievement preserves percent and labels surplus accurately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:31.797Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-target-ove-ba143-d-labels-surplus-accurately-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-f6bea402d9bcd05fab90",
+          "file": "admin-dashboard.spec.ts",
+          "line": 155,
+          "column": 5
+        },
+        {
+          "title": "command banner exposes search destinations and a working account menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:32.621Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-dashboard-command-ba-76deb--and-a-working-account-menu-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4e698b37550954495f8-8628bc18dd3b9eb1d7c9",
+          "file": "admin-dashboard.spec.ts",
+          "line": 165,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "admin-master.spec.ts",
+      "file": "admin-master.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "final master dashboard fits and keeps values clear",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:36.094Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "master-layout",
+                      "contentType": "application/json",
+                      "body": "ewogICJ0YWJPdmVyZmxvdyI6IFtdLAogICJjbGlwcGVkVGFibGVzIjogW10sCiAgIndpZHRoIjogMTQ0MCwKICAic2Nyb2xsV2lkdGgiOiAxNDQwLAogICJoZWlnaHQiOiA5MDAsCiAgInNjcm9sbEhlaWdodCI6IDkwMCwKICAib3ZlcmxhcHMiOiBbXSwKICAiY2FyZHMiOiBbCiAgICB7CiAgICAgICJ0ZXh0IjogIlRvdGFsIFNhbGVz4oK5NCw4NiwyNTArMTIuOCUgdnMgcHJldmlvdXMgcGVyaW9kIiwKICAgICAgImNhcmRSaWdodCI6IDUzOC4yMDMxMjUsCiAgICAgICJhbW91bnRSaWdodCI6IDUyOC40MDYyNQogICAgfSwKICAgIHsKICAgICAgInRleHQiOiAiTmV0IFByb2ZpdOKCuTkyLDQ2ME1hcmdpbjogMTkuMCUiLAogICAgICAiY2FyZFJpZ2h0IjogODM0Ljc5Njg3NSwKICAgICAgImFtb3VudFJpZ2h0IjogODI1CiAgICB9LAogICAgewogICAgICAidGV4dCI6ICJHcm9zcyBQcm9maXTigrkxLDQzLDc4MCsxNC4yJSB2cyBwcmV2aW91cyBwZXJpb2QiLAogICAgICAiY2FyZFJpZ2h0IjogMTEzMS4zOTA2MjUsCiAgICAgICJhbW91bnRSaWdodCI6IDExMjEuNTkzNzUKICAgIH0sCiAgICB7CiAgICAgICJ0ZXh0IjogIlRvdGFsIEV4cGVuc2Vz4oK5NTEsMzIwUmVjb3JkZWQgb3BlcmF0aW5nIGV4cGVuc2VzIiwKICAgICAgImNhcmRSaWdodCI6IDE0MjgsCiAgICAgICJhbW91bnRSaWdodCI6IDE0MTguMjAzMTI1CiAgICB9CiAgXSwKICAicGFuZWxzIjogWwogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtcHJvZml0LWxvc3MiLAogICAgICAidG9wIjogMTkxLAogICAgICAiYm90dG9tIjogNDI3LjAzMTI1LAogICAgICAiaGVpZ2h0IjogMjM2LjAzMTI1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjM0CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtc2FsZXMtdGFyZ2V0LXByb2dyZXNzIiwKICAgICAgInRvcCI6IDE5MSwKICAgICAgImJvdHRvbSI6IDQyNy4wMzEyNSwKICAgICAgImhlaWdodCI6IDIzNi4wMzEyNSwKICAgICAgInNjcm9sbEhlaWdodCI6IDIzNAogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLWNhc2gtc3VtbWFyeSIsCiAgICAgICJ0b3AiOiAxOTEsCiAgICAgICJib3R0b20iOiA0MjcuMDMxMjUsCiAgICAgICJoZWlnaHQiOiAyMzYuMDMxMjUsCiAgICAgICJzY3JvbGxIZWlnaHQiOiAyMzQKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImRhc2hib2FyZC1pbnZlbnRvcnktaGVhbHRoIiwKICAgICAgInRvcCI6IDQzNi4wMzEyNSwKICAgICAgImJvdHRvbSI6IDYyMC43NSwKICAgICAgImhlaWdodCI6IDE4NC43MTg3NSwKICAgICAgInNjcm9sbEhlaWdodCI6IDE4MwogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLWludmVudG9yeS1kdWVzIiwKICAgICAgInRvcCI6IDQzNi4wMzEyNSwKICAgICAgImJvdHRvbSI6IDYyMC43NSwKICAgICAgImhlaWdodCI6IDE4NC43MTg3NSwKICAgICAgInNjcm9sbEhlaWdodCI6IDE4MwogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLW5lZWRzLWF0dGVudGlvbiIsCiAgICAgICJ0b3AiOiA0MzYuMDMxMjUsCiAgICAgICJib3R0b20iOiA2MjAuNzUsCiAgICAgICJoZWlnaHQiOiAxODQuNzE4NzUsCiAgICAgICJzY3JvbGxIZWlnaHQiOiAxODMKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImRhc2hib2FyZC1yZXZlbnVlLXRyZW5kIiwKICAgICAgInRvcCI6IDYyOS43NSwKICAgICAgImJvdHRvbSI6IDgzNSwKICAgICAgImhlaWdodCI6IDIwNS4yNSwKICAgICAgInNjcm9sbEhlaWdodCI6IDIwMwogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLXJlY2VudC10cmFuc2FjdGlvbnMiLAogICAgICAidG9wIjogNjI5Ljc1LAogICAgICAiYm90dG9tIjogODM1LAogICAgICAiaGVpZ2h0IjogMjA1LjI1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjAzCiAgICB9CiAgXSwKICAiYWN0aW9uc0JvdHRvbSI6IDg5MAp9"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-final-master--95a16-fits-and-keeps-values-clear-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-d06507a62f47c1ff73ec",
+          "file": "admin-master.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "English Telugu Hindi display correctly and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2648,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:37.810Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-English-Telug-abecd-splay-correctly-and-persist-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-db5e3632d99339c2382e",
+          "file": "admin-master.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "monthly and custom controls show the complete selected range",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1318,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:40.471Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-monthly-and-c-32830-the-complete-selected-range-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-5147918fd0968e9b69c8",
+          "file": "admin-master.spec.ts",
+          "line": 82,
+          "column": 5
+        },
+        {
+          "title": "final master dashboard fits and keeps values clear",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1638,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:05.402Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "master-layout",
+                      "contentType": "application/json",
+                      "body": "ewogICJ0YWJPdmVyZmxvdyI6IFtdLAogICJjbGlwcGVkVGFibGVzIjogW10sCiAgIndpZHRoIjogODM0LAogICJzY3JvbGxXaWR0aCI6IDgzNCwKICAiaGVpZ2h0IjogMTExMiwKICAic2Nyb2xsSGVpZ2h0IjogMTczMSwKICAib3ZlcmxhcHMiOiBbXSwKICAiY2FyZHMiOiBbCiAgICB7CiAgICAgICJ0ZXh0IjogIlRvdGFsIFNhbGVz4oK5NCw4NiwyNTArMTIuOCUgdnMgcHJldmlvdXMgcGVyaW9kIiwKICAgICAgImNhcmRSaWdodCI6IDQxMS43OTY4NzUsCiAgICAgICJhbW91bnRSaWdodCI6IDM5OC43OTY4NzUKICAgIH0sCiAgICB7CiAgICAgICJ0ZXh0IjogIk5ldCBQcm9maXTigrk5Miw0NjBNYXJnaW46IDE5LjAlIiwKICAgICAgImNhcmRSaWdodCI6IDgxOCwKICAgICAgImFtb3VudFJpZ2h0IjogODA1CiAgICB9LAogICAgewogICAgICAidGV4dCI6ICJHcm9zcyBQcm9maXTigrkxLDQzLDc4MCsxNC4yJSB2cyBwcmV2aW91cyBwZXJpb2QiLAogICAgICAiY2FyZFJpZ2h0IjogNDExLjc5Njg3NSwKICAgICAgImFtb3VudFJpZ2h0IjogMzk4Ljc5Njg3NQogICAgfSwKICAgIHsKICAgICAgInRleHQiOiAiVG90YWwgRXhwZW5zZXPigrk1MSwzMjBSZWNvcmRlZCBvcGVyYXRpbmcgZXhwZW5zZXMiLAogICAgICAiY2FyZFJpZ2h0IjogODE4LAogICAgICAiYW1vdW50UmlnaHQiOiA4MDUKICAgIH0KICBdLAogICJwYW5lbHMiOiBbCiAgICB7CiAgICAgICJuYW1lIjogImRhc2hib2FyZC1wcm9maXQtbG9zcyIsCiAgICAgICJ0b3AiOiAzNTcuOTM3NSwKICAgICAgImJvdHRvbSI6IDU3Ny43MDMxMjUsCiAgICAgICJoZWlnaHQiOiAyMTkuNzY1NjI1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjE4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtc2FsZXMtdGFyZ2V0LXByb2dyZXNzIiwKICAgICAgInRvcCI6IDM1Ny45Mzc1LAogICAgICAiYm90dG9tIjogNTc3LjcwMzEyNSwKICAgICAgImhlaWdodCI6IDIxOS43NjU2MjUsCiAgICAgICJzY3JvbGxIZWlnaHQiOiAyMTgKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImRhc2hib2FyZC1jYXNoLXN1bW1hcnkiLAogICAgICAidG9wIjogNTg4LjA5Mzc1LAogICAgICAiYm90dG9tIjogNzY4LjA5Mzc1LAogICAgICAiaGVpZ2h0IjogMTgwLAogICAgICAic2Nyb2xsSGVpZ2h0IjogMTc4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtaW52ZW50b3J5LWhlYWx0aCIsCiAgICAgICJ0b3AiOiA3NzguNDg0Mzc1LAogICAgICAiYm90dG9tIjogOTU4LjQ4NDM3NSwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgInNjcm9sbEhlaWdodCI6IDE3OAogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLWludmVudG9yeS1kdWVzIiwKICAgICAgInRvcCI6IDc3OC40ODQzNzUsCiAgICAgICJib3R0b20iOiA5NTguNDg0Mzc1LAogICAgICAiaGVpZ2h0IjogMTgwLAogICAgICAic2Nyb2xsSGVpZ2h0IjogMTc4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtbmVlZHMtYXR0ZW50aW9uIiwKICAgICAgInRvcCI6IDk2OC44NzUsCiAgICAgICJib3R0b20iOiAxMTQ4Ljg3NSwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgInNjcm9sbEhlaWdodCI6IDE3OAogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLXJldmVudWUtdHJlbmQiLAogICAgICAidG9wIjogMTE1OS4yNjU2MjUsCiAgICAgICJib3R0b20iOiAxNDE2LjAzMTI1LAogICAgICAiaGVpZ2h0IjogMjU2Ljc2NTYyNSwKICAgICAgInNjcm9sbEhlaWdodCI6IDI1NQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLXJlY2VudC10cmFuc2FjdGlvbnMiLAogICAgICAidG9wIjogMTQyNi40MjE4NzUsCiAgICAgICJib3R0b20iOiAxNjA2LjQyMTg3NSwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgInNjcm9sbEhlaWdodCI6IDE3OAogICAgfQogIF0sCiAgImFjdGlvbnNCb3R0b20iOiAxNzE1LjIwMzEyNQp9"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-final-master--95a16-fits-and-keeps-values-clear-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-56ea7d1f0ebbf5ef1e15",
+          "file": "admin-master.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "English Telugu Hindi display correctly and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2127,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:07.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-English-Telug-abecd-splay-correctly-and-persist-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-65c10ce4a8bb0cd88f76",
+          "file": "admin-master.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "monthly and custom controls show the complete selected range",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:09.188Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-monthly-and-c-32830-the-complete-selected-range-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-5a79c20a85d5ccb466c2",
+          "file": "admin-master.spec.ts",
+          "line": 82,
+          "column": 5
+        },
+        {
+          "title": "final master dashboard fits and keeps values clear",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:33.849Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "master-layout",
+                      "contentType": "application/json",
+                      "body": "ewogICJ0YWJPdmVyZmxvdyI6IFtdLAogICJjbGlwcGVkVGFibGVzIjogW10sCiAgIndpZHRoIjogMzkwLAogICJzY3JvbGxXaWR0aCI6IDM5MCwKICAiaGVpZ2h0IjogODQ0LAogICJzY3JvbGxIZWlnaHQiOiAyNDU2LAogICJvdmVybGFwcyI6IFtdLAogICJjYXJkcyI6IFsKICAgIHsKICAgICAgInRleHQiOiAiVG90YWwgU2FsZXPigrk0LDg2LDI1MCsxMi44JSB2cyBwcmV2aW91cyBwZXJpb2QiLAogICAgICAiY2FyZFJpZ2h0IjogMTg5Ljc5Njg3NSwKICAgICAgImFtb3VudFJpZ2h0IjogMTc3LjYwOTM3NQogICAgfSwKICAgIHsKICAgICAgInRleHQiOiAiTmV0IFByb2ZpdOKCuTkyLDQ2ME1hcmdpbjogMTkuMCUiLAogICAgICAiY2FyZFJpZ2h0IjogMzc4LAogICAgICAiYW1vdW50UmlnaHQiOiAzNjUuODEyNQogICAgfSwKICAgIHsKICAgICAgInRleHQiOiAiR3Jvc3MgUHJvZml04oK5MSw0Myw3ODArMTQuMiUgdnMgcHJldmlvdXMgcGVyaW9kIiwKICAgICAgImNhcmRSaWdodCI6IDE4OS43OTY4NzUsCiAgICAgICJhbW91bnRSaWdodCI6IDE3Ny42MDkzNzUKICAgIH0sCiAgICB7CiAgICAgICJ0ZXh0IjogIlRvdGFsIEV4cGVuc2Vz4oK5NTEsMzIwUmVjb3JkZWQgb3BlcmF0aW5nIGV4cGVuc2VzIiwKICAgICAgImNhcmRSaWdodCI6IDM3OCwKICAgICAgImFtb3VudFJpZ2h0IjogMzY1LjgxMjUKICAgIH0KICBdLAogICJwYW5lbHMiOiBbCiAgICB7CiAgICAgICJuYW1lIjogImRhc2hib2FyZC1wcm9maXQtbG9zcyIsCiAgICAgICJ0b3AiOiA2MjcuMDc4MTI1LAogICAgICAiYm90dG9tIjogOTA1LjQwNjI1LAogICAgICAiaGVpZ2h0IjogMjc4LjMyODEyNSwKICAgICAgInNjcm9sbEhlaWdodCI6IDI3NgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLXNhbGVzLXRhcmdldC1wcm9ncmVzcyIsCiAgICAgICJ0b3AiOiA0MDYuOTIxODc1LAogICAgICAiYm90dG9tIjogNjE2LjY4NzUsCiAgICAgICJoZWlnaHQiOiAyMDkuNzY1NjI1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjA4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtY2FzaC1zdW1tYXJ5IiwKICAgICAgInRvcCI6IDkxNS43OTY4NzUsCiAgICAgICJib3R0b20iOiAxMTI1LjIzNDM3NSwKICAgICAgImhlaWdodCI6IDIwOS40Mzc1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjA3CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtaW52ZW50b3J5LWhlYWx0aCIsCiAgICAgICJ0b3AiOiAxMTM1LjYyNSwKICAgICAgImJvdHRvbSI6IDEzMTUuNjI1LAogICAgICAiaGVpZ2h0IjogMTgwLAogICAgICAic2Nyb2xsSGVpZ2h0IjogMTc4CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtaW52ZW50b3J5LWR1ZXMiLAogICAgICAidG9wIjogMTMyNi4wMTU2MjUsCiAgICAgICJib3R0b20iOiAxNTA2LjAxNTYyNSwKICAgICAgImhlaWdodCI6IDE4MCwKICAgICAgInNjcm9sbEhlaWdodCI6IDE3OAogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGFzaGJvYXJkLW5lZWRzLWF0dGVudGlvbiIsCiAgICAgICJ0b3AiOiAxNTE2LjQwNjI1LAogICAgICAiYm90dG9tIjogMTcyMi42NzE4NzUsCiAgICAgICJoZWlnaHQiOiAyMDYuMjY1NjI1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjA0CiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtcmV2ZW51ZS10cmVuZCIsCiAgICAgICJ0b3AiOiAxNzMzLjA2MjUsCiAgICAgICJib3R0b20iOiAxOTg4LjIxODc1LAogICAgICAiaGVpZ2h0IjogMjU1LjE1NjI1LAogICAgICAic2Nyb2xsSGVpZ2h0IjogMjUzCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkYXNoYm9hcmQtcmVjZW50LXRyYW5zYWN0aW9ucyIsCiAgICAgICJ0b3AiOiAxOTk4LjYwOTM3NSwKICAgICAgImJvdHRvbSI6IDIxNzguNjA5Mzc1LAogICAgICAiaGVpZ2h0IjogMTgwLAogICAgICAic2Nyb2xsSGVpZ2h0IjogMTc4CiAgICB9CiAgXSwKICAiYWN0aW9uc0JvdHRvbSI6IDIzNjUuNzgxMjUKfQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-final-master--95a16-fits-and-keeps-values-clear-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-695e2fb2e08eacd893e4",
+          "file": "admin-master.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "English Telugu Hindi display correctly and persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:36.597Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-English-Telug-abecd-splay-correctly-and-persist-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-03c6714349fb6f0a2dcf",
+          "file": "admin-master.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "monthly and custom controls show the complete selected range",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 859,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:39.028Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-master-monthly-and-c-32830-the-complete-selected-range-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8ee7b8b79cce92f77843-0c4af4178f506ac8c930",
+          "file": "admin-master.spec.ts",
+          "line": 82,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "admin-visual.spec.ts",
+      "file": "admin-visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "visual audit across dashboard themes and controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2651,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:41.812Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-and-contrast",
+                      "contentType": "application/json",
+                      "body": "ewogICJpbml0aWFsTGF5b3V0IjogewogICAgIndpZHRoIjogMTQ0MCwKICAgICJzY3JvbGxXaWR0aCI6IDE0NDAsCiAgICAicGFuZWxzIjogWwogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLXRvdGFsLXNhbGVzIiwKICAgICAgICAibGVmdCI6IDI1MiwKICAgICAgICAicmlnaHQiOiA1MzguMjAzMTI1LAogICAgICAgICJoZWlnaHQiOiA5NgogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLW5ldC1vcGVyYXRpbmctcHJvZml0IiwKICAgICAgICAibGVmdCI6IDU0OC41OTM3NSwKICAgICAgICAicmlnaHQiOiA4MzQuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5NgogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiA4NDUuMTg3NSwKICAgICAgICAicmlnaHQiOiAxMTMxLjM5MDYyNSwKICAgICAgICAiaGVpZ2h0IjogOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogMTE0MS43ODEyNSwKICAgICAgICAicmlnaHQiOiAxNDI4LAogICAgICAgICJoZWlnaHQiOiA5NgogICAgICB9CiAgICBdLAogICAgImFtb3VudHMiOiBbCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrkxMiw1MDAiLAogICAgICAgICJoZWlnaHQiOiAzNC41NDY4NzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAzNC41NgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5Miw3NDUiLAogICAgICAgICJoZWlnaHQiOiAzNC41NDY4NzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAzNC41NgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5NCwwODAiLAogICAgICAgICJoZWlnaHQiOiAzNC41NDY4NzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAzNC41NgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5MSwzMzUiLAogICAgICAgICJoZWlnaHQiOiAzNC41NDY4NzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAzNC41NgogICAgICB9CiAgICBdCiAgfSwKICAibGlnaHRMYXlvdXQiOiB7CiAgICAid2lkdGgiOiAxNDQwLAogICAgInNjcm9sbFdpZHRoIjogMTQ0MCwKICAgICJwYW5lbHMiOiBbCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktdG90YWwtc2FsZXMiLAogICAgICAgICJsZWZ0IjogMjUyLAogICAgICAgICJyaWdodCI6IDUzOC4yMDMxMjUsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktbmV0LW9wZXJhdGluZy1wcm9maXQiLAogICAgICAgICJsZWZ0IjogNTQ4LjU5Mzc1LAogICAgICAgICJyaWdodCI6IDgzNC43OTY4NzUsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktZ3Jvc3MtcHJvZml0IiwKICAgICAgICAibGVmdCI6IDg0NS4xODc1LAogICAgICAgICJyaWdodCI6IDExMzEuMzkwNjI1LAogICAgICAgICJoZWlnaHQiOiA5NgogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLW9wZXJhdGluZy1leHBlbnNlcyIsCiAgICAgICAgImxlZnQiOiAxMTQxLjc4MTI1LAogICAgICAgICJyaWdodCI6IDE0MjgsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0KICAgIF0sCiAgICAiYW1vdW50cyI6IFsKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEyLDUwMCIsCiAgICAgICAgImhlaWdodCI6IDM0LjU0Njg3NSwKICAgICAgICAibGluZUhlaWdodCI6IDM0LjU2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrkyLDc0NSIsCiAgICAgICAgImhlaWdodCI6IDM0LjU0Njg3NSwKICAgICAgICAibGluZUhlaWdodCI6IDM0LjU2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrk0LDA4MCIsCiAgICAgICAgImhlaWdodCI6IDM0LjU0Njg3NSwKICAgICAgICAibGluZUhlaWdodCI6IDM0LjU2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrkxLDMzNSIsCiAgICAgICAgImhlaWdodCI6IDM0LjU0Njg3NSwKICAgICAgICAibGluZUhlaWdodCI6IDM0LjU2CiAgICAgIH0KICAgIF0KICB9LAogICJkYXJrQ29udHJhc3QiOiBbCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC1vbmUtY2FyZC1ub3RlIiwKICAgICAgImNvbnRyYXN0IjogMTAuMzc2NjM2NjM4NTY1Njg5CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtb25lLWNhcmQtbGFiZWwiLAogICAgICAiY29udHJhc3QiOiAxMC4zNzY2MzY2Mzg1NjU2ODkKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIubWFzdGVyLW1ldHJpYy1zYWxlcyBzdHJvbmciLAogICAgICAiY29udHJhc3QiOiA2LjI5Njg5OTcyMTU5MDYzOAogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItbWV0cmljLW5ldCBzdHJvbmciLAogICAgICAiY29udHJhc3QiOiA3LjU4ODA1NDI0NjgxNDkyOQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItbWV0cmljLWV4cGVuc2VzIHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDYuNzI0OTg0MDkyNDc4NDg0NQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1wZXJpb2RzIGJ1dHRvblthcmlhLXByZXNzZWQ9J3RydWUnXSIsCiAgICAgICJjb250cmFzdCI6IDEwLjExOTcyMjMxMDI1NjU1NAogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItaGVhZGVyLWZpbHRlcnMgc2VsZWN0IiwKICAgICAgImNvbnRyYXN0IjogMTEuOTE0MDM4NzMzNTkyNDQ5CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtdHdvLXRhcmdldC12YWx1ZXMgZHQiLAogICAgICAiY29udHJhc3QiOiA3LjUwMjUwOTM4NTA2NjA4MwogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi50YXJnZXQtYWNoaWV2ZWQiLAogICAgICAiY29udHJhc3QiOiA3LjQ2Njg3MDg5ODUyOTU1MQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi50YXJnZXQtcmVtYWluaW5nIiwKICAgICAgImNvbnRyYXN0IjogOC41ODA0NTk3NDMwMjczNTYKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tcmluZy10ZXh0IHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDExLjA4MzIxMzcxNTY4MDg1CiAgICB9CiAgXSwKICAibGlnaHRDb250cmFzdCI6IFsKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1jYXJkLW5vdGUiLAogICAgICAiY29udHJhc3QiOiA1Ljk2NTM2Nzg3MzM1NDg4ODUKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC1vbmUtY2FyZC1sYWJlbCIsCiAgICAgICJjb250cmFzdCI6IDExLjQzMzE3ODk0ODEwOTY0OAogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItbWV0cmljLXNhbGVzIHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDYuMDA5ODk4ODIzOTE4NTM4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtbmV0IHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDUuMzE1NTUwNDE5NDgwMzc3CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtZXhwZW5zZXMgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNi44ODg2NDgxMjAxNTUwMzEKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC1vbmUtcGVyaW9kcyBidXR0b25bYXJpYS1wcmVzc2VkPSd0cnVlJ10iLAogICAgICAiY29udHJhc3QiOiA2LjQ1ODQ5NDc3NjIwODQ2OAogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItaGVhZGVyLWZpbHRlcnMgc2VsZWN0IiwKICAgICAgImNvbnRyYXN0IjogMTYuNjEzOTc5Mjc4ODgwOTA1CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtdHdvLXRhcmdldC12YWx1ZXMgZHQiLAogICAgICAiY29udHJhc3QiOiA1Ljk2NTM2Nzg3MzM1NDg4ODUKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIudGFyZ2V0LWFjaGlldmVkIiwKICAgICAgImNvbnRyYXN0IjogNS40NTU1Mjk4MTE5NTQyNjMKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIudGFyZ2V0LXJlbWFpbmluZyIsCiAgICAgICJjb250cmFzdCI6IDcuNzA3Njk0MjY2NDk5OTQ1CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtdHdvLXJpbmctdGV4dCBzdHJvbmciLAogICAgICAiY29udHJhc3QiOiAxNC4yODE2MTY4NTExNTQwMQogICAgfQogIF0KfQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-visual-audit--cc33f-shboard-themes-and-controls-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-44e1c30c6629a5a14d25",
+          "file": "admin-visual.spec.ts",
+          "line": 56,
+          "column": 5
+        },
+        {
+          "title": "dashboard fits intermediate and narrow viewport widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2261,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:44.473Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "breakpoint-layouts",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJ3aWR0aCI6IDMyMCwKICAgICJzY3JvbGxXaWR0aCI6IDMyMCwKICAgICJwYW5lbHMiOiBbCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktdG90YWwtc2FsZXMiLAogICAgICAgICJsZWZ0IjogMTIsCiAgICAgICAgInJpZ2h0IjogMzA4LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAzMDgsCiAgICAgICAgImhlaWdodCI6IDEwNQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAzMDgsCiAgICAgICAgImhlaWdodCI6IDEwNQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLW9wZXJhdGluZy1leHBlbnNlcyIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAzMDgsCiAgICAgICAgImhlaWdodCI6IDEwNQogICAgICB9CiAgICBdLAogICAgImFtb3VudHMiOiBbCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrk0LDg2LDI1MCIsCiAgICAgICAgImhlaWdodCI6IDIxLjEwOTM3NSwKICAgICAgICAibGluZUhlaWdodCI6IDIxLjEyCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrk5Miw0NjAiLAogICAgICAgICJoZWlnaHQiOiAyMS4xMDkzNzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAyMS4xMgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5MSw0Myw3ODAiLAogICAgICAgICJoZWlnaHQiOiAyMS4xMDkzNzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAyMS4xMgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5NTEsMzIwIiwKICAgICAgICAiaGVpZ2h0IjogMjEuMTA5Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjEuMTIKICAgICAgfQogICAgXQogIH0sCiAgewogICAgIndpZHRoIjogMzYwLAogICAgInNjcm9sbFdpZHRoIjogMzYwLAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAxNzQuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxODUuMTg3NSwKICAgICAgICAicmlnaHQiOiAzNDgsCiAgICAgICAgImhlaWdodCI6IDEwNQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAxNzQuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiAxMjAuMDkzNzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogMTg1LjE4NzUsCiAgICAgICAgInJpZ2h0IjogMzQ4LAogICAgICAgICJoZWlnaHQiOiAxMjAuMDkzNzUKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5NCw4NiwyNTAiLAogICAgICAgICJoZWlnaHQiOiAyMy43NSwKICAgICAgICAibGluZUhlaWdodCI6IDIzLjc2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrk5Miw0NjAiLAogICAgICAgICJoZWlnaHQiOiAyMy43NSwKICAgICAgICAibGluZUhlaWdodCI6IDIzLjc2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrkxLDQzLDc4MCIsCiAgICAgICAgImhlaWdodCI6IDIzLjc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjMuNzYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTUxLDMyMCIsCiAgICAgICAgImhlaWdodCI6IDIzLjc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjMuNzYKICAgICAgfQogICAgXQogIH0sCiAgewogICAgIndpZHRoIjogNzY4LAogICAgInNjcm9sbFdpZHRoIjogNzY4LAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAxNiwKICAgICAgICAicmlnaHQiOiAzNzguNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAzODkuMTg3NSwKICAgICAgICAicmlnaHQiOiA3NTIsCiAgICAgICAgImhlaWdodCI6IDkxLjkyMTg3NQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxNiwKICAgICAgICAicmlnaHQiOiAzNzguNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogMzg5LjE4NzUsCiAgICAgICAgInJpZ2h0IjogNzUyLAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5NCw4NiwyNTAiLAogICAgICAgICJoZWlnaHQiOiAyNC45NTMxMjUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAyNC45NgogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5OTIsNDYwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEsNDMsNzgwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTUxLDMyMCIsCiAgICAgICAgImhlaWdodCI6IDI0Ljk1MzEyNSwKICAgICAgICAibGluZUhlaWdodCI6IDI0Ljk2CiAgICAgIH0KICAgIF0KICB9LAogIHsKICAgICJ3aWR0aCI6IDEwMjQsCiAgICAic2Nyb2xsV2lkdGgiOiAxMDI0LAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAyNTYsCiAgICAgICAgInJpZ2h0IjogNjI2Ljc5Njg3NSwKICAgICAgICAiaGVpZ2h0IjogOTEuOTIxODc1CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktbmV0LW9wZXJhdGluZy1wcm9maXQiLAogICAgICAgICJsZWZ0IjogNjM3LjE4NzUsCiAgICAgICAgInJpZ2h0IjogMTAwOCwKICAgICAgICAiaGVpZ2h0IjogOTEuOTIxODc1CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktZ3Jvc3MtcHJvZml0IiwKICAgICAgICAibGVmdCI6IDI1NiwKICAgICAgICAicmlnaHQiOiA2MjYuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogNjM3LjE4NzUsCiAgICAgICAgInJpZ2h0IjogMTAwOCwKICAgICAgICAiaGVpZ2h0IjogOTEuOTIxODc1CiAgICAgIH0KICAgIF0sCiAgICAiYW1vdW50cyI6IFsKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTQsODYsMjUwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTkyLDQ2MCIsCiAgICAgICAgImhlaWdodCI6IDI0Ljk1MzEyNSwKICAgICAgICAibGluZUhlaWdodCI6IDI0Ljk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrkxLDQzLDc4MCIsCiAgICAgICAgImhlaWdodCI6IDI0Ljk1MzEyNSwKICAgICAgICAibGluZUhlaWdodCI6IDI0Ljk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrk1MSwzMjAiLAogICAgICAgICJoZWlnaHQiOiAyNC45NTMxMjUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAyNC45NgogICAgICB9CiAgICBdCiAgfSwKICB7CiAgICAid2lkdGgiOiAxMjgwLAogICAgInNjcm9sbFdpZHRoIjogMTI4MCwKICAgICJwYW5lbHMiOiBbCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktdG90YWwtc2FsZXMiLAogICAgICAgICJsZWZ0IjogMjUyLAogICAgICAgICJyaWdodCI6IDQ5OC4yMDMxMjUsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktbmV0LW9wZXJhdGluZy1wcm9maXQiLAogICAgICAgICJsZWZ0IjogNTA4LjU5Mzc1LAogICAgICAgICJyaWdodCI6IDc1NC43OTY4NzUsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktZ3Jvc3MtcHJvZml0IiwKICAgICAgICAibGVmdCI6IDc2NS4xODc1LAogICAgICAgICJyaWdodCI6IDEwMTEuMzkwNjI1LAogICAgICAgICJoZWlnaHQiOiA5NgogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLW9wZXJhdGluZy1leHBlbnNlcyIsCiAgICAgICAgImxlZnQiOiAxMDIxLjc4MTI1LAogICAgICAgICJyaWdodCI6IDEyNjgsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0KICAgIF0sCiAgICAiYW1vdW50cyI6IFsKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTQsODYsMjUwIiwKICAgICAgICAiaGVpZ2h0IjogMzAuNzAzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMzAuNzIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTkyLDQ2MCIsCiAgICAgICAgImhlaWdodCI6IDMwLjcwMzEyNSwKICAgICAgICAibGluZUhlaWdodCI6IDMwLjcyCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrkxLDQzLDc4MCIsCiAgICAgICAgImhlaWdodCI6IDMwLjcwMzEyNSwKICAgICAgICAibGluZUhlaWdodCI6IDMwLjcyCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidGV4dCI6ICLigrk1MSwzMjAiLAogICAgICAgICJoZWlnaHQiOiAzMC43MDMxMjUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAzMC43MgogICAgICB9CiAgICBdCiAgfSwKICB7CiAgICAid2lkdGgiOiAxOTIwLAogICAgInNjcm9sbFdpZHRoIjogMTkyMCwKICAgICJwYW5lbHMiOiBbCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktdG90YWwtc2FsZXMiLAogICAgICAgICJsZWZ0IjogMjUyLAogICAgICAgICJyaWdodCI6IDY1OC4yMDMxMjUsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktbmV0LW9wZXJhdGluZy1wcm9maXQiLAogICAgICAgICJsZWZ0IjogNjY4LjU5Mzc1LAogICAgICAgICJyaWdodCI6IDEwNzQuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5NgogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxMDg1LjE4NzUsCiAgICAgICAgInJpZ2h0IjogMTQ5MS4zOTA2MjUsCiAgICAgICAgImhlaWdodCI6IDk2CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibmFtZSI6ICJrcGktb3BlcmF0aW5nLWV4cGVuc2VzIiwKICAgICAgICAibGVmdCI6IDE1MDEuNzgxMjUsCiAgICAgICAgInJpZ2h0IjogMTkwOCwKICAgICAgICAiaGVpZ2h0IjogOTYKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5NCw4NiwyNTAiLAogICAgICAgICJoZWlnaHQiOiAzNi40ODQzNzUsCiAgICAgICAgImxpbmVIZWlnaHQiOiAzNi40OAogICAgICB9LAogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5OTIsNDYwIiwKICAgICAgICAiaGVpZ2h0IjogMzYuNDg0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMzYuNDgKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEsNDMsNzgwIiwKICAgICAgICAiaGVpZ2h0IjogMzYuNDg0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMzYuNDgKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTUxLDMyMCIsCiAgICAgICAgImhlaWdodCI6IDM2LjQ4NDM3NSwKICAgICAgICAibGluZUhlaWdodCI6IDM2LjQ4CiAgICAgIH0KICAgIF0KICB9Cl0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-dashboard-fit-65e9f--and-narrow-viewport-widths-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-9c09aab3ab9c84d6027b",
+          "file": "admin-visual.spec.ts",
+          "line": 110,
+          "column": 5
+        },
+        {
+          "title": "reports have readable amounts and chart labels in both themes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1449,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:24:46.745Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-reports-have--55088-chart-labels-in-both-themes-desktop\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-7688b51e6cec49e0280b",
+          "file": "admin-visual.spec.ts",
+          "line": 133,
+          "column": 5
+        },
+        {
+          "title": "visual audit across dashboard themes and controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3063,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:10.060Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-and-contrast",
+                      "contentType": "application/json",
+                      "body": "ewogICJpbml0aWFsTGF5b3V0IjogewogICAgIndpZHRoIjogODM0LAogICAgInNjcm9sbFdpZHRoIjogODM0LAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAxNiwKICAgICAgICAicmlnaHQiOiA0MTEuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiA0MjIuMTg3NSwKICAgICAgICAicmlnaHQiOiA4MTgsCiAgICAgICAgImhlaWdodCI6IDkxLjkyMTg3NQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxNiwKICAgICAgICAicmlnaHQiOiA0MTEuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogNDIyLjE4NzUsCiAgICAgICAgInJpZ2h0IjogODE4LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5MTIsNTAwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTIsNzQ1IiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTQsMDgwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEsMzM1IiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfQogICAgXQogIH0sCiAgImxpZ2h0TGF5b3V0IjogewogICAgIndpZHRoIjogODM0LAogICAgInNjcm9sbFdpZHRoIjogODM0LAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAxNiwKICAgICAgICAicmlnaHQiOiA0MTEuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiA0MjIuMTg3NSwKICAgICAgICAicmlnaHQiOiA4MTgsCiAgICAgICAgImhlaWdodCI6IDkxLjkyMTg3NQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxNiwKICAgICAgICAicmlnaHQiOiA0MTEuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogNDIyLjE4NzUsCiAgICAgICAgInJpZ2h0IjogODE4LAogICAgICAgICJoZWlnaHQiOiA5MS45MjE4NzUKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5MTIsNTAwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTIsNzQ1IiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTQsMDgwIiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEsMzM1IiwKICAgICAgICAiaGVpZ2h0IjogMjQuOTUzMTI1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjQuOTYKICAgICAgfQogICAgXQogIH0sCiAgImRhcmtDb250cmFzdCI6IFsKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1jYXJkLW5vdGUiLAogICAgICAiY29udHJhc3QiOiAxMC4zNzY2MzY2Mzg1NjU2ODkKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC1vbmUtY2FyZC1sYWJlbCIsCiAgICAgICJjb250cmFzdCI6IDEwLjM3NjYzNjYzODU2NTY4OQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItbWV0cmljLXNhbGVzIHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDYuMjk2ODk5NzIxNTkwNjM4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtbmV0IHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDcuNTg4MDU0MjQ2ODE0OTI5CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtZXhwZW5zZXMgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNi43MjQ5ODQwOTI0Nzg0ODQ1CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtb25lLXBlcmlvZHMgYnV0dG9uW2FyaWEtcHJlc3NlZD0ndHJ1ZSddIiwKICAgICAgImNvbnRyYXN0IjogMTAuMTE5NzIyMzEwMjU2NTU0CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1oZWFkZXItZmlsdGVycyBzZWxlY3QiLAogICAgICAiY29udHJhc3QiOiAxMS45MTQwMzg3MzM1OTI0NDkKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tdGFyZ2V0LXZhbHVlcyBkdCIsCiAgICAgICJjb250cmFzdCI6IDcuNTAyNTA5Mzg1MDY2MDgzCiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnRhcmdldC1hY2hpZXZlZCIsCiAgICAgICJjb250cmFzdCI6IDcuNDY2ODcwODk4NTI5NTUxCiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnRhcmdldC1yZW1haW5pbmciLAogICAgICAiY29udHJhc3QiOiA4LjU4MDQ1OTc0MzAyNzM1NgogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLXR3by1yaW5nLXRleHQgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogMTEuMDgzMjEzNzE1NjgwODUKICAgIH0KICBdLAogICJsaWdodENvbnRyYXN0IjogWwogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtb25lLWNhcmQtbm90ZSIsCiAgICAgICJjb250cmFzdCI6IDUuOTY1MzY3ODczMzU0ODg4NQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1jYXJkLWxhYmVsIiwKICAgICAgImNvbnRyYXN0IjogMTEuNDMzMTc4OTQ4MTA5NjQ4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtc2FsZXMgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNi4wMDk4OTg4MjM5MTg1MzgKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIubWFzdGVyLW1ldHJpYy1uZXQgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNS4zMTU1NTA0MTk0ODAzNzcKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIubWFzdGVyLW1ldHJpYy1leHBlbnNlcyBzdHJvbmciLAogICAgICAiY29udHJhc3QiOiA2Ljg4ODY0ODEyMDE1NTAzMQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1wZXJpb2RzIGJ1dHRvblthcmlhLXByZXNzZWQ9J3RydWUnXSIsCiAgICAgICJjb250cmFzdCI6IDYuNDU4NDk0Nzc2MjA4NDY4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1oZWFkZXItZmlsdGVycyBzZWxlY3QiLAogICAgICAiY29udHJhc3QiOiAxNi42MTM5NzkyNzg4ODA5MDUKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tdGFyZ2V0LXZhbHVlcyBkdCIsCiAgICAgICJjb250cmFzdCI6IDUuOTY1MzY3ODczMzU0ODg4NQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi50YXJnZXQtYWNoaWV2ZWQiLAogICAgICAiY29udHJhc3QiOiA1LjQ1NTUyOTgxMTk1NDI2MwogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi50YXJnZXQtcmVtYWluaW5nIiwKICAgICAgImNvbnRyYXN0IjogNy43MDc2OTQyNjY0OTk5NDUKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tcmluZy10ZXh0IHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDE0LjI4MTYxNjg1MTE1NDAxCiAgICB9CiAgXQp9"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-visual-audit--cc33f-shboard-themes-and-controls-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-5eb2699f370357e825cd",
+          "file": "admin-visual.spec.ts",
+          "line": 56,
+          "column": 5
+        },
+        {
+          "title": "dashboard fits intermediate and narrow viewport widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Breakpoint sweep uses one browser session.",
+                  "location": {
+                    "file": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\e2e\\admin-visual.spec.ts",
+                    "line": 111,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:13.133Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Breakpoint sweep uses one browser session.",
+                      "location": {
+                        "file": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\e2e\\admin-visual.spec.ts",
+                        "line": 111,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-dashboard-fit-65e9f--and-narrow-viewport-widths-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-21ff0485afa187a71db9",
+          "file": "admin-visual.spec.ts",
+          "line": 110,
+          "column": 5
+        },
+        {
+          "title": "reports have readable amounts and chart labels in both themes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet",
+              "projectName": "tablet",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:13.306Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-reports-have--55088-chart-labels-in-both-themes-tablet\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-c99968aab480ddfa8454",
+          "file": "admin-visual.spec.ts",
+          "line": 133,
+          "column": 5
+        },
+        {
+          "title": "visual audit across dashboard themes and controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:39.905Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-and-contrast",
+                      "contentType": "application/json",
+                      "body": "ewogICJpbml0aWFsTGF5b3V0IjogewogICAgIndpZHRoIjogMzkwLAogICAgInNjcm9sbFdpZHRoIjogMzkwLAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAxODkuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAyMDAuMTg3NSwKICAgICAgICAicmlnaHQiOiAzNzgsCiAgICAgICAgImhlaWdodCI6IDEwNQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAxODkuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogMjAwLjE4NzUsCiAgICAgICAgInJpZ2h0IjogMzc4LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5MTIsNTAwIiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTIsNzQ1IiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTQsMDgwIiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEsMzM1IiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfQogICAgXQogIH0sCiAgImxpZ2h0TGF5b3V0IjogewogICAgIndpZHRoIjogMzkwLAogICAgInNjcm9sbFdpZHRoIjogMzkwLAogICAgInBhbmVscyI6IFsKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS10b3RhbC1zYWxlcyIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAxODkuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1uZXQtb3BlcmF0aW5nLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAyMDAuMTg3NSwKICAgICAgICAicmlnaHQiOiAzNzgsCiAgICAgICAgImhlaWdodCI6IDEwNQogICAgICB9LAogICAgICB7CiAgICAgICAgIm5hbWUiOiAia3BpLWdyb3NzLXByb2ZpdCIsCiAgICAgICAgImxlZnQiOiAxMiwKICAgICAgICAicmlnaHQiOiAxODkuNzk2ODc1LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfSwKICAgICAgewogICAgICAgICJuYW1lIjogImtwaS1vcGVyYXRpbmctZXhwZW5zZXMiLAogICAgICAgICJsZWZ0IjogMjAwLjE4NzUsCiAgICAgICAgInJpZ2h0IjogMzc4LAogICAgICAgICJoZWlnaHQiOiAxMDUKICAgICAgfQogICAgXSwKICAgICJhbW91bnRzIjogWwogICAgICB7CiAgICAgICAgInRleHQiOiAi4oK5MTIsNTAwIiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTIsNzQ1IiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTQsMDgwIiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfSwKICAgICAgewogICAgICAgICJ0ZXh0IjogIuKCuTEsMzM1IiwKICAgICAgICAiaGVpZ2h0IjogMjUuNzM0Mzc1LAogICAgICAgICJsaW5lSGVpZ2h0IjogMjUuNzQKICAgICAgfQogICAgXQogIH0sCiAgImRhcmtDb250cmFzdCI6IFsKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1jYXJkLW5vdGUiLAogICAgICAiY29udHJhc3QiOiAxMC4zNzY2MzY2Mzg1NjU2ODkKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC1vbmUtY2FyZC1sYWJlbCIsCiAgICAgICJjb250cmFzdCI6IDEwLjM3NjYzNjYzODU2NTY4OQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5tYXN0ZXItbWV0cmljLXNhbGVzIHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDYuMjk2ODk5NzIxNTkwNjM4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtbmV0IHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDcuNTg4MDU0MjQ2ODE0OTI5CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtZXhwZW5zZXMgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNi43MjQ5ODQwOTI0Nzg0ODQ1CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtb25lLXBlcmlvZHMgYnV0dG9uW2FyaWEtcHJlc3NlZD0ndHJ1ZSddIiwKICAgICAgImNvbnRyYXN0IjogMTAuMTE5NzIyMzEwMjU2NTU0CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1oZWFkZXItZmlsdGVycyBzZWxlY3QiLAogICAgICAiY29udHJhc3QiOiAxMS45MTQwMzg3MzM1OTI0NDkKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tdGFyZ2V0LXZhbHVlcyBkdCIsCiAgICAgICJjb250cmFzdCI6IDcuNTAyNTA5Mzg1MDY2MDgzCiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnRhcmdldC1hY2hpZXZlZCIsCiAgICAgICJjb250cmFzdCI6IDcuNDY2ODcwODk4NTI5NTUxCiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLnRhcmdldC1yZW1haW5pbmciLAogICAgICAiY29udHJhc3QiOiA4LjU4MDQ1OTc0MzAyNzM1NgogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLXR3by1yaW5nLXRleHQgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogMTEuMDgzMjEzNzE1NjgwODUKICAgIH0KICBdLAogICJsaWdodENvbnRyYXN0IjogWwogICAgewogICAgICAic2VsZWN0b3IiOiAiLnN0ZXAtb25lLWNhcmQtbm90ZSIsCiAgICAgICJjb250cmFzdCI6IDUuOTY1MzY3ODczMzU0ODg4NQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1jYXJkLWxhYmVsIiwKICAgICAgImNvbnRyYXN0IjogMTEuNDMzMTc4OTQ4MTA5NjQ4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1tZXRyaWMtc2FsZXMgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNi4wMDk4OTg4MjM5MTg1MzgKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIubWFzdGVyLW1ldHJpYy1uZXQgc3Ryb25nIiwKICAgICAgImNvbnRyYXN0IjogNS4zMTU1NTA0MTk0ODAzNzcKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIubWFzdGVyLW1ldHJpYy1leHBlbnNlcyBzdHJvbmciLAogICAgICAiY29udHJhc3QiOiA2Ljg4ODY0ODEyMDE1NTAzMQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi5zdGVwLW9uZS1wZXJpb2RzIGJ1dHRvblthcmlhLXByZXNzZWQ9J3RydWUnXSIsCiAgICAgICJjb250cmFzdCI6IDYuNDU4NDk0Nzc2MjA4NDY4CiAgICB9LAogICAgewogICAgICAic2VsZWN0b3IiOiAiLm1hc3Rlci1oZWFkZXItZmlsdGVycyBzZWxlY3QiLAogICAgICAiY29udHJhc3QiOiAxNi42MTM5NzkyNzg4ODA5MDUKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tdGFyZ2V0LXZhbHVlcyBkdCIsCiAgICAgICJjb250cmFzdCI6IDUuOTY1MzY3ODczMzU0ODg4NQogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi50YXJnZXQtYWNoaWV2ZWQiLAogICAgICAiY29udHJhc3QiOiA1LjQ1NTUyOTgxMTk1NDI2MwogICAgfSwKICAgIHsKICAgICAgInNlbGVjdG9yIjogIi50YXJnZXQtcmVtYWluaW5nIiwKICAgICAgImNvbnRyYXN0IjogNy43MDc2OTQyNjY0OTk5NDUKICAgIH0sCiAgICB7CiAgICAgICJzZWxlY3RvciI6ICIuc3RlcC10d28tcmluZy10ZXh0IHN0cm9uZyIsCiAgICAgICJjb250cmFzdCI6IDE0LjI4MTYxNjg1MTE1NDAxCiAgICB9CiAgXQp9"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-visual-audit--cc33f-shboard-themes-and-controls-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-ebdda1699f25a55d08fa",
+          "file": "admin-visual.spec.ts",
+          "line": 56,
+          "column": 5
+        },
+        {
+          "title": "dashboard fits intermediate and narrow viewport widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Breakpoint sweep uses one browser session.",
+                  "location": {
+                    "file": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\e2e\\admin-visual.spec.ts",
+                    "line": 111,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:43.788Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Breakpoint sweep uses one browser session.",
+                      "location": {
+                        "file": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\e2e\\admin-visual.spec.ts",
+                        "line": 111,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-dashboard-fit-65e9f--and-narrow-viewport-widths-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-edc1ec28af7b0fbdf5ef",
+          "file": "admin-visual.spec.ts",
+          "line": 110,
+          "column": 5
+        },
+        {
+          "title": "reports have readable amounts and chart labels in both themes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1487,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T10:25:44.013Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\91837\\Downloads\\Website Build\\tests\\test-results\\admin-visual-reports-have--55088-chart-labels-in-both-themes-mobile\\test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ff1216169ddaed85765-35b9c4c984e48663e957",
+          "file": "admin-visual.spec.ts",
+          "line": 133,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T10:24:13.644Z",
+    "duration": 92048.927,
+    "expected": 55,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

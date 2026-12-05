@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { ApiError, apiPost } from "@/lib/api";
 import { beginSession } from "@/lib/session";
 import type { OwnerInfo } from "@/lib/types";
+import "@/components/admin/admin-theme.css";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -57,12 +58,12 @@ export default function AdminLogin() {
   });
 
   return (
-    <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-[#2E1065] lg:block">
+    <div className="admin-login grid min-h-svh lg:grid-cols-2">
+      <div className="login-brand-panel relative hidden overflow-hidden lg:block">
         <img
-          src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
+          src="/brand/storefront-dusk.png"
           alt=""
-          className="absolute inset-0 size-full object-cover opacity-20"
+          className="absolute inset-0 size-full object-cover opacity-30"
         />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-2.5">
@@ -82,7 +83,7 @@ export default function AdminLogin() {
         </div>
       </div>
 
-      <div className="flex items-center justify-center bg-purple-50 px-4 py-12">
+      <div className="login-form-panel flex items-center justify-center px-4 py-12">
         <form
           className="w-full max-w-sm rounded-2xl border border-purple-100 bg-white p-7 shadow-xl"
           onSubmit={(e) => {

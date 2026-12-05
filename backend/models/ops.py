@@ -1,6 +1,7 @@
 """Operations models: owner auth, service-revenue transactions, analytics."""
 import uuid
 from datetime import datetime, timezone
+from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field
 
@@ -32,6 +33,7 @@ class Transaction(BaseModel):
     category: str = ""
     cost: float = 0  # cost of goods for profit; 0 for services
     customer_name: str = ""
+    payment_method: str = "unknown"
     transfer_amount: float = 0  # money-transfer principal (amount = commission)
     bill_id: str = ""
     recorded_date: str  # YYYY-MM-DD in store timezone (IST)
@@ -46,12 +48,13 @@ def transaction_from_doc(doc: dict) -> Transaction:
 
 class TransactionCreate(BaseModel):
     type: str
-    amount: float = Field(gt=0)
+    amount: float = Field(ge=0.01, allow_inf_nan=False)
     quantity: int = Field(default=1, ge=1)
     description: str = ""
     product_id: str = ""
     customer_name: str = ""
-    transfer_amount: float = 0
+    transfer_amount: float = Field(default=0, ge=0, allow_inf_nan=False)
+    payment_method: Literal["cash", "upi", "card", "bank", "credit", "unknown"] = "unknown"
 
 
 class TypeTotal(BaseModel):

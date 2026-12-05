@@ -1,0 +1,1334 @@
+{
+  "date": "2026-12-03",
+  "scope": "Final compact dashboard banner, Settings data scope, complete calendar-month and custom dates, languages, responsive layout, reports and regression checks",
+  "playwright": {
+    "startTime": "2026-12-03T10:24:13.644Z",
+    "duration": 92048.927,
+    "expected": 55,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "skips": "Intermediate-width sweep runs once in desktop project; duplicate tablet/mobile sweeps skipped",
+  "backend_tests_passed": 56,
+  "frontend_tests_passed": 8,
+  "typescript": "passed in implementation verification on 2026-12-01; no application code changes since",
+  "lint": "passed in implementation verification with existing Fast Refresh and unused-import warnings",
+  "production_build": "passed in implementation verification with existing bundle-size advisory",
+  "local_http_checks": {
+    "dashboard_3001": 200,
+    "api_8001": 200,
+    "production_preview_3002": 200
+  },
+  "main_widths": [
+    1440,
+    834,
+    390
+  ],
+  "additional_widths": [
+    320,
+    360,
+    768,
+    1024,
+    1280,
+    1920
+  ],
+  "desktop_page_scroll": "None at tested 1440 x 900; tablet/mobile use readable scrolling layouts",
+  "ui_api_data": "Controlled fixtures; screenshots illustrate layout rather than actual owner totals",
+  "live_data_check": "live-data-validation.json; separately rerun read-only against Supabase",
+  "database_writes": 0,
+  "database_migrations_applied": [],
+  "pending_database_migration": "006_financial_integrity_indexes.sql",
+  "broader_database_work": "Business isolation, staff access, fractional quantities, returns, balances and backup/restore remain pending.",
+  "screenshots": [
+    "desktop-dark.png",
+    "desktop-light.png",
+    "desktop-te.png",
+    "desktop-hi.png",
+    "tablet-dark.png",
+    "tablet-light.png",
+    "tablet-te.png",
+    "tablet-hi.png",
+    "mobile-dark.png",
+    "mobile-light.png",
+    "mobile-te.png",
+    "mobile-hi.png"
+  ],
+  "audits": [
+    {
+      "project": "desktop",
+      "name": "planner-layout",
+      "data": {
+        "scrollX": 0,
+        "scrollY": 0,
+        "width": 1440,
+        "scrollWidth": 1440,
+        "visual": {
+          "scale": 1,
+          "left": 0,
+          "top": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "button": {
+          "x": 1332.5,
+          "y": 352.859375,
+          "width": 45.515625,
+          "height": 44
+        }
+      }
+    },
+    {
+      "project": "tablet",
+      "name": "planner-layout",
+      "data": {
+        "scrollX": 0,
+        "scrollY": 0,
+        "width": 834,
+        "scrollWidth": 834,
+        "visual": {
+          "scale": 1,
+          "left": 0,
+          "top": 0,
+          "width": 834,
+          "height": 1112
+        },
+        "button": {
+          "x": 730.5,
+          "y": 348.859375,
+          "width": 45.515625,
+          "height": 44
+        }
+      }
+    },
+    {
+      "project": "mobile",
+      "name": "planner-layout",
+      "data": {
+        "scrollX": 0,
+        "scrollY": 76,
+        "width": 390,
+        "scrollWidth": 390,
+        "visual": {
+          "scale": 1,
+          "left": 0,
+          "top": 0,
+          "width": 390,
+          "height": 844
+        },
+        "button": {
+          "x": 57.390625,
+          "y": 637.375,
+          "width": 275.21875,
+          "height": 44
+        }
+      }
+    },
+    {
+      "project": "desktop",
+      "name": "master-layout",
+      "data": {
+        "tabOverflow": [],
+        "clippedTables": [],
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "scrollHeight": 900,
+        "overlaps": [],
+        "cards": [
+          {
+            "text": "Total Sales\u20b94,86,250+12.8% vs previous period",
+            "cardRight": 538.203125,
+            "amountRight": 528.40625
+          },
+          {
+            "text": "Net Profit\u20b992,460Margin: 19.0%",
+            "cardRight": 834.796875,
+            "amountRight": 825
+          },
+          {
+            "text": "Gross Profit\u20b91,43,780+14.2% vs previous period",
+            "cardRight": 1131.390625,
+            "amountRight": 1121.59375
+          },
+          {
+            "text": "Total Expenses\u20b951,320Recorded operating expenses",
+            "cardRight": 1428,
+            "amountRight": 1418.203125
+          }
+        ],
+        "panels": [
+          {
+            "name": "dashboard-profit-loss",
+            "top": 191,
+            "bottom": 427.03125,
+            "height": 236.03125,
+            "scrollHeight": 234
+          },
+          {
+            "name": "dashboard-sales-target-progress",
+            "top": 191,
+            "bottom": 427.03125,
+            "height": 236.03125,
+            "scrollHeight": 234
+          },
+          {
+            "name": "dashboard-cash-summary",
+            "top": 191,
+            "bottom": 427.03125,
+            "height": 236.03125,
+            "scrollHeight": 234
+          },
+          {
+            "name": "dashboard-inventory-health",
+            "top": 436.03125,
+            "bottom": 620.75,
+            "height": 184.71875,
+            "scrollHeight": 183
+          },
+          {
+            "name": "dashboard-inventory-dues",
+            "top": 436.03125,
+            "bottom": 620.75,
+            "height": 184.71875,
+            "scrollHeight": 183
+          },
+          {
+            "name": "dashboard-needs-attention",
+            "top": 436.03125,
+            "bottom": 620.75,
+            "height": 184.71875,
+            "scrollHeight": 183
+          },
+          {
+            "name": "dashboard-revenue-trend",
+            "top": 629.75,
+            "bottom": 835,
+            "height": 205.25,
+            "scrollHeight": 203
+          },
+          {
+            "name": "dashboard-recent-transactions",
+            "top": 629.75,
+            "bottom": 835,
+            "height": 205.25,
+            "scrollHeight": 203
+          }
+        ],
+        "actionsBottom": 890
+      }
+    },
+    {
+      "project": "tablet",
+      "name": "master-layout",
+      "data": {
+        "tabOverflow": [],
+        "clippedTables": [],
+        "width": 834,
+        "scrollWidth": 834,
+        "height": 1112,
+        "scrollHeight": 1731,
+        "overlaps": [],
+        "cards": [
+          {
+            "text": "Total Sales\u20b94,86,250+12.8% vs previous period",
+            "cardRight": 411.796875,
+            "amountRight": 398.796875
+          },
+          {
+            "text": "Net Profit\u20b992,460Margin: 19.0%",
+            "cardRight": 818,
+            "amountRight": 805
+          },
+          {
+            "text": "Gross Profit\u20b91,43,780+14.2% vs previous period",
+            "cardRight": 411.796875,
+            "amountRight": 398.796875
+          },
+          {
+            "text": "Total Expenses\u20b951,320Recorded operating expenses",
+            "cardRight": 818,
+            "amountRight": 805
+          }
+        ],
+        "panels": [
+          {
+            "name": "dashboard-profit-loss",
+            "top": 357.9375,
+            "bottom": 577.703125,
+            "height": 219.765625,
+            "scrollHeight": 218
+          },
+          {
+            "name": "dashboard-sales-target-progress",
+            "top": 357.9375,
+            "bottom": 577.703125,
+            "height": 219.765625,
+            "scrollHeight": 218
+          },
+          {
+            "name": "dashboard-cash-summary",
+            "top": 588.09375,
+            "bottom": 768.09375,
+            "height": 180,
+            "scrollHeight": 178
+          },
+          {
+            "name": "dashboard-inventory-health",
+            "top": 778.484375,
+            "bottom": 958.484375,
+            "height": 180,
+            "scrollHeight": 178
+          },
+          {
+            "name": "dashboard-inventory-dues",
+            "top": 778.484375,
+            "bottom": 958.484375,
+            "height": 180,
+            "scrollHeight": 178
+          },
+          {
+            "name": "dashboard-needs-attention",
+            "top": 968.875,
+            "bottom": 1148.875,
+            "height": 180,
+            "scrollHeight": 178
+          },
+          {
+            "name": "dashboard-revenue-trend",
+            "top": 1159.265625,
+            "bottom": 1416.03125,
+            "height": 256.765625,
+            "scrollHeight": 255
+          },
+          {
+            "name": "dashboard-recent-transactions",
+            "top": 1426.421875,
+            "bottom": 1606.421875,
+            "height": 180,
+            "scrollHeight": 178
+          }
+        ],
+        "actionsBottom": 1715.203125
+      }
+    },
+    {
+      "project": "mobile",
+      "name": "master-layout",
+      "data": {
+        "tabOverflow": [],
+        "clippedTables": [],
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "scrollHeight": 2456,
+        "overlaps": [],
+        "cards": [
+          {
+            "text": "Total Sales\u20b94,86,250+12.8% vs previous period",
+            "cardRight": 189.796875,
+            "amountRight": 177.609375
+          },
+          {
+            "text": "Net Profit\u20b992,460Margin: 19.0%",
+            "cardRight": 378,
+            "amountRight": 365.8125
+          },
+          {
+            "text": "Gross Profit\u20b91,43,780+14.2% vs previous period",
+            "cardRight": 189.796875,
+            "amountRight": 177.609375
+          },
+          {
+            "text": "Total Expenses\u20b951,320Recorded operating expenses",
+            "cardRight": 378,
+            "amountRight": 365.8125
+          }
+        ],
+        "panels": [
+          {
+            "name": "dashboard-profit-loss",
+            "top": 627.078125,
+            "bottom": 905.40625,
+            "height": 278.328125,
+            "scrollHeight": 276
+          },
+          {
+            "name": "dashboard-sales-target-progress",
+            "top": 406.921875,
+            "bottom": 616.6875,
+            "height": 209.765625,
+            "scrollHeight": 208
+          },
+          {
+            "name": "dashboard-cash-summary",
+            "top": 915.796875,
+            "bottom": 1125.234375,
+            "height": 209.4375,
+            "scrollHeight": 207
+          },
+          {
+            "name": "dashboard-inventory-health",
+            "top": 1135.625,
+            "bottom": 1315.625,
+            "height": 180,
+            "scrollHeight": 178
+          },
+          {
+            "name": "dashboard-inventory-dues",
+            "top": 1326.015625,
+            "bottom": 1506.015625,
+            "height": 180,
+            "scrollHeight": 178
+          },
+          {
+            "name": "dashboard-needs-attention",
+            "top": 1516.40625,
+            "bottom": 1722.671875,
+            "height": 206.265625,
+            "scrollHeight": 204
+          },
+          {
+            "name": "dashboard-revenue-trend",
+            "top": 1733.0625,
+            "bottom": 1988.21875,
+            "height": 255.15625,
+            "scrollHeight": 253
+          },
+          {
+            "name": "dashboard-recent-transactions",
+            "top": 1998.609375,
+            "bottom": 2178.609375,
+            "height": 180,
+            "scrollHeight": 178
+          }
+        ],
+        "actionsBottom": 2365.78125
+      }
+    },
+    {
+      "project": "desktop",
+      "name": "layout-and-contrast",
+      "data": {
+        "initialLayout": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 252,
+              "right": 538.203125,
+              "height": 96
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 548.59375,
+              "right": 834.796875,
+              "height": 96
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 845.1875,
+              "right": 1131.390625,
+              "height": 96
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 1141.78125,
+              "right": 1428,
+              "height": 96
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b912,500",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            },
+            {
+              "text": "\u20b92,745",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            },
+            {
+              "text": "\u20b94,080",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            },
+            {
+              "text": "\u20b91,335",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            }
+          ]
+        },
+        "lightLayout": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 252,
+              "right": 538.203125,
+              "height": 96
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 548.59375,
+              "right": 834.796875,
+              "height": 96
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 845.1875,
+              "right": 1131.390625,
+              "height": 96
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 1141.78125,
+              "right": 1428,
+              "height": 96
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b912,500",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            },
+            {
+              "text": "\u20b92,745",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            },
+            {
+              "text": "\u20b94,080",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            },
+            {
+              "text": "\u20b91,335",
+              "height": 34.546875,
+              "lineHeight": 34.56
+            }
+          ]
+        },
+        "darkContrast": [
+          {
+            "selector": ".step-one-card-note",
+            "contrast": 10.376636638565689
+          },
+          {
+            "selector": ".step-one-card-label",
+            "contrast": 10.376636638565689
+          },
+          {
+            "selector": ".master-metric-sales strong",
+            "contrast": 6.296899721590638
+          },
+          {
+            "selector": ".master-metric-net strong",
+            "contrast": 7.588054246814929
+          },
+          {
+            "selector": ".master-metric-expenses strong",
+            "contrast": 6.7249840924784845
+          },
+          {
+            "selector": ".step-one-periods button[aria-pressed='true']",
+            "contrast": 10.119722310256554
+          },
+          {
+            "selector": ".master-header-filters select",
+            "contrast": 11.914038733592449
+          },
+          {
+            "selector": ".step-two-target-values dt",
+            "contrast": 7.502509385066083
+          },
+          {
+            "selector": ".target-achieved",
+            "contrast": 7.466870898529551
+          },
+          {
+            "selector": ".target-remaining",
+            "contrast": 8.580459743027356
+          },
+          {
+            "selector": ".step-two-ring-text strong",
+            "contrast": 11.08321371568085
+          }
+        ],
+        "lightContrast": [
+          {
+            "selector": ".step-one-card-note",
+            "contrast": 5.9653678733548885
+          },
+          {
+            "selector": ".step-one-card-label",
+            "contrast": 11.433178948109648
+          },
+          {
+            "selector": ".master-metric-sales strong",
+            "contrast": 6.009898823918538
+          },
+          {
+            "selector": ".master-metric-net strong",
+            "contrast": 5.315550419480377
+          },
+          {
+            "selector": ".master-metric-expenses strong",
+            "contrast": 6.888648120155031
+          },
+          {
+            "selector": ".step-one-periods button[aria-pressed='true']",
+            "contrast": 6.458494776208468
+          },
+          {
+            "selector": ".master-header-filters select",
+            "contrast": 16.613979278880905
+          },
+          {
+            "selector": ".step-two-target-values dt",
+            "contrast": 5.9653678733548885
+          },
+          {
+            "selector": ".target-achieved",
+            "contrast": 5.455529811954263
+          },
+          {
+            "selector": ".target-remaining",
+            "contrast": 7.707694266499945
+          },
+          {
+            "selector": ".step-two-ring-text strong",
+            "contrast": 14.28161685115401
+          }
+        ]
+      }
+    },
+    {
+      "project": "desktop",
+      "name": "breakpoint-layouts",
+      "data": [
+        {
+          "width": 320,
+          "scrollWidth": 320,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 12,
+              "right": 308,
+              "height": 105
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 12,
+              "right": 308,
+              "height": 105
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 12,
+              "right": 308,
+              "height": 105
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 12,
+              "right": 308,
+              "height": 105
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b94,86,250",
+              "height": 21.109375,
+              "lineHeight": 21.12
+            },
+            {
+              "text": "\u20b992,460",
+              "height": 21.109375,
+              "lineHeight": 21.12
+            },
+            {
+              "text": "\u20b91,43,780",
+              "height": 21.109375,
+              "lineHeight": 21.12
+            },
+            {
+              "text": "\u20b951,320",
+              "height": 21.109375,
+              "lineHeight": 21.12
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 12,
+              "right": 174.796875,
+              "height": 105
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 185.1875,
+              "right": 348,
+              "height": 105
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 12,
+              "right": 174.796875,
+              "height": 120.09375
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 185.1875,
+              "right": 348,
+              "height": 120.09375
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b94,86,250",
+              "height": 23.75,
+              "lineHeight": 23.76
+            },
+            {
+              "text": "\u20b992,460",
+              "height": 23.75,
+              "lineHeight": 23.76
+            },
+            {
+              "text": "\u20b91,43,780",
+              "height": 23.75,
+              "lineHeight": 23.76
+            },
+            {
+              "text": "\u20b951,320",
+              "height": 23.75,
+              "lineHeight": 23.76
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 16,
+              "right": 378.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 389.1875,
+              "right": 752,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 16,
+              "right": 378.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 389.1875,
+              "right": 752,
+              "height": 91.921875
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b94,86,250",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b992,460",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b91,43,780",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b951,320",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            }
+          ]
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 256,
+              "right": 626.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 637.1875,
+              "right": 1008,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 256,
+              "right": 626.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 637.1875,
+              "right": 1008,
+              "height": 91.921875
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b94,86,250",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b992,460",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b91,43,780",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b951,320",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "scrollWidth": 1280,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 252,
+              "right": 498.203125,
+              "height": 96
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 508.59375,
+              "right": 754.796875,
+              "height": 96
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 765.1875,
+              "right": 1011.390625,
+              "height": 96
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 1021.78125,
+              "right": 1268,
+              "height": 96
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b94,86,250",
+              "height": 30.703125,
+              "lineHeight": 30.72
+            },
+            {
+              "text": "\u20b992,460",
+              "height": 30.703125,
+              "lineHeight": 30.72
+            },
+            {
+              "text": "\u20b91,43,780",
+              "height": 30.703125,
+              "lineHeight": 30.72
+            },
+            {
+              "text": "\u20b951,320",
+              "height": 30.703125,
+              "lineHeight": 30.72
+            }
+          ]
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 252,
+              "right": 658.203125,
+              "height": 96
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 668.59375,
+              "right": 1074.796875,
+              "height": 96
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 1085.1875,
+              "right": 1491.390625,
+              "height": 96
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 1501.78125,
+              "right": 1908,
+              "height": 96
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b94,86,250",
+              "height": 36.484375,
+              "lineHeight": 36.48
+            },
+            {
+              "text": "\u20b992,460",
+              "height": 36.484375,
+              "lineHeight": 36.48
+            },
+            {
+              "text": "\u20b91,43,780",
+              "height": 36.484375,
+              "lineHeight": 36.48
+            },
+            {
+              "text": "\u20b951,320",
+              "height": 36.484375,
+              "lineHeight": 36.48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "name": "layout-and-contrast",
+      "data": {
+        "initialLayout": {
+          "width": 834,
+          "scrollWidth": 834,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 16,
+              "right": 411.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 422.1875,
+              "right": 818,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 16,
+              "right": 411.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 422.1875,
+              "right": 818,
+              "height": 91.921875
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b912,500",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b92,745",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b94,080",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b91,335",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            }
+          ]
+        },
+        "lightLayout": {
+          "width": 834,
+          "scrollWidth": 834,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 16,
+              "right": 411.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 422.1875,
+              "right": 818,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 16,
+              "right": 411.796875,
+              "height": 91.921875
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 422.1875,
+              "right": 818,
+              "height": 91.921875
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b912,500",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b92,745",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b94,080",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            },
+            {
+              "text": "\u20b91,335",
+              "height": 24.953125,
+              "lineHeight": 24.96
+            }
+          ]
+        },
+        "darkContrast": [
+          {
+            "selector": ".step-one-card-note",
+            "contrast": 10.376636638565689
+          },
+          {
+            "selector": ".step-one-card-label",
+            "contrast": 10.376636638565689
+          },
+          {
+            "selector": ".master-metric-sales strong",
+            "contrast": 6.296899721590638
+          },
+          {
+            "selector": ".master-metric-net strong",
+            "contrast": 7.588054246814929
+          },
+          {
+            "selector": ".master-metric-expenses strong",
+            "contrast": 6.7249840924784845
+          },
+          {
+            "selector": ".step-one-periods button[aria-pressed='true']",
+            "contrast": 10.119722310256554
+          },
+          {
+            "selector": ".master-header-filters select",
+            "contrast": 11.914038733592449
+          },
+          {
+            "selector": ".step-two-target-values dt",
+            "contrast": 7.502509385066083
+          },
+          {
+            "selector": ".target-achieved",
+            "contrast": 7.466870898529551
+          },
+          {
+            "selector": ".target-remaining",
+            "contrast": 8.580459743027356
+          },
+          {
+            "selector": ".step-two-ring-text strong",
+            "contrast": 11.08321371568085
+          }
+        ],
+        "lightContrast": [
+          {
+            "selector": ".step-one-card-note",
+            "contrast": 5.9653678733548885
+          },
+          {
+            "selector": ".step-one-card-label",
+            "contrast": 11.433178948109648
+          },
+          {
+            "selector": ".master-metric-sales strong",
+            "contrast": 6.009898823918538
+          },
+          {
+            "selector": ".master-metric-net strong",
+            "contrast": 5.315550419480377
+          },
+          {
+            "selector": ".master-metric-expenses strong",
+            "contrast": 6.888648120155031
+          },
+          {
+            "selector": ".step-one-periods button[aria-pressed='true']",
+            "contrast": 6.458494776208468
+          },
+          {
+            "selector": ".master-header-filters select",
+            "contrast": 16.613979278880905
+          },
+          {
+            "selector": ".step-two-target-values dt",
+            "contrast": 5.9653678733548885
+          },
+          {
+            "selector": ".target-achieved",
+            "contrast": 5.455529811954263
+          },
+          {
+            "selector": ".target-remaining",
+            "contrast": 7.707694266499945
+          },
+          {
+            "selector": ".step-two-ring-text strong",
+            "contrast": 14.28161685115401
+          }
+        ]
+      }
+    },
+    {
+      "project": "mobile",
+      "name": "layout-and-contrast",
+      "data": {
+        "initialLayout": {
+          "width": 390,
+          "scrollWidth": 390,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 12,
+              "right": 189.796875,
+              "height": 105
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 200.1875,
+              "right": 378,
+              "height": 105
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 12,
+              "right": 189.796875,
+              "height": 105
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 200.1875,
+              "right": 378,
+              "height": 105
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b912,500",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            },
+            {
+              "text": "\u20b92,745",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            },
+            {
+              "text": "\u20b94,080",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            },
+            {
+              "text": "\u20b91,335",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            }
+          ]
+        },
+        "lightLayout": {
+          "width": 390,
+          "scrollWidth": 390,
+          "panels": [
+            {
+              "name": "kpi-total-sales",
+              "left": 12,
+              "right": 189.796875,
+              "height": 105
+            },
+            {
+              "name": "kpi-net-operating-profit",
+              "left": 200.1875,
+              "right": 378,
+              "height": 105
+            },
+            {
+              "name": "kpi-gross-profit",
+              "left": 12,
+              "right": 189.796875,
+              "height": 105
+            },
+            {
+              "name": "kpi-operating-expenses",
+              "left": 200.1875,
+              "right": 378,
+              "height": 105
+            }
+          ],
+          "amounts": [
+            {
+              "text": "\u20b912,500",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            },
+            {
+              "text": "\u20b92,745",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            },
+            {
+              "text": "\u20b94,080",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            },
+            {
+              "text": "\u20b91,335",
+              "height": 25.734375,
+              "lineHeight": 25.74
+            }
+          ]
+        },
+        "darkContrast": [
+          {
+            "selector": ".step-one-card-note",
+            "contrast": 10.376636638565689
+          },
+          {
+            "selector": ".step-one-card-label",
+            "contrast": 10.376636638565689
+          },
+          {
+            "selector": ".master-metric-sales strong",
+            "contrast": 6.296899721590638
+          },
+          {
+            "selector": ".master-metric-net strong",
+            "contrast": 7.588054246814929
+          },
+          {
+            "selector": ".master-metric-expenses strong",
+            "contrast": 6.7249840924784845
+          },
+          {
+            "selector": ".step-one-periods button[aria-pressed='true']",
+            "contrast": 10.119722310256554
+          },
+          {
+            "selector": ".master-header-filters select",
+            "contrast": 11.914038733592449
+          },
+          {
+            "selector": ".step-two-target-values dt",
+            "contrast": 7.502509385066083
+          },
+          {
+            "selector": ".target-achieved",
+            "contrast": 7.466870898529551
+          },
+          {
+            "selector": ".target-remaining",
+            "contrast": 8.580459743027356
+          },
+          {
+            "selector": ".step-two-ring-text strong",
+            "contrast": 11.08321371568085
+          }
+        ],
+        "lightContrast": [
+          {
+            "selector": ".step-one-card-note",
+            "contrast": 5.9653678733548885
+          },
+          {
+            "selector": ".step-one-card-label",
+            "contrast": 11.433178948109648
+          },
+          {
+            "selector": ".master-metric-sales strong",
+            "contrast": 6.009898823918538
+          },
+          {
+            "selector": ".master-metric-net strong",
+            "contrast": 5.315550419480377
+          },
+          {
+            "selector": ".master-metric-expenses strong",
+            "contrast": 6.888648120155031
+          },
+          {
+            "selector": ".step-one-periods button[aria-pressed='true']",
+            "contrast": 6.458494776208468
+          },
+          {
+            "selector": ".master-header-filters select",
+            "contrast": 16.613979278880905
+          },
+          {
+            "selector": ".step-two-target-values dt",
+            "contrast": 5.9653678733548885
+          },
+          {
+            "selector": ".target-achieved",
+            "contrast": 5.455529811954263
+          },
+          {
+            "selector": ".target-remaining",
+            "contrast": 7.707694266499945
+          },
+          {
+            "selector": ".step-two-ring-text strong",
+            "contrast": 14.28161685115401
+          }
+        ]
+      }
+    }
+  ]
+}

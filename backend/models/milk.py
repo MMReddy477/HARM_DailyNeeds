@@ -55,7 +55,7 @@ class MilkSubscriptionUpdate(BaseModel):
 
 
 class MilkPaymentInput(BaseModel):
-    amount: float = Field(gt=0, le=100000)
+    amount: float = Field(ge=0.01, le=100000, allow_inf_nan=False)
     note: str = Field(default="", max_length=100)
 
 

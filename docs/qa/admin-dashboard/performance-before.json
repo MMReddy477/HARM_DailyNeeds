@@ -1,0 +1,11 @@
+{
+  "seconds": 2.627,
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31",
+  "revenue_ex_tax": 0.0,
+  "transaction_count": 0,
+  "costs_complete": true,
+  "net_operating_profit": 0.0,
+  "inventory_value": 78221.62,
+  "inventory_value_complete": true
+}

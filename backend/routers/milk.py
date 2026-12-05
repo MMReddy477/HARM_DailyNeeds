@@ -16,6 +16,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, 
 
 from lib.dates import today_iso
 from lib.db import db
+from lib.money import decimal, money
 from lib.emailer import EmailError, send_email
 from lib.whatsapp import normalize_in_phone
 from models.catalog import Product, _aware, product_from_doc, utcnow
@@ -83,18 +84,18 @@ async def list_subscriptions(owner: dict = Depends(require_owner)):
     month_amt: dict[str, float] = {}
     for d in await db.milk_days.find({}, {"_id": 0}).to_list(50000):
         sid = d["subscription_id"]
-        charged[sid] = charged.get(sid, 0) + d["amount"]
+        charged[sid] = charged.get(sid, decimal(0)) + decimal(d["amount"])
         if d["date"].startswith(month):
             month_pk[sid] = month_pk.get(sid, 0) + d["qty"]
-            month_amt[sid] = month_amt.get(sid, 0) + d["amount"]
+            month_amt[sid] = month_amt.get(sid, decimal(0)) + decimal(d["amount"])
     paid: dict[str, float] = {}
     for pmt in await db.milk_payments.find({}, {"_id": 0}).to_list(50000):
-        paid[pmt["subscription_id"]] = paid.get(pmt["subscription_id"], 0) + pmt["amount"]
+        paid[pmt["subscription_id"]] = paid.get(pmt["subscription_id"], decimal(0)) + decimal(pmt["amount"])
     out = []
     for s in subs:
         c, pd = charged.get(s.id, 0.0), paid.get(s.id, 0.0)
-        out.append(MilkSubscriptionView(**s.model_dump(), month_packets=month_pk.get(s.id, 0), month_amount=month_amt.get(s.id, 0.0),
-                                        total_charged=c, total_paid=pd, balance_due=round(c - pd, 2)))
+        out.append(MilkSubscriptionView(**s.model_dump(), month_packets=month_pk.get(s.id, 0), month_amount=money(month_amt.get(s.id, 0)),
+                                        total_charged=money(c), total_paid=money(pd), balance_due=money(decimal(c) - decimal(pd))))
     return out
 
 
@@ -113,7 +114,7 @@ async def update_subscription(id: str, input: MilkSubscriptionUpdate, owner: dic
 async def record_payment(id: str, input: MilkPaymentInput, owner: dict = Depends(require_owner)):
     if not await db.milk_subscriptions.find_one({"id": id}):
         raise HTTPException(status_code=404, detail="subscription not found")
-    await db.milk_payments.insert_one({"subscription_id": id, "amount": input.amount, "note": input.note, "date": today_iso("Asia/Kolkata"), "created_at": utcnow()})
+    await db.milk_payments.insert_one({"subscription_id": id, "amount": money(input.amount), "note": input.note, "date": today_iso("Asia/Kolkata"), "created_at": utcnow()})
     return next(v for v in await list_subscriptions(owner) if v.id == id)
 
 
@@ -213,7 +214,7 @@ async def lock_and_send(date: str | None = None) -> MilkList:
     await db.milk_locks.update_one({"date": date}, {"$set": {"date": date, "locked_at": utcnow()}}, upsert=True)
     for l in m.pickups + m.deliveries:
         price = float(subs[l.subscription_id]["unit_price"])
-        await db.milk_days.insert_one({"date": date, "subscription_id": l.subscription_id, "qty": l.qty, "amount": price * l.qty, "created_at": utcnow()})
+        await db.milk_days.insert_one({"date": date, "subscription_id": l.subscription_id, "qty": l.qty, "amount": money(decimal(price) * l.qty), "created_at": utcnow()})
     email = ((await db.settings.find_one({"id": "store"})) or {}).get("report_email", "")
     if not m.total_packets:
         m.email_status = "skipped (no milk booked)"
@@ -309,7 +310,7 @@ async def owner_skip(id: str, input: OwnerSkipInput, owner: dict = Depends(requi
         if input.skip:
             await db.milk_days.delete_many({"date": input.date, "subscription_id": id})
         elif doc["status"] == "active" and doc["start_date"] <= input.date and not await db.milk_days.find_one({"date": input.date, "subscription_id": id}):
-            await db.milk_days.insert_one({"date": input.date, "subscription_id": id, "qty": doc["qty"], "amount": float(doc["unit_price"]) * doc["qty"], "created_at": utcnow()})
+            await db.milk_days.insert_one({"date": input.date, "subscription_id": id, "qty": doc["qty"], "amount": money(decimal(doc["unit_price"]) * doc["qty"]), "created_at": utcnow()})
     return _sub(await db.milk_subscriptions.find_one({"id": id}))
 
 
@@ -325,4 +326,4 @@ async def statement(id: str, month: str | None = None, owner: dict = Depends(req
             for d in await db.milk_days.find({"subscription_id": id, "date": {"$regex": f"^{month}"}}).sort("date", 1).to_list(40)]
     paid = sum(p["amount"] for p in await db.milk_payments.find({"subscription_id": id, "date": {"$regex": f"^{month}"}}).to_list(500))
     return MilkStatement(subscription=view, month=month, days=days, packets=sum(d.qty for d in days),
-                         amount=sum(d.amount for d in days), paid_in_month=paid, balance_due=view.balance_due)
+                         amount=money(sum(decimal(d.amount) for d in days)), paid_in_month=money(paid), balance_due=view.balance_due)

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Minus, Pencil, Plus, Trash2 } from "lucide-react";
@@ -40,7 +41,9 @@ export function StockBadge({ p }: { p: Product }) {
 export function ProductsSection({ categories, title, match }: { categories?: string[]; title?: string; match?: (p: Product) => boolean }) {
   const { data, isLoading } = useAllProducts();
   const invalidate = useInvalidate();
-  const [q, setQ] = useState("");
+  const location = useLocation();
+  const [q, setQ] = useState(() => (location.state as { search?: string } | null)?.search ?? "");
+  useEffect(() => { const search = (location.state as { search?: string } | null)?.search; if (typeof search === "string") setQ(search); }, [location.state]);
   const [cat, setCat] = useState("all");
   const [status, setStatus] = useState("all");
   const [selected, setSelected] = useState<string[]>([]);
@@ -229,7 +232,7 @@ export function InventorySection({ onlyAlerts }: { onlyAlerts?: boolean }) {
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <Table className="text-[15px]">
+          <Table className="admin-readable-table text-[15px]">
             <TableHeader>
               <TableRow className="bg-slate-50">
                 <TableHead>Product</TableHead>
@@ -243,18 +246,18 @@ export function InventorySection({ onlyAlerts }: { onlyAlerts?: boolean }) {
             <TableBody>
               {rows.map((p) => (
                 <TableRow key={p.id} data-testid={`inventory-row-${p.id}`}>
-                  <TableCell className="font-semibold text-[#111827]">{p.name}</TableCell>
-                  <TableCell>
+                  <TableCell data-label="Product" className="font-semibold text-[#111827]">{p.name}</TableCell>
+                  <TableCell data-label="Current Stock">
                     <div className="flex items-center justify-center gap-1.5">
                       <Button size="icon-xs" variant="outline" onClick={() => adjust.mutate({ p, delta: -1 })} aria-label="Decrease" data-testid={`stock-dec-${p.id}`}><Minus className="size-3" /></Button>
                       <span className="w-10 text-center font-bold" data-testid={`stock-value-${p.id}`}>{p.stock}</span>
                       <Button size="icon-xs" variant="outline" onClick={() => adjust.mutate({ p, delta: 1 })} aria-label="Increase" data-testid={`stock-inc-${p.id}`}><Plus className="size-3" /></Button>
                     </div>
                   </TableCell>
-                  <TableCell className="text-right text-slate-600">{p.reorder_level}</TableCell>
-                  <TableCell><StockBadge p={p} /></TableCell>
-                  <TableCell className="text-sm text-slate-500">{new Date(p.updated_at).toLocaleDateString("en-IN")}</TableCell>
-                  <TableCell className="text-right font-semibold">{inr(p.cost_price * Math.max(p.stock, 0))}</TableCell>
+                  <TableCell data-label="Reorder Level" className="text-right text-slate-600">{p.reorder_level}</TableCell>
+                  <TableCell data-label="Status"><StockBadge p={p} /></TableCell>
+                  <TableCell data-label="Last Updated" className="text-sm text-slate-500">{Number.isNaN(Date.parse(p.updated_at)) ? "Not recorded" : new Date(p.updated_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</TableCell>
+                  <TableCell data-label="Stock Value" className="text-right font-semibold">{p.stock <= 0 ? inr(0) : Number.isFinite(p.cost_price) && p.cost_price > 0 ? inr(p.cost_price * p.stock) : "Unavailable"}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

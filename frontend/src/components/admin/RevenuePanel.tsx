@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ApiError, apiGet, apiPost } from "@/lib/api";
-import { SERVICE_TYPE_LABELS, type Product, type Transaction } from "@/lib/types";
+import { inr, SERVICE_TYPE_LABELS, type Product, type Transaction } from "@/lib/types";
 
 export default function RevenuePanel() {
   const [type, setType] = useState("xerox-bw");
@@ -18,6 +18,7 @@ export default function RevenuePanel() {
   const [description, setDescription] = useState("");
   const [productId, setProductId] = useState("");
   const [filter, setFilter] = useState("all");
+  const [payment, setPayment] = useState("");
   const queryClient = useQueryClient();
 
   const { data: txns, isLoading } = useQuery({
@@ -38,6 +39,7 @@ export default function RevenuePanel() {
         quantity: Math.max(1, parseInt(quantity, 10) || 1),
         description: description.trim(),
         product_id: type === "sale" ? productId : "",
+        payment_method: payment,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-revenue"] });
@@ -55,7 +57,7 @@ export default function RevenuePanel() {
   });
 
   const selectedProduct = products?.find((p) => p.id === productId);
-  const canSubmit = Number(amount) > 0 && (type !== "sale" || productId) && !record.isPending;
+  const canSubmit = Number(amount) >= .01 && payment && (type !== "sale" || productId) && !record.isPending;
 
   return (
     <div className="grid gap-5 lg:grid-cols-3" data-testid="admin-revenue-panel">
@@ -110,13 +112,14 @@ export default function RevenuePanel() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="rev-amount">Amount (₹)</Label>
-            <Input id="rev-amount" type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} data-testid="revenue-amount-input" />
+            <Input id="rev-amount" type="number" min={0.01} step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} data-testid="revenue-amount-input" />
           </div>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="rev-desc">Note (optional)</Label>
           <Input id="rev-desc" value={description} onChange={(e) => setDescription(e.target.value)} placeholder={type === "money-transfer" ? "e.g. Transfer ₹5,000 — commission" : "e.g. 40 pages A4"} data-testid="revenue-description-input" />
         </div>
+        <label className="grid gap-1.5 text-sm font-medium">Payment<select value={payment} onChange={(event) => setPayment(event.target.value)} className="w-full rounded-lg border px-3" data-testid="revenue-payment-select"><option value="">Choose payment…</option><option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option><option value="bank">Bank</option><option value="credit">Credit / unpaid</option></select></label>
         <Button type="submit" className="w-full gap-1.5" disabled={!canSubmit} data-testid="revenue-submit-button">
           <Plus className="size-4" /> {record.isPending ? "Saving…" : "Record Entry"}
         </Button>
@@ -138,7 +141,7 @@ export default function RevenuePanel() {
           </Select>
         </div>
         <div className="rounded-xl border border-purple-100 bg-white">
-          <Table>
+          <Table className="admin-readable-table">
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
@@ -156,11 +159,11 @@ export default function RevenuePanel() {
               ) : (
                 (txns ?? []).map((t) => (
                   <TableRow key={t.id} data-testid={`revenue-row-${t.id}`}>
-                    <TableCell className="text-[13px] text-slate-600">{t.recorded_date}</TableCell>
-                    <TableCell className="text-[13px] font-semibold">{SERVICE_TYPE_LABELS[t.type] ?? t.type}</TableCell>
-                    <TableCell className="max-w-[220px] truncate text-[13px] text-slate-600">{t.product_name || t.description || "—"}</TableCell>
-                    <TableCell className="text-right text-[13px]">{t.quantity}</TableCell>
-                    <TableCell className="text-right font-semibold text-purple-900">₹{t.amount}</TableCell>
+                    <TableCell data-label="Date" className="text-[13px] text-slate-600">{t.recorded_date}</TableCell>
+                    <TableCell data-label="Service" className="text-[13px] font-semibold">{SERVICE_TYPE_LABELS[t.type] ?? t.type}</TableCell>
+                    <TableCell data-label="Details" className="max-w-[220px] truncate text-[13px] text-slate-600">{t.product_name || t.description || "—"}</TableCell>
+                    <TableCell data-label="Qty" className="text-right text-[13px]">{t.quantity}</TableCell>
+                    <TableCell data-label="Amount" className="text-right font-semibold text-purple-900 tabular-nums">{inr(t.amount)}</TableCell>
                   </TableRow>
                 ))
               )}

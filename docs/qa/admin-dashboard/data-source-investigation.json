@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "database_writes": 0,
+  "schema_changes": 0,
+  "permissions": {
+    "document_reads": "passed",
+    "super_admin_role_read": "passed"
+  },
+  "sources": {
+    "credit_invoices": 0,
+    "customer_payment_transactions": 0,
+    "cash_session_records": 0
+  },
+  "latest_code_values": {
+    "payments_collected": 0.0,
+    "collections_complete": true,
+    "customer_dues": null,
+    "customer_receipts_available": false,
+    "opening_cash_recorded": false,
+    "expected_drawer_cash": null,
+    "actual_counted_cash": null,
+    "upi_collections_today": 0.0
+  },
+  "root_causes": [
+    "Resolved: stale local API restarted with the new collections and UPI response fields; database-writing startup hooks disabled.",
+    "No verified customer-payment ledger records are present.",
+    "Expected drawer cash needs a recorded opening cash balance; do not assume zero."
+  ],
+  "local_api_restart_verified": true
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "outside": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "outside": []
+  },
+  {
+    "width": 1536,
+    "height": 864,
+    "scrollWidth": 1536,
+    "scrollHeight": 864,
+    "outside": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "scrollWidth": 1920,
+    "scrollHeight": 1080,
+    "outside": []
+  }
+]

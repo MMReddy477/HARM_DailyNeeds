@@ -147,8 +147,8 @@ async def auth_update_password(access_token: str, password: str) -> dict[str, An
     )
 
 
-async def auth_create_owner(email: str, password: str) -> None:
-    await supabase_request(
+async def auth_create_owner(email: str, password: str) -> dict[str, Any]:
+    user = await supabase_request(
         "POST",
         "/auth/v1/admin/users",
         service_role=True,
@@ -158,4 +158,21 @@ async def auth_create_owner(email: str, password: str) -> None:
             "email_confirm": True,
             "app_metadata": {"role": "owner"},
         },
+    )
+    if not isinstance(user, dict) or not isinstance(user.get("id"), str):
+        raise RuntimeError("Supabase Auth created the owner without returning a user id.")
+    return user
+
+
+async def upsert_public_user_role(user_id: str, email: str, role: str) -> None:
+    await supabase_request(
+        "POST",
+        "/rest/v1/users",
+        service_role=True,
+        params={"on_conflict": "user_id"},
+        headers={
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+            "Content-Type": "application/json",
+        },
+        json={"user_id": user_id, "email": email, "role": role},
     )

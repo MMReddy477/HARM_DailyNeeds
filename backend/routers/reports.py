@@ -30,7 +30,7 @@ async def _settings() -> dict:
 def _email_html(r: ClosingReport) -> str:
     def row(label: str, value: float) -> str:
         return (f'<tr><td style="padding:8px 0;color:#475569">{escape(label)}</td>'
-                f'<td style="padding:8px 0;text-align:right;font-weight:bold;color:#3B0764">Rs. {value:,.0f}</td></tr>')
+                f'<td style="padding:8px 0;text-align:right;font-weight:bold;color:#3B0764">Rs. {value:,.2f}</td></tr>')
 
     return (
         '<table role="presentation" width="100%" style="background:#FAF5FF;padding:24px 0">'
@@ -43,7 +43,7 @@ def _email_html(r: ClosingReport) -> str:
         + row("Money Transfer", r.money_transfer)
         + f'<tr><td style="padding:12px 0;border-top:2px solid #E9D5FF;font-weight:bold">Total</td>'
           f'<td style="padding:12px 0;border-top:2px solid #E9D5FF;text-align:right;font-size:18px;'
-          f'font-weight:bold;color:#581C87">Rs. {r.total:,.0f}</td></tr></table></td></tr>'
+          f'font-weight:bold;color:#581C87">Rs. {r.total:,.2f}</td></tr></table></td></tr>'
         f'<tr><td style="color:#475569;font-size:13px">{r.entries} entries recorded &middot; '
         f'{r.print_orders} online print orders received</td></tr>'
         '<tr><td style="padding-top:20px;font-size:12px;color:#94A3B8">Sent automatically by H.A.R.M DAILY NEEDS '

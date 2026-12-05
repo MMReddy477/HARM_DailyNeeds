@@ -31,6 +31,9 @@ const EMPTY: Draft = {
   available: true,
   cost_price: 0,
   reorder_level: 5,
+  max_stock: 0,
+  safety_stock: 0,
+  supplier_lead_time_days: 7,
   expiry_date: "",
 };
 
@@ -165,6 +168,18 @@ export default function ProductFormDialog({ open, onOpenChange, product }: Props
           <div className="space-y-1.5">
             <Label htmlFor="pf-reorder">Reorder Level</Label>
             <Input id="pf-reorder" type="number" min={0} value={draft.reorder_level} onChange={(e) => set("reorder_level", Number(e.target.value))} data-testid="product-form-reorder-input" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="pf-safety-stock">Safety Stock</Label>
+            <Input id="pf-safety-stock" type="number" min={0} value={draft.safety_stock} onChange={(e) => set("safety_stock", Number(e.target.value))} data-testid="product-form-safety-stock-input" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="pf-max-stock">Maximum Stock (0 = unset)</Label>
+            <Input id="pf-max-stock" type="number" min={0} value={draft.max_stock} onChange={(e) => set("max_stock", Number(e.target.value))} data-testid="product-form-max-stock-input" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="pf-lead-time">Supplier Lead Time (days)</Label>
+            <Input id="pf-lead-time" type="number" min={0} max={365} value={draft.supplier_lead_time_days} onChange={(e) => set("supplier_lead_time_days", Number(e.target.value))} data-testid="product-form-lead-time-input" />
           </div>
           {draft.category === "Milk & Dairy" ? (
             <div className="space-y-1.5 sm:col-span-2">

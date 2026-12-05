@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" role="img" aria-labelledby="title description">
+  <title id="title">H.A.R.M Daily Needs storefront illustration</title>
+  <desc id="description">A small navy and gold neighborhood shop with a striped awning and lit windows.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#173d5c"/>
+      <stop offset="1" stop-color="#071626"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8d77b"/>
+      <stop offset="1" stop-color="#b77936"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="180" rx="16" fill="url(#sky)"/>
+  <circle cx="322" cy="33" r="32" fill="#d7b56d" opacity=".12"/>
+  <path d="M22 146h356v18H22z" fill="#061321"/>
+  <path d="M50 54 80 28h240l30 26v102H50z" fill="#0b2034" stroke="#d7b56d" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="66" y="38" width="268" height="26" rx="4" fill="#102b45"/>
+  <text x="200" y="56" fill="#f3d994" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">H.A.R.M DAILY NEEDS</text>
+  <path d="M43 69h314l-10 27H53z" fill="#d7b56d"/>
+  <path d="M73 69h39v27H63zm78 0h39v27h-39zm78 0h39v27h-39zm78 0h39l-10 27h-29z" fill="#f8e6b7"/>
+  <path d="M56 96h288v55H56z" fill="#17344c"/>
+  <rect x="68" y="105" width="91" height="41" rx="3" fill="url(#window)"/>
+  <rect x="170" y="101" width="59" height="50" rx="3" fill="#6d462e"/>
+  <rect x="239" y="105" width="93" height="41" rx="3" fill="url(#window)"/>
+  <path d="M113 105v41m-45-20h91m127-21v41m-47-20h93" stroke="#17344c" stroke-width="4"/>
+  <path d="M76 127h75m-75 9h75m113-9h76m-76 9h76" stroke="#7b4d2e" stroke-width="2" opacity=".75"/>
+  <path d="M187 120h25v31h-25z" fill="#d7b56d"/>
+  <circle cx="207" cy="137" r="2" fill="#10243a"/>
+</svg>

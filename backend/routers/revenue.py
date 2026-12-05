@@ -1,6 +1,7 @@
 """Service-revenue transactions (xerox, printing, money transfer, product sales),
 analytics aggregation and Excel/PDF report exports. All owner-only."""
 import io
+import logging
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -9,7 +10,9 @@ from fastapi.responses import Response
 
 from lib.db import db
 from lib.dates import today_iso
-from models.catalog import product_from_doc, utcnow
+from lib.money import money
+from lib.supabase_client import SupabaseError, supabase_request
+from models.catalog import product_from_doc
 from models.ops import (
     Analytics,
     CategorySlice,
@@ -23,6 +26,7 @@ from models.ops import (
 from routers.auth import require_owner
 
 router = APIRouter(tags=["revenue"])
+logger = logging.getLogger(__name__)
 
 SERVICE_TYPES: dict[str, str] = {
     "sale": "Product Sale",
@@ -50,22 +54,28 @@ async def create_transaction(input: TransactionCreate, owner: dict = Depends(req
     if input.type not in SERVICE_TYPES:
         raise HTTPException(status_code=422, detail=f"unknown service type: {input.type}")
     doc = input.model_dump()
+    doc["amount"] = money(input.amount)
     if input.type == "sale" and input.product_id:
-        product = await db.products.find_one({"id": input.product_id})
-        if not product:
-            raise HTTPException(status_code=404, detail="product not found")
-        if int(product.get("stock", 0)) < input.quantity:
-            raise HTTPException(
-                status_code=400,
-                detail=f"insufficient stock: only {product.get('stock', 0)} left",
+        doc["recorded_date"] = _ist_today()
+        transaction = Transaction(**doc)
+        try:
+            saved = await supabase_request(
+                "POST",
+                "/rest/v1/rpc/harm_create_sale_transaction",
+                service_role=True,
+                json={"p_transaction": transaction.model_dump(mode="json")},
             )
-        doc["product_name"] = product["name"]
-        doc["category"] = product.get("category", "")
-        doc["cost"] = float(product.get("cost_price", 0) or 0) * input.quantity
-        await db.products.update_one(
-            {"id": input.product_id},
-            {"$inc": {"stock": -input.quantity}, "$set": {"updated_at": utcnow()}},
-        )
+        except SupabaseError as exc:
+            detail = str(exc)
+            if exc.status_code == 400 and detail.startswith("insufficient stock:"):
+                raise HTTPException(status_code=400, detail=detail) from exc
+            if exc.status_code == 400 and detail == "product not found":
+                raise HTTPException(status_code=404, detail=detail) from exc
+            logger.exception("Atomic product sale creation failed")
+            raise HTTPException(status_code=502, detail="Sale could not be saved") from exc
+        if not isinstance(saved, dict):
+            raise HTTPException(status_code=502, detail="Sale could not be saved")
+        return Transaction(**saved)
     doc["recorded_date"] = _ist_today()
     obj = Transaction(**doc)
     await db.transactions.insert_one(obj.model_dump())

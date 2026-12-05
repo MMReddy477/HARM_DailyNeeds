@@ -1,0 +1,57 @@
+{
+  "read_only": true,
+  "source": "Live Supabase via backend document adapter",
+  "counts": {
+    "products": {
+      "count": 55,
+      "demo": 0
+    },
+    "bills": {
+      "count": 361,
+      "demo": 360
+    },
+    "transactions": {
+      "count": 362,
+      "demo": 360
+    },
+    "expenses": {
+      "count": 60,
+      "demo": 60
+    },
+    "print_orders": {
+      "count": 0,
+      "demo": 0
+    },
+    "milk_batches": {
+      "count": 0,
+      "demo": 0
+    },
+    "daily_closings": {
+      "count": 0,
+      "demo": 0
+    }
+  },
+  "scopes": {
+    "business": {
+      "revenue_ex_tax": 70.0,
+      "gross_profit": null,
+      "operating_expenses": 0.0,
+      "net_operating_profit": null,
+      "missing_cost_count": 1,
+      "inventory_missing_cost_count": 0,
+      "transaction_count": 2
+    },
+    "demo": {
+      "revenue_ex_tax": 837368.0,
+      "gross_profit": 214642.88,
+      "operating_expenses": 55350.0,
+      "net_operating_profit": 159292.88,
+      "missing_cost_count": 0,
+      "inventory_missing_cost_count": 0,
+      "transaction_count": 360
+    }
+  },
+  "revenue_matches_transaction_records": true,
+  "duplicate_invoice_numbers": 0,
+  "database_writes": 0
+}

@@ -78,11 +78,13 @@ from routers.print_orders import router as print_orders_router
 from routers.kits import router as kits_router
 from routers.reports import router as reports_router
 from routers.admin_ops import router as admin_ops_router
+from routers.admin_finance import router as admin_finance_router
 from routers.growth import router as growth_router
 from routers.milk import router as milk_router
 
 api_router.include_router(auth_router)
 api_router.include_router(admin_ops_router)  # before products: /products/bulk must win over /products/{id}
+api_router.include_router(admin_finance_router)
 api_router.include_router(products_router)
 api_router.include_router(reviews_router)
 api_router.include_router(revenue_router)

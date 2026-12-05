@@ -1,4 +1,6 @@
+import PurchasePlanner from "./PurchasePlanner";
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Download, MessageCircle, Plus, Trash2 } from "lucide-react";
@@ -12,10 +14,12 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { apiDelete, apiGet, apiPatch, apiPost, apiPut } from "@/lib/api";
+import type { PurchaseDraft } from "@/lib/dashboard";
 import { inr, SERVICE_TYPE_LABELS, type KitView, type PrintOrder, type PrintStatusResult, type Purchase, type StoreSettings, type Transaction } from "@/lib/types";
 import { Banknote, CalendarDays, Hash } from "lucide-react";
 
 const STATUS_CLS: Record<string, string> = { received: "bg-sky-100 text-sky-800", printing: "bg-amber-100 text-amber-800", ready: "bg-emerald-100 text-emerald-800", collected: "bg-slate-200 text-slate-700" };
+const preciseCost = (value: number) => `₹${value.toLocaleString("en-IN", { maximumFractionDigits: 6 })}`;
 
 export function XeroxSection() {
   const qc = useQueryClient();
@@ -84,21 +88,28 @@ export function XeroxSection() {
 }
 
 export function PurchasesSection() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const draft = (location.state as { purchaseDraft?: PurchaseDraft } | null)?.purchaseDraft;
+  const validDraft = draft && typeof draft.productId === "string" && Number.isSafeInteger(draft.quantity) && draft.quantity > 0;
   const qc = useQueryClient();
   const { data: products } = useAllProducts();
   const { data: list } = useQuery({ queryKey: ["admin-purchases"], queryFn: () => apiGet<Purchase[]>("/purchases") });
-  const [pid, setPid] = useState("");
-  const [qty, setQty] = useState("");
-  const [cost, setCost] = useState("");
+  const [pid, setPid] = useState(() => validDraft ? draft.productId : "");
+  const [qty, setQty] = useState(() => validDraft ? String(draft.quantity) : "");
+  const [cost, setCost] = useState(() => validDraft && draft.costTotal != null && Number.isFinite(draft.costTotal) && draft.costTotal > 0 ? String(draft.costTotal) : "");
   const [vendor, setVendor] = useState("");
+  const [purchasePayment, setPurchasePayment] = useState("");
   const add = useMutation({
-    mutationFn: () => apiPost<Purchase>("/purchases", { product_id: pid, qty: Number(qty), cost_total: Number(cost), vendor }),
-    onSuccess: (p) => { qc.invalidateQueries({ queryKey: ["admin-purchases"] }); qc.invalidateQueries({ queryKey: ["products"] }); qc.invalidateQueries({ queryKey: ["admin-summary"] }); setQty(""); setCost(""); toast.success(`Stock of ${p.product_name} increased by ${p.qty}`); },
+    mutationFn: () => apiPost<Purchase>("/purchases", { product_id: pid, qty: Number(qty), cost_total: Number(cost), vendor, payment_method: purchasePayment }),
+    onSuccess: (p) => { qc.invalidateQueries({ queryKey: ["admin-purchases"] }); qc.invalidateQueries({ queryKey: ["products"] }); qc.invalidateQueries({ queryKey: ["admin-summary"] }); setQty(""); setCost(""); if (validDraft) navigate(location.pathname, { replace: true, state: null }); toast.success(`Stock of ${p.product_name} increased by ${p.qty}`); },
     onError: () => toast.error("Could not save purchase"),
   });
   const vendors = Array.from(new Set((list ?? []).map((p) => p.vendor).filter(Boolean)));
   return (
     <div className="space-y-5" data-testid="admin-purchases-section">
+      <details className="command-dashboard dashboard-more-tools"><summary>Purchase planning</summary><PurchasePlanner onInventory={() => navigate("/admin/inventory")} onReview={(purchaseDraft) => { setPid(purchaseDraft.productId); setQty(String(purchaseDraft.quantity)); setCost(purchaseDraft.costTotal == null ? "" : String(purchaseDraft.costTotal)); navigate("/admin/purchases", { state: { purchaseDraft } }); }} /></details>
+      {validDraft ? <p className="rounded-xl border border-teal-500/30 bg-teal-500/10 p-3 text-sm" data-testid="purchase-draft-note">Review the planner estimate and supplier details. Stock changes only when you choose Add Purchase.</p> : null}
       <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-5">
         <div className="space-y-1"><Label>Product</Label>
           <Select value={pid} onValueChange={setPid}><SelectTrigger className="h-11 min-w-64 bg-white" data-testid="purchase-product-select"><SelectValue>{(v: string) => products?.find((p) => p.id === v)?.name ?? "Choose product…"}</SelectValue></SelectTrigger>
@@ -106,14 +117,15 @@ export function PurchasesSection() {
         <div className="space-y-1"><Label>Quantity Bought</Label><Input type="number" min={1} value={qty} onChange={(e) => setQty(e.target.value)} className="h-11 w-32" data-testid="purchase-qty-input" /></div>
         <div className="space-y-1"><Label>Total Cost (₹)</Label><Input type="number" min={1} value={cost} onChange={(e) => setCost(e.target.value)} className="h-11 w-36" data-testid="purchase-cost-input" /></div>
         <div className="space-y-1"><Label>Vendor</Label><Input list="harm-vendors" value={vendor} onChange={(e) => setVendor(e.target.value)} placeholder="e.g. Amul Distributor" className="h-11 w-56" data-testid="purchase-vendor-input" /><datalist id="harm-vendors">{vendors.map((v) => <option key={v} value={v} />)}</datalist></div>
-        <Button className="h-11 gap-1.5 bg-[#6D28D9] hover:bg-[#5B21B6]" disabled={!pid || !(Number(qty) > 0) || !(Number(cost) > 0) || add.isPending} onClick={() => add.mutate()} data-testid="purchase-submit-button"><Plus className="size-4" /> Add Purchase</Button>
+        <label className="grid gap-1 text-sm font-medium">Payment<select className="rounded-lg border px-3" value={purchasePayment} onChange={(event) => setPurchasePayment(event.target.value)} data-testid="purchase-payment-select"><option value="">Choose payment…</option><option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option><option value="bank">Bank</option><option value="credit">Credit / unpaid</option></select></label>
+        <Button className="h-11 gap-1.5 bg-[#6D28D9] hover:bg-[#5B21B6]" disabled={!pid || !purchasePayment || !(Number(qty) > 0) || !(Number(cost) > 0) || add.isPending} onClick={() => add.mutate()} data-testid="purchase-submit-button"><Plus className="size-4" /> Add Purchase</Button>
       </div>
-      {Number(qty) > 0 && Number(cost) > 0 ? <p className="text-sm text-slate-600">Unit cost will be set to <b>{inr(Number(cost) / Number(qty))}</b> — stock increases automatically.</p> : null}
+      {Number(qty) > 0 && Number(cost) > 0 ? <p className="text-sm text-slate-600">Purchase cost per unit: <b>{preciseCost(Number(cost) / Number(qty))}</b>. Stock uses the average buying cost; existing sales keep their original cost.</p> : null}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <Table className="text-[15px]">
           <TableHeader><TableRow className="bg-slate-50"><TableHead>Date</TableHead><TableHead>Product</TableHead><TableHead>Vendor</TableHead><TableHead className="text-right">Qty</TableHead><TableHead className="text-right">Unit Cost</TableHead><TableHead className="text-right">Total</TableHead></TableRow></TableHeader>
           <TableBody>{(list ?? []).length === 0 ? <TableRow><TableCell colSpan={6} className="py-8 text-center text-slate-500">No purchases recorded yet.</TableCell></TableRow> : (list ?? []).map((p) => (
-            <TableRow key={p.id} data-testid={`purchase-row-${p.id}`}><TableCell>{p.recorded_date}</TableCell><TableCell className="font-semibold">{p.product_name}</TableCell><TableCell>{p.vendor || "—"}</TableCell><TableCell className="text-right">{p.qty}</TableCell><TableCell className="text-right">{inr(p.unit_cost)}</TableCell><TableCell className="text-right font-bold">{inr(p.cost_total)}</TableCell></TableRow>
+            <TableRow key={p.id} data-testid={`purchase-row-${p.id}`}><TableCell>{p.recorded_date}</TableCell><TableCell className="font-semibold">{p.product_name}</TableCell><TableCell>{p.vendor || "—"}</TableCell><TableCell className="text-right">{p.qty}</TableCell><TableCell className="text-right">{preciseCost(p.unit_cost)}</TableCell><TableCell className="text-right font-bold">{inr(p.cost_total)}</TableCell></TableRow>
           ))}</TableBody>
         </Table>
       </div>

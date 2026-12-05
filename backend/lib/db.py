@@ -6,7 +6,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from lib.supabase_client import SupabaseError, auth_create_owner, supabase_request
+from lib.supabase_client import (
+    SupabaseError,
+    auth_create_owner,
+    auth_password_login,
+    supabase_request,
+    upsert_public_user_role,
+)
 from lib.supabase_db import db
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
@@ -45,17 +51,30 @@ async def ensure_initial_owner() -> None:
         return
 
     try:
-        await auth_create_owner(email, password)
+        user = await auth_create_owner(email, password)
     except SupabaseError as exc:
         if exc.status_code in {400, 409, 422} and any(
             phrase in str(exc).lower()
             for phrase in ("already", "exists", "registered")
         ):
             logger.info("The configured Supabase Auth owner already exists.")
-            return
-        logger.exception("Could not provision the configured Supabase Auth owner")
-        raise
-    logger.info("Created the initial owner in Supabase Auth.")
+            try:
+                session = await auth_password_login(email, password)
+                user = session.get("user") or {}
+            except Exception:
+                logger.exception(
+                    "Could not authenticate the existing configured Supabase Auth owner"
+                )
+                raise
+        else:
+            logger.exception("Could not provision the configured Supabase Auth owner")
+            raise
+
+    user_id = user.get("id") if isinstance(user, dict) else None
+    if not isinstance(user_id, str) or not user_id:
+        raise RuntimeError("Supabase Auth did not return an id for the configured owner.")
+    await upsert_public_user_role(user_id, email, "super_admin")
+    logger.info("Configured the initial owner in Supabase Auth and public.users.")
 
 
 async def ensure_indexes() -> None:

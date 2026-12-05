@@ -1,115 +1,21 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { FileSpreadsheet, FileText, Mail, Milk, Trash2 } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Trash2 } from "lucide-react";
 
-import { useOverview } from "@/components/admin/DashboardHome";
-import { downloadFile, useSettings } from "@/components/admin/PosSection";
+import { useAdminTranslation } from "@/lib/adminI18n";
+import { useSettings } from "./PosSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiError, apiDelete, apiGet, apiPost, apiPut } from "@/lib/api";
-import { inr, type ClosingReport, type Review, type StockEmailResult, type StoreSettings } from "@/lib/types";
+import { type Review, type StoreSettings } from "@/lib/types";
 
-const COLORS = ["#6D28D9", "#8B5CF6", "#A78BFA", "#F59E0B", "#059669", "#0EA5E9", "#EC4899"];
-
-function Card({ title, children, testid }: { title: string; children: React.ReactNode; testid: string }) {
-  return <div className="rounded-2xl border border-slate-200 bg-white p-5" data-testid={testid}><p className="text-lg font-bold text-[#111827]">{title}</p><div className="mt-4">{children}</div></div>;
-}
-
-export function ReportsSection() {
-  const { data: o } = useOverview();
-  const qc = useQueryClient();
-  const { data: reports } = useQuery({ queryKey: ["admin-reports"], queryFn: () => apiGet<ClosingReport[]>("/reports") });
-  const runNow = useMutation({ mutationFn: () => apiPost<ClosingReport>("/reports/run"), onSuccess: (r) => { qc.invalidateQueries({ queryKey: ["admin-reports"] }); toast.success(`Report saved — email ${r.email_status}`); } });
-  const stockNow = useMutation({
-    mutationFn: () => apiPost<StockEmailResult>("/reports/morning-stock/run"),
-    onSuccess: (r) => toast.success(`${r.items.length} low dairy item(s) — email ${r.email_status}`),
-    onError: () => toast.error("Could not build the reorder list"),
-  });
-  const daily = o?.daily ?? [];
-  const sum = (n: number, k: "revenue" | "profit") => daily.slice(-n).reduce((s, d) => s + d[k], 0);
-  const periods: [string, number][] = [["Today", 1], ["Last 7 Days", 7], ["Last 30 Days", 30]];
-
-  return (
-    <div className="space-y-5" data-testid="admin-reports-section">
-      <div className="flex flex-wrap gap-2">
-        <Button variant="outline" className="gap-1.5" onClick={() => downloadFile("/export/excel", "harm-report.xlsx").then(() => toast.success("Excel downloaded"))} data-testid="export-excel-button"><FileSpreadsheet className="size-4 text-emerald-600" /> Excel Export</Button>
-        <Button variant="outline" className="gap-1.5" onClick={() => downloadFile("/export/pdf", "harm-report.pdf").then(() => toast.success("PDF downloaded"))} data-testid="export-pdf-button"><FileText className="size-4 text-red-600" /> PDF Export</Button>
-        <Button className="gap-1.5 bg-[#6D28D9] hover:bg-[#5B21B6]" disabled={runNow.isPending} onClick={() => runNow.mutate()} data-testid="report-run-now-button"><Mail className="size-4" /> Send Closing Report Now</Button>
-        <Button variant="outline" className="gap-1.5" disabled={stockNow.isPending} onClick={() => stockNow.mutate()} data-testid="stock-email-run-now-button"><Milk className="size-4 text-sky-600" /> Send Dairy Reorder List Now</Button>
-        <span className="self-center text-xs text-slate-500" data-testid="stock-email-schedule-note">Dairy reorder list emails automatically at 7:00 AM</span>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {periods.map(([label, n]) => (
-          <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5" data-testid={`report-period-${n}`}>
-            <p className="text-sm font-semibold text-slate-600">{label}</p>
-            <p className="mt-2 text-3xl font-extrabold">{inr(sum(n, "revenue"))}</p>
-            <p className="mt-1 text-sm font-semibold text-emerald-700">Profit {inr(sum(n, "profit"))}</p>
-          </div>
-        ))}
-      </div>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Sales Trend (30 days)" testid="chart-sales-trend">
-          <div className="h-64"><ResponsiveContainer><LineChart data={daily.map((d) => ({ ...d, label: d.date.slice(5) }))}><CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" /><XAxis dataKey="label" interval={4} tick={{ fontSize: 12 }} /><YAxis tick={{ fontSize: 12 }} /><Tooltip formatter={(v: number) => inr(v)} /><Legend /><Line dataKey="revenue" name="Revenue" stroke="#6D28D9" strokeWidth={2} dot={false} /><Line dataKey="profit" name="Profit" stroke="#059669" strokeWidth={2} dot={false} /></LineChart></ResponsiveContainer></div>
-        </Card>
-        <Card title="Monthly Comparison" testid="chart-monthly">
-          <div className="h-64"><ResponsiveContainer><BarChart data={o?.monthly ?? []}><CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" /><XAxis dataKey="month" tick={{ fontSize: 12 }} /><YAxis tick={{ fontSize: 12 }} /><Tooltip formatter={(v: number) => inr(v)} /><Legend /><Bar dataKey="revenue" name="Revenue" fill="#6D28D9" radius={[6, 6, 0, 0]} /><Bar dataKey="profit" name="Profit" fill="#059669" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div>
-        </Card>
-        <Card title="Top Categories (this month)" testid="chart-categories">
-          <div className="h-64"><ResponsiveContainer><PieChart><Pie data={o?.categories ?? []} dataKey="revenue" nameKey="category" innerRadius={50} outerRadius={90} label>{(o?.categories ?? []).map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}</Pie><Tooltip formatter={(v: number) => inr(v)} /></PieChart></ResponsiveContainer></div>
-        </Card>
-        <Card title="Top Products (this month)" testid="chart-top-products">
-          <div className="h-64"><ResponsiveContainer><BarChart data={o?.top_products ?? []} layout="vertical"><XAxis type="number" tick={{ fontSize: 12 }} /><YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 11 }} /><Tooltip formatter={(v: number) => inr(v)} /><Bar dataKey="revenue" fill="#8B5CF6" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer></div>
-        </Card>
-      </div>
-      <Card title="Gift Category Sales (this month)" testid="chart-gift-categories">
-        {(o?.gift_categories ?? []).length === 0 ? (
-          <p className="py-8 text-center text-sm text-slate-500">No gift item sales recorded this month.</p>
-        ) : (
-          <>
-            <div className="h-64">
-              <ResponsiveContainer>
-                <BarChart data={o?.gift_categories ?? []}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" />
-                  <XAxis dataKey="category" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
-                  <Tooltip formatter={(v: number) => inr(v)} />
-                  <Legend />
-                  <Bar dataKey="revenue" name="Revenue" fill="#6D28D9" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="profit" name="Profit" fill="#059669" radius={[6, 6, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="mt-4 divide-y divide-slate-100">
-              {(o?.gift_categories ?? []).map((category) => (
-                <div key={category.category} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 text-sm" data-testid={`gift-sales-${category.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-                  <span className="font-semibold text-slate-700">{category.category}</span>
-                  <span className="text-slate-600">{category.qty} sold</span>
-                  <span className="text-slate-600">Revenue <b className="text-slate-900">{inr(category.revenue)}</b></span>
-                  <span className="text-emerald-700">Profit <b>{inr(category.profit)}</b></span>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </Card>
-      <Card title="Nightly Closing Reports (auto at 11:00 PM)" testid="closing-reports-list">
-        <div className="space-y-2">
-          {(reports ?? []).length === 0 ? <p className="text-slate-500">No reports yet — the first one is generated tonight at 11 PM.</p> : (reports ?? []).map((r) => (
-            <div key={r.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-slate-50 px-4 py-3 text-[15px]" data-testid={`closing-report-${r.date}`}>
-              <span className="font-bold">{r.date}</span><span>Total <b>{inr(r.total)}</b></span><span>Sales {inr(r.sales)}</span><span>Xerox {inr(r.xerox)}</span><span>Printing {inr(r.printing)}</span><span>Money Transfer {inr(r.money_transfer)}</span>
-              <span className="ml-auto text-xs text-slate-500">Email: {r.email_status}</span>
-            </div>
-          ))}
-        </div>
-      </Card>
-    </div>
-  );
-}
+export { default as ReportsSection } from "./ReportsAnalytics";
 
 export function SettingsSection() {
+  const { t } = useAdminTranslation();
+  const [dataScope, setDataScope] = useState(() => window.localStorage.getItem("harm-admin-data-scope-v2") ?? "business");
   const { data } = useSettings();
   const qc = useQueryClient();
   const [form, setForm] = useState<StoreSettings | null>(null);
@@ -152,6 +58,8 @@ export function SettingsSection() {
   );
   return (
     <div className="max-w-3xl space-y-5" data-testid="admin-settings-section">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="dashboard-display-settings"><h2 className="text-lg font-bold">{t("Dashboard display")}</h2><label className="mt-4 grid max-w-xs gap-2 text-sm font-semibold">{t("Financial records")}<select aria-label="Dashboard data" data-testid="dashboard-data-scope" className="h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm" value={dataScope} onChange={(event) => { setDataScope(event.target.value); window.localStorage.setItem("harm-admin-data-scope-v2", event.target.value); }}><option value="business">{t("Business only")}</option><option value="demo">{t("Demo only")}</option><option value="all">{t("All records")}</option></select></label><p className="mt-2 text-xs text-slate-500">{t("Saved for this browser")}</p><details className="mt-4 text-sm leading-relaxed" data-testid="dashboard-data-health"><summary className="cursor-pointer font-semibold">{t("Data & notes")}</summary><p className="mt-3">{t("Sales exclude GST. Profit uses recorded historical costs and posted operating expenses. Missing costs and unallocated category expenses show unavailable profit. Payments include recorded invoice GST and are separate from profit.")}</p><p className="mt-3">{t("Inventory and alerts are current. Balances, refunds, milk wastage and split-payment records are incomplete. Cash in hand is the latest counted cash for today.")}</p></details></section>
+
       <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
         <h2 className="text-lg font-bold text-[#111827]">Store Settings</h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -160,6 +68,9 @@ export function SettingsSection() {
           <div className="sm:col-span-2">{field("address", "Business Address")}</div>
           {field("store_hours", "Store Hours")}
           {field("tax_percent", "Tax / GST % on bills", "number")}
+          {field("daily_sales_target", "Daily sales target (INR, excluding GST)", "number")}
+          {field("weekly_sales_target", "Weekly sales target (INR, excluding GST)", "number")}
+          {field("monthly_sales_target", "Monthly sales target (INR, excluding GST)", "number")}
           <div className="sm:col-span-2">{field("google_review_link", "Google Review Link")}</div>
           <div className="sm:col-span-2">{field("report_email", "Report Email (11 PM closing + 7 AM dairy reorder list)", "email")}</div>
         </div>

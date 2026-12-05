@@ -1,0 +1,24 @@
+{
+  "batch": "demo-dashboard-v1",
+  "as_of": "2026-12-01",
+  "new_records": {
+    "bills": 360,
+    "transactions": 360,
+    "expenses": 60,
+    "settings": 1
+  },
+  "existing_records_preserved": {
+    "expenses": 0,
+    "bills": 1,
+    "settings": 0,
+    "transactions": 2
+  },
+  "stock_modified": false,
+  "applied": true,
+  "verified_totals": {
+    "expenses": 60,
+    "bills": 361,
+    "settings": 1,
+    "transactions": 362
+  }
+}

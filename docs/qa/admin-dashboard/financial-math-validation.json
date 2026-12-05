@@ -1,0 +1,53 @@
+{
+  "read_only": true,
+  "database_writes": 0,
+  "checks": 1514,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "incomplete_invoice_history_count": 0,
+  "summaries": [
+    {
+      "scope": "business",
+      "period": "this_month",
+      "sales": 0.0,
+      "costs_complete": true,
+      "net_profit": 0.0
+    },
+    {
+      "scope": "business",
+      "period": "this_year",
+      "sales": 70.0,
+      "costs_complete": false,
+      "net_profit": null
+    },
+    {
+      "scope": "demo",
+      "period": "this_month",
+      "sales": 12305.0,
+      "costs_complete": true,
+      "net_profit": 2299.4
+    },
+    {
+      "scope": "demo",
+      "period": "this_year",
+      "sales": 837368.0,
+      "costs_complete": true,
+      "net_profit": 159292.88
+    },
+    {
+      "scope": "all",
+      "period": "this_month",
+      "sales": 12305.0,
+      "costs_complete": true,
+      "net_profit": 2299.4
+    },
+    {
+      "scope": "all",
+      "period": "this_year",
+      "sales": 837438.0,
+      "costs_complete": false,
+      "net_profit": null
+    }
+  ],
+  "tax_history_note": "Saved tax amounts reconcile; historical per-item tax rates are not stored by the current schema."
+}

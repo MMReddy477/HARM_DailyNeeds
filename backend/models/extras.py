@@ -1,8 +1,10 @@
 """Models for v2.1 features: print orders, school kits, closing reports, settings."""
 import uuid
+import math
 from datetime import datetime
+from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from models.catalog import _aware, utcnow
 
@@ -112,15 +114,25 @@ DEFAULT_RATES: dict[str, float] = {
 
 
 class StoreSettings(BaseModel):
+    daily_sales_target: float = Field(default=0, ge=0, allow_inf_nan=False)
+    weekly_sales_target: float = Field(default=0, ge=0, allow_inf_nan=False)
+    monthly_sales_target: float = Field(default=0, ge=0, allow_inf_nan=False)
     business_name: str = "H.A.R.M DAILY NEEDS"
     address: str = "2-2/30/201, My Abode The Sirius, Suryodhaya Colony, Bandlaguda Jagir, Hyderabad, Telangana - 500086"
     phone: str = "+91 8374778183"
     google_review_link: str = "https://www.google.com/maps/search/H.A.R.M+DAILY+NEEDS+Bandlaguda+Jagir+Hyderabad"
     store_hours: str = "Open Daily 8:00 AM - 10:00 PM"
-    tax_percent: float = Field(default=0, ge=0, le=28)
+    tax_percent: float = Field(default=0, ge=0, le=28, allow_inf_nan=False)
     report_email: str = ""
     rates: dict[str, float] = Field(default_factory=lambda: dict(DEFAULT_RATES))
     whatsapp_auto: bool = False  # read-only: True when Twilio keys are configured
+
+    @field_validator("rates")
+    @classmethod
+    def finite_non_negative_rates(cls, rates):
+        if any(not math.isfinite(value) or value < 0 for value in rates.values()):
+            raise ValueError("Service rates must be finite and non-negative")
+        return rates
 
 
 class BillLine(BaseModel):
@@ -128,8 +140,8 @@ class BillLine(BaseModel):
     service: str = ""  # e.g. xerox-bw
     name: str = ""
     qty: int = Field(default=1, ge=1)
-    price: float = 0
-    cost: float = 0
+    price: float = Field(default=0, ge=0, allow_inf_nan=False)
+    cost: float = Field(default=0, ge=0, allow_inf_nan=False)
 
 
 class BillCreate(BaseModel):
@@ -137,11 +149,14 @@ class BillCreate(BaseModel):
     customer_name: str = ""
     customer_phone: str = ""
     payment_mode: str = "cash"  # cash | upi | card
+    idempotency_key: str = Field(default="", max_length=120, pattern=r"^[A-Za-z0-9_-]*$")
 
 
 class Bill(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     number: str
+    idempotency_key: str = ""
+    request_hash: str = ""
     items: list[BillLine]
     subtotal: float
     tax: float
@@ -199,11 +214,68 @@ class Overview(BaseModel):
     worst_product: str = ""
 
 
+class DashboardReport(BaseModel):
+    contains_demo_data: bool = False
+    period: str
+    start_date: str
+    end_date: str
+    previous_start_date: str
+    previous_end_date: str
+    category: str | None = None
+    revenue_ex_tax: float
+    revenue_incl_tax: float
+    gross_profit: float | None
+    cogs: float | None
+    margin_pct: float | None
+    gross_margin_pct: float | None
+    operating_expenses: float
+    unallocated_expenses: float = 0
+    net_operating_profit: float | None
+    transaction_count: int
+    tax_collected: float
+    payments: dict[str, float]
+    payments_collected: float | None = None
+    collections_complete: bool = False
+    customer_dues: float | None = None
+    customer_dues_as_of: str | None = None
+    customer_receipts_available: bool = False
+    inventory_value: float | None
+    inventory_item_count: int | None = None
+    costs_complete: bool = True
+    missing_cost_count: int = 0
+    inventory_value_complete: bool = True
+    inventory_missing_cost_count: int = 0
+    low_stock_count: int
+    out_of_stock_count: int
+    expired_count: int
+    expiring_count: int
+    pending_print_orders: int
+    previous_revenue_ex_tax: float
+    previous_gross_profit: float | None
+    previous_operating_expenses: float
+    previous_net_operating_profit: float | None
+    revenue_change_pct: float | None = None
+    profit_change_pct: float | None = None
+    net_profit_change_pct: float | None = None
+    expense_change_pct: float | None = None
+    daily: list[dict]
+    hourly_sales: list[dict] = Field(default_factory=list)
+    categories: list[dict]
+    category_profitability: list[dict] = Field(default_factory=list)
+    business_divisions: list[dict] = Field(default_factory=list)
+    available_categories: list[str] = Field(default_factory=list)
+    top_products: list[dict]
+    top_selling: list[dict] = Field(default_factory=list)
+    estimated_profit: bool = True
+    unavailable_metrics: list[str] = Field(default_factory=list)
+
+
 class PurchaseCreate(BaseModel):
     product_id: str
     qty: int = Field(ge=1)
-    cost_total: float = Field(gt=0)
+    cost_total: float = Field(ge=0.01, allow_inf_nan=False)
     vendor: str = ""
+    payment_method: Literal["cash", "upi", "card", "bank", "credit", "unknown"] = "unknown"
 
 
 class Purchase(BaseModel):
@@ -214,5 +286,6 @@ class Purchase(BaseModel):
     cost_total: float
     unit_cost: float
     vendor: str
+    payment_method: str = "unknown"
     recorded_date: str
     created_at: datetime = Field(default_factory=utcnow)

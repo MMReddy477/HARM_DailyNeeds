@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "local_api_restarted": true,
+  "startup_database_hooks": "disabled (--lifespan off)",
+  "response_fields_present": [
+    "payments_collected",
+    "collections_complete",
+    "customer_dues",
+    "customer_receipts_available",
+    "category_profitability",
+    "inventory_item_count",
+    "upi_collections"
+  ],
+  "anonymous_status": {
+    "/api/auth/me": 401,
+    "/api/admin/dashboard-report": 401,
+    "/api/admin/ledger": 401,
+    "/api/admin/closing": 401
+  },
+  "database_writes": 0
+}

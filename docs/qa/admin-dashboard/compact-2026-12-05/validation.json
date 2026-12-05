@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-05",
+  "production_build": "passed",
+  "typecheck": "passed",
+  "lint": {
+    "errors": 0,
+    "existing_warnings": 11
+  },
+  "backend_tests": {
+    "passed": 78
+  },
+  "frontend_tests": {
+    "passed": 14
+  },
+  "playwright_regression": {
+    "passed": 73,
+    "skipped": 8,
+    "failed": 0
+  },
+  "live_supabase_read_only_checks": {
+    "passed": 1514,
+    "mismatches": 0
+  },
+  "database_writes": 0,
+  "schema_changes": 0,
+  "deployed": false,
+  "screenshot_source": "Controlled API fixtures; separate live Supabase read-only reconciliation",
+  "remaining": [
+    "Customer-payment ledger not verified: customer dues unavailable",
+    "No recorded opening balance: expected drawer cash unavailable",
+    "No actual count: Not counted",
+    "Supplier payment ledger absent: supplier dues unavailable",
+    "Existing lint warnings and Vite large-chunk warning"
+  ],
+  "final_reference_style_checks": {
+    "passed": 24,
+    "skipped": 6,
+    "failed": 0
+  },
+  "visual_style": "Latest user reference: blue/green/purple/gold KPI tiles, navy/cyan panels, gold bag and purple-blue sidebar highlight"
+}

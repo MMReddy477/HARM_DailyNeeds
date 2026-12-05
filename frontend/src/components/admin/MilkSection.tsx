@@ -115,7 +115,7 @@ export default function MilkSection() {
   return (
     <div className="space-y-6" data-testid="admin-milk-section">
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl bg-gradient-to-br from-[#3B0764] to-[#6D28D9] p-5 text-white sm:col-span-1" data-testid="milk-tomorrow-total">
+        <div className="admin-feature-total rounded-2xl p-5 text-white sm:col-span-1" data-testid="milk-tomorrow-total">
           <p className="text-sm font-semibold text-purple-200">Tomorrow · {list?.date}</p>
           <p className="mt-1 text-4xl font-extrabold">{list?.total_packets ?? 0} <span className="text-lg font-semibold">packets</span></p>
           <div className="mt-2 space-y-0.5 text-sm text-purple-100">{(list?.by_product ?? []).map((b) => <p key={b.product_name}>{b.product_name}: <b>{b.packets}</b></p>)}</div>

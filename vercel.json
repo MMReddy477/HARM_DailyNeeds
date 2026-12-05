@@ -30,6 +30,10 @@
       "schedule": "30 1 * * *"
     },
     {
+      "path": "/api/cron/inventory-alerts",
+      "schedule": "45 1 * * *"
+    },
+    {
       "path": "/api/cron/milk-list",
       "schedule": "30 15 * * *"
     },

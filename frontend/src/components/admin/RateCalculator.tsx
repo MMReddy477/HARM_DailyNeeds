@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { inr, SERVICE_TYPE_LABELS, type BillLine } from "@/lib/types";
+import { invoiceTotals } from "@/lib/money";
 
 type Line = { service: string; qty: number };
 
@@ -22,12 +23,10 @@ export default function RateCalculator() {
 
   const rate = rates[svc] ?? 0;
   const qtyNum = Math.max(0, parseInt(qty, 10) || 0);
-  const total = lines.reduce((s, l) => s + (rates[l.service] ?? 0) * l.qty, 0);
+  const total = invoiceTotals(lines.map((line) => ({ price: rates[line.service] ?? 0, qty: line.qty })), 0).total;
   const navigate = useNavigate();
   const toBill = () => {
-    const merged = new Map<string, number>();
-    lines.forEach((l) => merged.set(l.service, (merged.get(l.service) ?? 0) + l.qty));
-    const billLines: BillLine[] = [...merged].map(([service, q]) => ({ product_id: "", service, name: SERVICE_TYPE_LABELS[service] ?? service, qty: q, price: rates[service] ?? 0, cost: 0 }));
+    const billLines: BillLine[] = lines.map(({ service, qty: q }) => ({ product_id: "", service, name: SERVICE_TYPE_LABELS[service] ?? service, qty: q, price: rates[service] ?? 0, cost: 0 }));
     navigate("/admin/pos", { state: { lines: billLines } });
   };
   const addLine = () => qtyNum > 0 && setLines((ls) => [...ls, { service: svc, qty: qtyNum }]);
@@ -84,7 +83,7 @@ export default function RateCalculator() {
             </div>
           ))}
         </div>
-        <div className="mt-4 flex items-center justify-between rounded-xl bg-[#3B0764] px-4 py-3.5">
+        <div className="admin-feature-total mt-4 flex items-center justify-between rounded-xl px-4 py-3.5">
           <span className="text-sm font-semibold text-purple-200">Estimated Total</span>
           <span className="text-2xl font-extrabold text-amber-300" data-testid="rate-calc-total">{inr(total)}</span>
         </div>

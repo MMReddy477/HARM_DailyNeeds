@@ -1,0 +1,7 @@
+[
+  {"name":"half-paise line and cost", "items":[{"price":0.335,"qty":3,"cost":0.125}], "tax_percent":18, "subtotal":1.01,"tax":0.18,"total":1.19,"profit":0.63},
+  {"name":"mixed invoice", "items":[{"price":19.99,"qty":3,"cost":8.25},{"price":2.5,"qty":4,"cost":0.75}], "tax_percent":5, "subtotal":69.97,"tax":3.5,"total":73.47,"profit":42.22},
+  {"name":"decimal half-up", "items":[{"price":1.005,"qty":1,"cost":0.005}], "tax_percent":0, "subtotal":1.01,"tax":0,"total":1.01,"profit":1},
+  {"name":"binary floating point inputs", "items":[{"price":0.1,"qty":3,"cost":0.03},{"price":0.2,"qty":7,"cost":0.1}], "tax_percent":12, "subtotal":1.7,"tax":0.2,"total":1.9,"profit":0.91},
+  {"name":"loyalty threshold includes tax", "items":[{"price":99,"qty":1,"cost":50}], "tax_percent":18, "subtotal":99,"tax":17.82,"total":116.82,"profit":49}
+]

@@ -4,6 +4,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException
 
 from lib.db import db
+from lib.money import decimal, money, rounded
 from models.extras import Kit, KitInput, KitItemView, KitView
 from routers.auth import require_owner
 
@@ -27,7 +28,7 @@ async def _resolve(doc: dict) -> KitView:
         class_range=doc["class_range"],
         description=doc.get("description", ""),
         items=items,
-        total=sum(it.price * it.qty for it in items),
+        total=money(sum(rounded(decimal(it.price) * it.qty) for it in items)),
         sort=doc.get("sort", 0),
     )
 
